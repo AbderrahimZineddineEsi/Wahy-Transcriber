@@ -19,7 +19,8 @@ and without that file it is `studio`. `/api/health` reports the edition and the 
 - `web/src/shell/edition.ts`: `useStudio()` hides the research places and options; `useEditionSync()` sets the
   product's wording (`web/src/shell/i18n/tadqeeq.ts`)
 
-Preview the product from this repo: `WAHY_EDITION=tadqeeq ./run.sh` (or `scripts/dev.sh` with the same variable).
+`./run.sh` starts the product (it sets `WAHY_EDITION=tadqeeq` unless you set it): `WAHY_EDITION=studio ./run.sh` starts
+the studio. `scripts/dev.sh`, the tests and the Colab notebook run the studio.
 
 ## Writing code for both
 

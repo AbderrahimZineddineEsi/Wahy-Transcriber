@@ -17,7 +17,7 @@ from Colab Secrets, a hidden prompt, or the app's own Settings screen.
 import json
 from pathlib import Path
 
-BRANCH = "tadqeeq"
+BRANCH = "main"
 REPO = "AbderrahimZineddineEsi/Wahy-Transcriber"
 LAYA = "ZenoAbderrahim/laya-wahy-r6-v3_mixed"
 SPECIALIZED_WHISPER = "Abu-Dju/whisper-large-v3-ar"
@@ -260,7 +260,8 @@ BASE = f"http://127.0.0.1:{PORT}"
 STOP_OLD = "pkill -f '[u]vicorn wahy.main' ; pkill -f '[c]loudflared tunnel' ; true"   # [x]: do not match this shell itself
 subprocess.run(STOP_OLD, shell=True)
 
-env = dict(os.environ, HOST="127.0.0.1", PORT=str(PORT), WAHY_EXTRAS="local-asr laya", WAHY_ACCESS_TOKEN=TOKEN,
+env = dict(os.environ, HOST="127.0.0.1", PORT=str(PORT), WAHY_EDITION="studio", WAHY_EXTRAS="local-asr laya",
+           WAHY_ACCESS_TOKEN=TOKEN,
            PYTHONUNBUFFERED="1")
 app = subprocess.Popen(["./run.sh"], cwd=REPO_DIR, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                        text=True, bufsize=1)

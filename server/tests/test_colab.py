@@ -75,8 +75,8 @@ def test_the_notebook_keeps_the_promises_it_makes():
     assert "colab.research.google.com/github/" + gen.REPO in intro
 
 
-def test_the_readme_has_the_open_in_colab_badge():
-    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+def test_the_studio_readme_has_the_open_in_colab_badge():
+    readme = (REPO_ROOT / "docs" / "studio.md").read_text(encoding="utf-8")
     assert f"colab.research.google.com/github/{gen.REPO}/blob/{gen.BRANCH}/{gen.NOTEBOOK}" in readme
 
 
