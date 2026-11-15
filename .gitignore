@@ -1,14 +1,13 @@
-archive/
+/archive/
 .venv/
 __pycache__/
 *.pyc
-backend/data_cache/
-backend/temp_media/
-backend/models/
 *.jsonl
+# golden files are kept on purpose (engine/golden/make_golden.mjs)
+!engine/golden/**/*.jsonl
 .DS_Store
 
-# 90 MB corpus, fetched by run.sh from the Wahy-Finder repo
+# 90 MB corpus, fetched by run.sh (scripts/fetch_corpus.sh) from this repo's corpus-v1 release
 data/corpus.json
 data/corpora/
 
@@ -20,3 +19,11 @@ data/media_cache/
 # secrets and generated datasets
 .env
 data/laya_datagen/
+
+# rewrite: node and python tooling, experiment output (moved to data/tafrigh_runs/)
+node_modules/
+web/dist/
+/data/*
+!/data/.gitkeep
+web/test-results/
+web/playwright-report/

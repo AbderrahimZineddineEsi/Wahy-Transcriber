@@ -1,189 +1,102 @@
 <div align="center">
 
-# مكتشف الوحيين · Wahy Studio
+# تدقيق · Tadqeeq
 
-**Transcribe Islamic lectures and lessons, find every Quranic verse, hadith and dhikr in them, check each quote with AI, and export synchronized captions.**
+**Turn an Islamic lecture into a clean transcript in which every Quranic verse, hadith and dhikr is found, checked and captioned.**
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688?logo=fastapi&logoColor=white)
-![JavaScript](https://img.shields.io/badge/Vanilla_JS-frontend-F7DF1E?logo=javascript&logoColor=black)
-![Whisper](https://img.shields.io/badge/faster--whisper%20%7C%20Groq-ASR-555)
-![GPU](https://img.shields.io/badge/runs%20on-GTX%201050%20(3GB)-76B900?logo=nvidia&logoColor=white)
-
-<img src="docs/screenshots/02-display-dark.png" alt="Wahy Studio display view: a lecture transcript with detected verses and hadiths highlighted, next to a synchronized caption player" width="100%">
+<img src="packaging/tadqeeq/screenshots/lecture-light.png" alt="Tadqeeq: a lecture transcript with the verses it quotes highlighted, next to the video" width="100%">
 
 </div>
 
----
+## What you can do with it
 
-## Contents
+- **Bring a lecture in.** Paste its text, drop a `.txt`, `.srt` or `.vtt` file, paste a YouTube link, or upload an audio or video file.
+- **Get the quotes found for you.** Every verse of the Quran (all 6,236, in the ten Qira'at), about 39,700 hadiths and a list of adhkar are searched for you, even when the speaker quotes only part of them.
+- **Let AI check them.** With an optional free key, an AI model tells real quotes apart from the speaker's own words. It also flags a quote whose start or end was cut off.
+- **Fix anything by hand.** Click a word to jump to it in the video. Add a quote that was missed, move a quote's edges, and undo or redo any change.
+- **Export captions.** Download `SRT`, `VTT` or `ASS` subtitles. A verse or hadith is never split across two captions.
+- **Write it up (Tafrigh).** Turn the transcript into a structured lesson with headings, the text studied and its explanation, then export it as Markdown, HTML or JSON.
 
-- [What it does](#what-it-does)
-- [Screenshots](#screenshots)
-- [Quick start](#quick-start)
-- [AI providers](#ai-providers)
-- [AI Tafrigh pipeline](#ai-tafrigh-pipeline)
-- [Fine-tuning Laya](#fine-tuning-laya)
-- [Project structure](#project-structure)
-- [API overview](#api-overview)
-- [Running the tests](#running-the-tests)
-- [Credits](#credits)
-
-## What it does
-
-| | |
-|---|---|
-| 🎙️ **Transcription** | Paste text or `.txt/.srt/.vtt`, give a YouTube link, or upload audio/video. Speech goes through local **faster-whisper** or **Groq** (`whisper-large-v3-turbo`). Downloads are cached in `data/media_cache/`. |
-| 🔎 **Quote detection** | Matches the transcript against a corpus of **6,236 verses**, **~39,700 hadiths** and an editable **adhkar** list. Handles Uthmani script and the ten Qira'at. |
-| 🤖 **AI verification** | Asks a model whether each detected quote is a real quotation or just the sheikh's own words, and whether its boundaries were cut off (`MISSING_START` / `MISSING_END`). Truncated quotes can be auto-expanded with one click. |
-| ✍️ **Editorial studio** | Click a word to jump the video to it. Add missed quotes with two clicks (FN Studio), swap in words from the canonical text, and pick between candidate references. |
-| 🎬 **Atomic captions** | Exports `SRT`, `VTT` and `ASS` subtitles. A verse or hadith is never split across two captions. Word timings are aligned with LCS. |
-| 📑 **AI Tafrigh** | Splits the transcript into sentences, classifies them, fixes typos and builds a structured outline (headings, matn, commentary). Runs `per_sentence` or `windowed`. |
-| 📊 **Telemetry and training data** | Logs every AI request with its tokens, cost, latency and raw payload. Your corrections are saved as gold labels and exported as Laya JSONL. |
-| 💾 **Local-first** | Lectures and training data are stored in IndexedDB. The app works in light and dark themes, with the UI in Arabic and English. |
-
-## Screenshots
+Everything stays on your computer. The app runs in your browser, in Arabic or English, with a light and a dark theme.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/01-input.png" alt="Input tab"><br><sub><b>Input:</b> text or subtitle file, YouTube link, or audio/video upload</sub></td>
-    <td width="50%"><img src="docs/screenshots/07-display-light.png" alt="Display tab, light theme"><br><sub><b>Display (light):</b> annotated transcript with a live caption preview</sub></td>
+    <td width="50%"><img src="packaging/tadqeeq/screenshots/lectures.png" alt="The lectures screen"><br><sub><b>Lectures:</b> paste text, a subtitle file, a YouTube link or a recording</sub></td>
+    <td width="50%"><img src="packaging/tadqeeq/screenshots/editor.png" alt="The editor"><br><sub><b>Edit:</b> select words to add a quote that was missed</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/03-editor.png" alt="Editor tab"><br><sub><b>Editor:</b> FN Studio for adding missed quotes, with reference word chips</sub></td>
-    <td><img src="docs/screenshots/05-ai-logs.png" alt="AI and logs tab"><br><sub><b>AI & Logs:</b> Gemini, OpenRouter and local Laya, plus the request inspector</sub></td>
-  </tr>
-  <tr>
-    <td colspan="2"><img src="docs/screenshots/04-datasets.png" alt="Datasets tab"><br><sub><b>Corpora & Adhkar:</b> browse and edit the adhkar, Quran, hadith and custom-quote databases</sub></td>
+    <td colspan="2"><img src="packaging/tadqeeq/screenshots/lecture-dark.png" alt="A lecture in the dark theme"><br><sub><b>Dark theme</b></sub></td>
   </tr>
 </table>
 
-## Quick start
+## Start it
 
-### Option 1: browser only
+You need three free tools. Install them once:
 
-Open `index.html` in Chrome, Firefox or Edge. Without a server you can still:
+| Tool | Why | Get it |
+|---|---|---|
+| **Node.js** 22.18 or newer | builds the app's screens | [nodejs.org](https://nodejs.org) (the LTS version) |
+| **ffmpeg** | reads audio and video | Ubuntu/Debian: `sudo apt install ffmpeg` · macOS: `brew install ffmpeg` |
+| **uv** | installs Python for the app | `run.sh` offers to install it for you |
 
-- paste text or load `.txt / .srt / .vtt` files,
-- detect verses, hadiths and adhkar in the browser,
-- verify quotes with Gemini or OpenRouter using your own API keys,
-- export captions and training data.
-
-Click **«تجربة محاضرة نموذجية»** (try a sample lecture) on the Input tab to see it working right away.
-
-### Option 2: full stack (YouTube, audio upload, local GPU models)
-
-Requirements: Python 3.10+, `ffmpeg` on your `PATH`, and an NVIDIA GPU if you want local inference (3 GB VRAM is enough).
+Then download the app and start it:
 
 ```bash
-# Linux / macOS
-chmod +x run.sh
+git clone https://github.com/AbderrahimZineddineEsi/Wahy-Transcriber.git
+cd Wahy-Transcriber
 ./run.sh
 ```
 
-```bat
-:: Windows
-run.bat
-```
+The first start takes a few minutes: it installs everything and downloads the Quran and hadith texts (about 90 MB). After that it starts in seconds. Your browser opens **http://127.0.0.1:8000** on its own. Press `Ctrl+C` in the terminal to stop the app.
 
-The script creates `.venv`, installs `backend/requirements.txt`, downloads the ~90 MB corpus into `data/corpus.json` from [Wahy-Finder](https://github.com/AbderrahimZineddineEsi/Wahy-Finder) the first time, and serves the app at **http://127.0.0.1:8000**.
+**On Windows**, install [WSL](https://learn.microsoft.com/windows/wsl/install) (Ubuntu), open the Ubuntu terminal and follow the same steps.
 
-To transcribe with Groq instead of local Whisper, set `GROQ_API_KEY` in your environment or paste the key in Settings.
+## Your first lecture in one minute
 
-## AI providers
+1. On the **Lectures** screen, click **Sample lecture**. The verses and hadiths it quotes are highlighted right away.
+2. Click a highlighted quote to see where it comes from. Open **Edit** to change it, or **Export** to download captions.
+3. To use your own lectures, paste text, a YouTube link or a file on the same screen.
 
-Configure these on the **الذكاء الاصطناعي** (AI & Logs) tab:
+## Keys (optional and free)
 
-| Provider | Use it for | Notes |
+Pasted text and subtitle files work with no key at all. Keys unlock the cloud features. Paste them on the **Settings** screen; they are saved only on your computer, in the `.env` file.
+
+| Key | What it unlocks | Where to get it |
 |---|---|---|
-| **Google Gemini** (`gemini-3.5-flash-lite` and others) | Cheap batched verification | Has a free-tier pacer (12–15 RPM), `Retry-After` backoff, and 5–10 quotes per request |
-| **OpenRouter · JEV Decisions** (`typesafe/jev-1.14`) | Calibrated `CORRECT / FALSE / NOT_SURE` probabilities | Uses `/api/alpha/decisions`, about $0.042 per 1M tokens |
-| **OpenRouter · Chat LLMs** | Any of 500+ models (DeepSeek, Qwen, Claude, `:free`…) | Shows live prices and has model search |
-| **Laya (local)** | Offline verification | Default: `ZenoAbderrahim/laya-wahy-soft_asis` (laya-multilingual fine-tuned on Wahy data, private), about 1.5 GB VRAM and under 1 s per decision on a GTX 1050. It unloads Whisper to free memory and falls back to CPU when VRAM is low. The checkpoint's config says which input it was trained on: run-3 models (envelope v2) get consecutive verses as one passage, the nearest findings, and a yes/no "start / end cut off" boundary — see [docs/laya-finetune/envelope-v2.md](docs/laya-finetune/envelope-v2.md) |
+| **Groq** | Transcribing audio, video and YouTube links (fast, free tier) | [console.groq.com/keys](https://console.groq.com/keys) |
+| **Gemini** | AI checking of quotes and Tafrigh (free tier) | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) |
+| **OpenRouter** | Use any of hundreds of other AI models instead (paid per use) | [openrouter.ai/keys](https://openrouter.ai/keys) |
 
-Before a verification run starts, the app shows how many quotes it will check, the estimated tokens, cost and time, and lets you untick quotes. Use the verdict filter (✓ accepted · ? unsure · ✕ ordinary speech · ⏳ unverified) to choose what appears in the transcript and captions. Quotes marked as ordinary speech are hidden, but their words are kept as normal text.
+Before any AI run, the app shows how many requests it will send and what they will cost, so nothing is spent by surprise.
 
-## AI Tafrigh pipeline
+**No internet key for transcription?** If you have an NVIDIA graphics card (3 GB is enough), you can transcribe on your own computer instead: start the app with `WAHY_EXTRAS="local-asr" ./run.sh`.
 
-The `backend/tafrigh/` package turns a raw transcript into a structured lesson in seven stages. It never changes the original text: every edit is checked by validators and recorded with its source.
+## More options
 
-```
-transcript ─► segment ─► units of work ─► model adapter (Gemini | JEV | Laya)
-          ─► validate edits & splits ─► matn alignment ─► outline repair ─► render / export
-```
-
-- **Modes:** `per_sentence` (fast, each sentence on its own) or `windowed` (sliding context window).
-- **Typo strategy:** `gated` (fix only flagged typos) or `always_correct`, plus a 20-sentence test slice so you can try settings without spending much.
-- **Run tracking:** each run is saved under `runs/`. Compare runs with `/api/tafrigh/compare` or `backend/tafrigh/compare_runs.py`.
-
-## Fine-tuning Laya
-
-The Wahy models are trained on Kaggle (2× T4) from labelled lecture findings: how the data is made, every run step by step,
-and how to read the results are in [docs/laya-finetune/](docs/laya-finetune/) (start with
-[kaggle-guide.md](docs/laya-finetune/kaggle-guide.md)); the notebooks are indexed in [notebooks/README.md](notebooks/README.md).
-The data code is `backend/laya_datagen/` (`laya_v2.py` builds the current dataset, `kaggle/` holds the training and
-evaluation scripts).
-
-The older in-app route still works: your corrections and the models' verdicts are saved together, so negative examples (normal speech the model mistook for a quote) are kept for training. Export them from the **بيانات التدريب** (Training Data) tab, then run:
-
-```bash
-# Train only the decision head on a GTX 1050 (< 1.3 GB VRAM)
-python backend/finetune_laya.py --data wahy_laya_train.jsonl --head-only --epochs 5
-
-# Full fine-tune on Colab / Kaggle (T4 16 GB)
-python backend/finetune_laya.py --data wahy_laya_train.jsonl --full-finetune --epochs 3
-```
-
-## Project structure
-
-```
-Wahy-Transcriber/
-├── index.html               # Single-page app: Input, Display, Editor, Corpora, AI, Training tabs
-├── css/styles.css           # Light/dark themes, Amiri + Readex Pro typography
-├── js/
-│   ├── engine.js / engine_v4.js / engine_v5.js   # Quote detection and matching (v5 = default)
-│   ├── corpus-loader.js           # Loads the Quran, hadith and adhkar corpora
-│   ├── ai-verifier.js             # Gemini, OpenRouter, Laya clients and Laya converter
-│   ├── caption-builder.js         # Atomic SRT/VTT/ASS captions
-│   ├── editor.js                  # Editorial studio and FN Studio
-│   ├── render.js / events.js      # Rendering and UI wiring
-│   ├── state.js                   # App state and IndexedDB stores
-│   └── i18n.js / i18n-en.js       # Arabic and English strings
-├── backend/
-│   ├── app.py               # FastAPI server; also serves the frontend
-│   ├── transcriber.py       # faster-whisper and Groq transcription
-│   ├── media_processor.py   # yt-dlp and ffmpeg
-│   ├── corpus_sources.py    # Corpus download and cache
-│   ├── laya_engine.py       # Local Laya inference that respects VRAM limits
-│   ├── laya_converter.py    # Audit logs to Laya JSONL
-│   ├── finetune_laya.py     # Head-only and full fine-tuning
-│   ├── laya_datagen/        # Laya training data: lectures, labels, datasets, Kaggle train/eval scripts
-│   ├── tafrigh/             # AI Tafrigh pipeline (adapters, validators, aligner, exporters)
-│   └── tests/               # pytest suite
-├── notebooks/               # data/ (build + label), kaggle/ (fine-tuning runs), results/ (read a run)
-├── docs/                    # laya-finetune/ (current guides), reports/, plans/, screenshots/
-├── run.sh / run.bat         # One-command launchers
-└── pytest.ini
-```
-
-## API overview
-
-| Endpoint | Purpose |
+| Want | Do |
 |---|---|
-| `GET /api/health` | Server, GPU and key status |
-| `POST /api/transcribe` · `GET /api/transcribe/progress/{job_id}` | Transcribe a YouTube link or uploaded file, with progress polling |
-| `GET/POST/DELETE /api/corpus/...` | Corpus sources and cache |
-| `GET /api/laya/status` · `POST /api/laya/{load,unload,predict,convert-dataset}` | Local Laya model |
-| `POST /api/openrouter/decisions` | Proxy to the JEV Decisions API |
-| `POST /api/tafrigh/{models,segment,run,control,review-action,save-run,compare}` · `GET /api/tafrigh/runs` | AI Tafrigh pipeline |
+| another port | `PORT=9000 ./run.sh` |
+| open it from your phone or another computer on the same network | `HOST=0.0.0.0 ./run.sh`, then open `http://<this computer's IP>:8000` |
+| don't open the browser | `NO_BROWSER=1 ./run.sh` |
+| where your data is | the `data/` folder (lectures, database, downloaded media). Back it up to keep your work. |
 
-## Running the tests
+## Problems?
+
+- **"Node.js is too old"**: install the LTS version from [nodejs.org](https://nodejs.org) and run `./run.sh` again.
+- **Audio or YouTube fails**: check that `ffmpeg` is installed (`ffmpeg -version`) and that a Groq key is set in **Settings**.
+- **The app shows an error**: open its **Error report** and press **Copy**, then paste it into a [new issue](https://github.com/AbderrahimZineddineEsi/Wahy-Transcriber/issues).
+
+## For developers
 
 ```bash
-source .venv/bin/activate
-pytest
+scripts/dev.sh     # hot reload: server on :8120, web app on :5173
+scripts/test.sh    # every test: server (pytest, ruff), engine (vitest), web (vitest, tsc, eslint, Playwright)
 ```
+
+`server/` is the FastAPI backend (Python 3.12), `engine/` is the quote detection and caption builder (TypeScript, run by Node), and `web/` is the React app. With the app running, the API documents itself at http://127.0.0.1:8000/docs.
+
+**The developer version (studio).** The same app plus the research tools: the Training data and Request log screens, local Laya and "Save for Laya". Start it with `WAHY_EDITION=studio ./run.sh`. [docs/studio.md](docs/studio.md) covers it, along with Laya fine-tuning and running on Colab.
 
 ## Credits
 
-Built on [faster-whisper](https://github.com/SYSTRAN/faster-whisper), [Groq](https://groq.com), [Laya](https://github.com/convaiinnovations/laya), [🤗 Transformers](https://github.com/huggingface/transformers), [FastAPI](https://fastapi.tiangolo.com), [yt-dlp](https://github.com/yt-dlp/yt-dlp), and the corpus from [Wahy-Finder](https://github.com/AbderrahimZineddineEsi/Wahy-Finder).
+Built on [faster-whisper](https://github.com/SYSTRAN/faster-whisper), [Groq](https://groq.com), [FastAPI](https://fastapi.tiangolo.com), [React](https://react.dev) and [yt-dlp](https://github.com/yt-dlp/yt-dlp), with the corpus from the Wahy-Finder project.

@@ -1,0 +1,5 @@
+{
+  "name": "tadqeeq",
+  "private": true,
+  "workspaces": ["engine", "web"]
+}
