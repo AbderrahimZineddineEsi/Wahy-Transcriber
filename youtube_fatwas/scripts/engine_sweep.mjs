@@ -69,7 +69,9 @@ const profiles = process.argv.slice(2).length ? process.argv.slice(2) : ["normal
 const showCtx = profiles.length === 2 && profiles[0] === "normal";
 
 for (const profile of profiles) {
-  const eng = new WahyEngineV5(corpus.ayat, ohd, { v5Profile: profile }, BUILTIN_ADHKAR_DATA, []);
+  // BASELINE=1: the engine as it was before the cueAfterFree fix
+  const params = { v5Profile: profile, ...(process.env.BASELINE ? { v5: { fix: { cueAfterFree: false } } } : {}) };
+  const eng = new WahyEngineV5(corpus.ayat, ohd, params, BUILTIN_ADHKAR_DATA, []);
   const c = { QURAN: { tp: 0, fp: 0, fn: 0 }, HADITH: { tp: 0, fp: 0, fn: 0 } };
   const fps = [], misses = [];
   for (const fw of fatwas) {
@@ -90,7 +92,7 @@ for (const profile of profiles) {
     for (const x of dets) if (!used.has(x)) { c[x.type].fp++; fps.push(`${fw.video_id} ${x.type} ${x.d.displayRef}: ${words.slice(x.s, x.e + 1).join(" ")}`); }
   }
   const f = (k) => `${k}: tp ${c[k].tp} fp ${c[k].fp} fn ${c[k].fn}  P ${(c[k].tp / Math.max(1, c[k].tp + c[k].fp)).toFixed(2)} R ${(c[k].tp / Math.max(1, c[k].tp + c[k].fn)).toFixed(2)}`;
-  console.log(`\n### profile ${profile} CUEFIX=${CUEFIX || "-"}\n${f("QURAN")}\n${f("HADITH")}`);
+  console.log(`\n### profile ${profile} CUEFIX=${CUEFIX || "-"} ${process.env.BASELINE ? "BASELINE" : "with cueAfterFree"}\n${f("QURAN")}\n${f("HADITH")}`);
   console.log("false positives:\n  " + fps.join("\n  "));
   if (showCtx && profile === "normal") {
     console.log("missed hadith/dhikr, with the 6 words before:");
