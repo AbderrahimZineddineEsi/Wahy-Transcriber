@@ -9,6 +9,8 @@ First test: the first **100** videos of
 [فتاوى الدروس للشيخ صالح الفوزان](https://www.youtube.com/playlist?list=PLLDw9qEkVzfY) (4,999 videos, median 37 s,
 official channel @dralfawzann). Run on 2026-11-30, on the GTX 1050 laptop (3 GB).
 
+See also: [RESULTS-500.md](RESULTS-500.md) (the 500-fatwa run), [ENGINE_REVIEW.md](ENGINE_REVIEW.md), [FIX-1-cue-after-honorific.md](FIX-1-cue-after-honorific.md).
+
 ## Run it
 
 ```bash

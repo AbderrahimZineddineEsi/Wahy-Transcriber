@@ -1,0 +1,109 @@
+{
+ "questions": 15,
+ "corpus": 40146,
+ "device": "cuda",
+ "dtype": "fp32",
+ "within_source": {
+  "hit@1": 0.667,
+  "hit@3": 0.8,
+  "hit@5": 0.867
+ },
+ "overall": {
+  "hit@1": 0.467,
+  "hit@5": 0.667,
+  "hit@20": 0.867,
+  "median_rank": 2.0
+ },
+ "rows": [
+  {
+   "question": "هل ينتقض الوضوء إذا لمست الأم عورة طفلها وهي تغسله؟",
+   "rank_overall": 12,
+   "rank_in_source": 2,
+   "top1_overall": "Ibn Baz: هل يؤثر مس عورة الطفل في الوضوء؟"
+  },
+  {
+   "question": "هل يجوز للمرأة أن تصبغ شعرها بالأسود بعد أن لونته بألوان مختلفة؟",
+   "rank_overall": 1,
+   "rank_in_source": 1,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): امرأة صبغت شعرها بألوان متعددة ثم ترغب بصبغه بالأسود ليكون ق"
+  },
+  {
+   "question": "هل الرعاف يبطل الوضوء؟",
+   "rank_overall": 56,
+   "rank_in_source": 5,
+   "top1_overall": "Ibn Baz: هل الرعاف ينقض الوضوء؟"
+  },
+  {
+   "question": "هل يجب الوضوء بعد شرب لبن الناقة؟",
+   "rank_overall": 8,
+   "rank_in_source": 1,
+   "top1_overall": "Al-Lajnah Ad-Daimah: ما يشرع له الوضوء"
+  },
+  {
+   "question": "هل تقبل توبة من شتم الرسول صلى الله عليه وسلم؟",
+   "rank_overall": 2,
+   "rank_in_source": 1,
+   "top1_overall": "Ibn Baz: ما صحة ودلالة قبول توبة ابن أبي السرح؟"
+  },
+  {
+   "question": "هل يجوز أن أقسم وأقول وحياة الله؟",
+   "rank_overall": 1,
+   "rank_in_source": 1,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): هل يجوز الحلف بحياة الله عز وجل؟"
+  },
+  {
+   "question": "ما حكم الدعاء بقول يا حنان يا منان؟",
+   "rank_overall": 1,
+   "rank_in_source": 1,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): بعض الخطباء والأئمة يردد: يا حنان يا منان. هل هذا مأثور عن ا"
+  },
+  {
+   "question": "هل يجوز الاعتكاف في غير المسجد الحرام والمسجد النبوي والمسجد الأقصى؟",
+   "rank_overall": 17,
+   "rank_in_source": 6,
+   "top1_overall": "Ibn Uthaymeen: هل يشرع الاعتكاف في غير المساجد الثلاثة؟"
+  },
+  {
+   "question": "قرأت آية فيها سجدة وقت الغروب فهل أسجد؟",
+   "rank_overall": 1,
+   "rank_in_source": 1,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): قرأت آية سجدة عند غروب الشمس، فهل أسجد أم أترك السجود؟"
+  },
+  {
+   "question": "هل يجوز مسح العنق أثناء الوضوء؟",
+   "rank_overall": 2,
+   "rank_in_source": 2,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): هل يجوز عند الوضوء أن ينشف الوجه واليدان بالمنشفة قبل أن يغس"
+  },
+  {
+   "question": "هل يتوضأ المصاب بسلس البول لكل صلاة؟",
+   "rank_overall": 4,
+   "rank_in_source": 1,
+   "top1_overall": "Ibn Baz: سلسل البول إذا حدث أثناء الصلاة هل يبطلها؟"
+  },
+  {
+   "question": "هل التقيؤ ينقض الوضوء؟",
+   "rank_overall": 118,
+   "rank_in_source": 9,
+   "top1_overall": "Ibn Baz: هل القيء ينقض الوضوء؟"
+  },
+  {
+   "question": "ما حكم لبس العدسات الملونة والرموش الصناعية للتزين للزوج؟",
+   "rank_overall": 1,
+   "rank_in_source": 1,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): ما حكم العدسات التي توضع على أعين النساء بقصد الزينة لأزواجه"
+  },
+  {
+   "question": "هل تكفي أضحية واحدة عن جميع أفراد الأسرة؟",
+   "rank_overall": 1,
+   "rank_in_source": 1,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): هل الأضحية الواحدة تكفي عن أهل البيت الواحد وإن كانوا أغنياء"
+  },
+  {
+   "question": "هل يجوز زراعة كبد من متبرع غير مسلم؟",
+   "rank_overall": 1,
+   "rank_in_source": 1,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): رجل أصيب بسرطان في الكبد فهل يجوز له أن يزرع كبدا من كبد رجل"
+  }
+ ]
+}

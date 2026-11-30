@@ -1,0 +1,762 @@
+[
+ {
+  "video_id": "s5_yyMwPJ6M",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "fR1G0WEOvcw",
+  "asr_quality": "fair",
+  "asr_note": "تأوينًا for تأويلاً",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "السجدة 9",
+    "excerpt": "نفخ فيه من روحه",
+    "finding_id": 168
+   }
+  ],
+  "findings": [
+   {
+    "id": 168,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "ekrYmXnJuNo",
+  "asr_quality": "fair",
+  "asr_note": "minor slips",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "ZSvVvqtv6TI",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الأنعام 119",
+    "excerpt": "إلا ما اضطررتم إليه",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "BBMryRBstcE",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "التوبة 105",
+    "excerpt": "وقل اعملوا فسيرى الله عملكم ورسوله",
+    "finding_id": 169
+   }
+  ],
+  "findings": [
+   {
+    "id": 169,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "7AXfjeQPDeg",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "-K1gNQfPvko",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "xFdQvj3M0vg",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "ينزل ربنا إلى سماء الدنيا حين يبقى ثلث الليل الآخر",
+    "excerpt": "ينزل ربنا إلى سماء الدنيا حين يبقى ثلث الليل الآخر",
+    "finding_id": 170
+   }
+  ],
+  "findings": [
+   {
+    "id": 170,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "W5pLghdYJRo",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "pcvvX70rXkk",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "c0A_0H2qLRU",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "757LfflpuBU",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "BKgBv1Lsn9g",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "ar5yzWNeUWw",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "mnt7x-K1Vwg",
+  "asr_quality": "fair",
+  "asr_note": "minor slips",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الأعراف 142",
+    "excerpt": "وعده ثلاثين ليلة وأثممها بعشر",
+    "finding_id": 171
+   }
+  ],
+  "findings": [
+   {
+    "id": 171,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "X3eljM8cM0g",
+  "asr_quality": "fair",
+  "asr_note": "several garbled words",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "G-MyNwDaTcs",
+  "asr_quality": "fair",
+  "asr_note": "garbled phrasing",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "z_8Hz02fsD0",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "CNcr6VlTSXk",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "9lfb5mD1-K4",
+  "asr_quality": "poor",
+  "asr_note": "garbled middle (يدلت، الأمنه)",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "EzYqXSERnXs",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "f7CkR5bJdC0",
+  "asr_quality": "fair",
+  "asr_note": "minor slips",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "dqP1nbbdwrc",
+  "asr_quality": "fair",
+  "asr_note": "cut off at end",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "qBQnlY96bYY",
+  "asr_quality": "fair",
+  "asr_note": "hallucinated tail 'موسيقى موسيقى'",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الرحمن 27",
+    "excerpt": "ويبقى وجه ربك",
+    "finding_id": 172
+   },
+   {
+    "type": "QURAN",
+    "ref": "الرحمن 27",
+    "excerpt": "ويبقى وجه ربك ذو الجلال والإكرام",
+    "finding_id": 173
+   },
+   {
+    "type": "QURAN",
+    "ref": "الرحمن 27",
+    "excerpt": "ويبقى وجه ربك موصوف بالبقاء",
+    "finding_id": 174
+   }
+  ],
+  "findings": [
+   {
+    "id": 172,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": "in the question"
+   },
+   {
+    "id": 173,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 174,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": "repeat in the answer"
+   }
+  ]
+ },
+ {
+  "video_id": "lVhkcEkM6mA",
+  "asr_quality": "fair",
+  "asr_note": "يُخَل for يشتق",
+  "gt_quotes": [],
+  "findings": [
+   {
+    "id": 175,
+    "real_quote": false,
+    "ref_ok": null,
+    "laya_ok": null,
+    "boundary_ok": null,
+    "note": "listing names, not reciting the verse"
+   }
+  ]
+ },
+ {
+  "video_id": "73e2KXNdiCA",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "3dkryPuCGG0",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "z36G-P2A1fA",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الأنبياء 2",
+    "excerpt": "ما يأتيهم من ذكرٍ من ربهم محدث",
+    "finding_id": 176
+   }
+  ],
+  "findings": [
+   {
+    "id": 176,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "PXUve_TjDxA",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "Zp-rHcysbgs",
+  "asr_quality": "fair",
+  "asr_note": "minor slips",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الحديد 3",
+    "excerpt": "هو الأول والآخر",
+    "finding_id": 177
+   }
+  ],
+  "findings": [
+   {
+    "id": 177,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": "quoted inside the explanation"
+   }
+  ]
+ },
+ {
+  "video_id": "s2ACu2H4XOI",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "آل عمران 28",
+    "excerpt": "ويحذركم الله نفسه",
+    "finding_id": 178
+   }
+  ],
+  "findings": [
+   {
+    "id": 178,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "FW5MkZ8mDU8",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "EiDnv6xNbvg",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "UFm62Bq_Jq0",
+  "asr_quality": "fair",
+  "asr_note": "الجهال for الجهاد",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "ggYQgwMZclU",
+  "asr_quality": "fair",
+  "asr_note": "minor slips",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "zdgQ_pYoKKQ",
+  "asr_quality": "fair",
+  "asr_note": "minor slips",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "krzNsuIoCZo",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "VSXEkKZIWN4",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "PgRgALPlG4k",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "YOYo3Zix72M",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "hiIUaXo67NY",
+  "asr_quality": "fair",
+  "asr_note": "من الله for لهو",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "G3et8xnvOEQ",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "8lV646aR-e4",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "O9KqKtcKRSI",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "اللهم إني أعوذ بك من الهم والحزن",
+    "excerpt": "اللهم إني أعوذ بك من الهم والحزن",
+    "finding_id": 179
+   },
+   {
+    "type": "QURAN",
+    "ref": "البقرة 38 (ولا خوف عليهم ولا هم يحزنون)",
+    "excerpt": "ولا هم يحزنون، لا خوف عليهم",
+    "finding_id": null
+   },
+   {
+    "type": "QURAN",
+    "ref": "فاطر 34",
+    "excerpt": "الحمد لله الذي أذهب عن الحزن",
+    "finding_id": 180
+   },
+   {
+    "type": "HADITH",
+    "ref": "وإنا بك يا إبراهيم لمحزونون",
+    "excerpt": "وإنا بك يا إبراهيم",
+    "finding_id": null
+   },
+   {
+    "type": "QURAN",
+    "ref": "يوسف 84",
+    "excerpt": "عيناه من الحزن، وهو كظيم",
+    "finding_id": 181
+   },
+   {
+    "type": "HADITH",
+    "ref": "ليس منا من لطم الخدود وشق الجيوب",
+    "excerpt": "ولطم الخدود وشق الجيوب",
+    "finding_id": 182
+   }
+  ],
+  "findings": [
+   {
+    "id": 179,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 180,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 181,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": "Laya wrong on a real quote"
+   },
+   {
+    "id": 182,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": "part of ليس منا من لطم..."
+   }
+  ]
+ },
+ {
+  "video_id": "5--Lnjs018I",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "q7_INFhoNvE",
+  "asr_quality": "fair",
+  "asr_note": "cut off at end ('فأنا بس')",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "hS5hH2b2fkk",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "bTsy_jGZmmo",
+  "asr_quality": "fair",
+  "asr_note": "minor slips",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الأنعام 18",
+    "excerpt": "وهو القاهر فوق عباده",
+    "finding_id": 183
+   },
+   {
+    "type": "QURAN",
+    "ref": "الرعد 16",
+    "excerpt": "وهو الواحد القهار",
+    "finding_id": 184
+   }
+  ],
+  "findings": [
+   {
+    "id": 183,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": "span ends where the sheikh stops"
+   },
+   {
+    "id": 184,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "or0IVpd2B1U",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الكهف 77",
+    "excerpt": "يُريدُ أن ينقض",
+    "finding_id": 185
+   }
+  ],
+  "findings": [
+   {
+    "id": 185,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "vDJ_n08uf_s",
+  "asr_quality": "fair",
+  "asr_note": "minor slips",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "يؤذيني ابن آدم يسب الدهر وأنا الدهر بيدي الأمر أقلب الليل والنهار",
+    "excerpt": "يؤذيني ابن آدم يسبُّ الدهر وأنا الدهر بيدِّي الأمر أقلِّب الليلَ والنهار",
+    "finding_id": 186
+   },
+   {
+    "type": "HADITH",
+    "ref": "يؤذيني ابن آدم يسب الدهر",
+    "excerpt": "يؤذيني ابن آدم يؤذيه بأي شيء",
+    "finding_id": null
+   },
+   {
+    "type": "QURAN",
+    "ref": "الأحزاب 57",
+    "excerpt": "إن الذين يؤذون الله ورسوله لعنهم الله، الدنيا والآخر",
+    "finding_id": 187
+   },
+   {
+    "type": "QURAN",
+    "ref": "آل عمران 176",
+    "excerpt": "إنهم لن يضرُّوا الله شيئاً",
+    "finding_id": 188
+   },
+   {
+    "type": "HADITH",
+    "ref": "يؤذيني ابن آدم يسب الدهر",
+    "excerpt": "يؤذيني ابن آدم يسبُّ الدهر، إذا نزلت به مصيبة",
+    "finding_id": 189
+   },
+   {
+    "type": "HADITH",
+    "ref": "وأنا الدهر بيدي الأمر أقلب الليل والنهار",
+    "excerpt": "وأنا الدهر، بيدي الأمر، أقلِّب الليل والنهار",
+    "finding_id": 190
+   },
+   {
+    "type": "QURAN",
+    "ref": "الزمر 5",
+    "excerpt": "يُكوِّر الليل على النهار، ويُكوِّر النهار على الليل",
+    "finding_id": 191
+   },
+   {
+    "type": "QURAN",
+    "ref": "النور 44",
+    "excerpt": "يقلب الله الليل والنهار إن في ذلك لعبرة لأولي الأبصار",
+    "finding_id": 193
+   }
+  ],
+  "findings": [
+   {
+    "id": 186,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 187,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 188,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": "as said"
+   },
+   {
+    "id": 189,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": "as said, start is the quote's start"
+   },
+   {
+    "id": 190,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": false,
+    "note": "span begins with sheikh's commentary before the quote"
+   },
+   {
+    "id": 191,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 192,
+    "real_quote": false,
+    "ref_ok": null,
+    "laya_ok": null,
+    "boundary_ok": null,
+    "note": "plain phrase in explanation, not recited"
+   },
+   {
+    "id": 193,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 194,
+    "real_quote": false,
+    "ref_ok": null,
+    "laya_ok": null,
+    "boundary_ok": null,
+    "note": "sheikh's own words, sub-span of 193 area"
+   }
+  ]
+ }
+]

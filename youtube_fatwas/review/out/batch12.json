@@ -1,0 +1,389 @@
+[
+ {
+  "video_id": "sfPwwSAb1dQ",
+  "asr_quality": "fair",
+  "asr_note": "Garbled, repetitive; hard to follow the question",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "8ago-15oZg8",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "KsicDnvkxL8",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "n1R7SckY01s",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "hnvQ98YJq7g",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "التغابن 16",
+    "excerpt": "فاتقوا الله ما استطعتم",
+    "finding_id": 231
+   }
+  ],
+  "findings": [
+   {
+    "id": 231,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "axZbj41JvJA",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "إنما هو بضعة منك",
+    "excerpt": "إنما هو بضعة منك",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "G_7t7QJag8U",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "NtI0QWDAZh8",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "5dUR_BJ3Zgw",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "FoyXwz519zA",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "WgdYWrbB1C0",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "e-ALuYDBe4E",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "LMnRpKFhn6Q",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "Dy384ZBin2A",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "المائدة 6",
+    "excerpt": "ومسحوا برؤوسكم",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "QUBCYKUT5xI",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "Dn8BRTmpEBI",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "sn-l36EuUcE",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "PSIXNMdeR9c",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "DNfYEnCg8nc",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "MU23OHSxIks",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "7PbDM2mbUkI",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "kZY6oXH8OeA",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "JxAQSYcmAo8",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "Q6Xoim0yL3o",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "o5EzUjPUiRQ",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "3Yy8eN5pevg",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "gsxNzBaJ-2k",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "إنما هو بضعة منك",
+    "excerpt": "إنه بضعة منك",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "KNXcw9y3ynM",
+  "asr_quality": "fair",
+  "asr_note": "Several slips (غرؤه, العبل)",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "mK2sbzF89Ro",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "UMqfG5E0Ve8",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "JnlYlk2Pw5c",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "XmThCAwebP8",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "YtHiFgSQwP8",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "rj3E5LEm0Lo",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "0aResjk3Rrw",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "75su7iHazuU",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "77l4gQYInks",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "47nPv9Fmiqc",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "omLrgq2BeNQ",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "dsXqpPQp_Ag",
+  "asr_quality": "fair",
+  "asr_note": "Some slips, dialect, stray words",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "cCEws0sholg",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "vIx9zjcYKtg",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "35yLhOJeHZ4",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "fyJG4uhnj_c",
+  "asr_quality": "fair",
+  "asr_note": "Missing punctuation, slips (الجد قدران)",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "W6ZQSk91KKw",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "nc1thYU8FmU",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "hu6X543WUaY",
+  "asr_quality": "fair",
+  "asr_note": "Slips (ضرب على الضرب)",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "akxJTodKN8g",
+  "asr_quality": "fair",
+  "asr_note": "Garbled answer",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "J7PSc8ihjHM",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "b8Fzcr5xT5k",
+  "asr_quality": "fair",
+  "asr_note": "Dialect slips (أوعي عملونها)",
+  "gt_quotes": [],
+  "findings": []
+ }
+]

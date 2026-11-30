@@ -25,11 +25,21 @@ Two facts meet here.
                         ^ candidate tStart = 8
    ```
 
-   *Why* it starts there is **not yet verified.** It is not because the hadith text contains the honorific: the
-   engine aligns against Open Hadith Data's separate matn, which starts at «اسْتَقِيمُوا» and has no honorific.
-   v5 treats honorifics as *free* words that alignment can cross at no cost, and the v5 header itself mentions
-   findings that "start inside an honorific", so this is a known behaviour of the aligner. I will instrument the
-   exact step that puts the start at word 8 (it needs the engine run alone, not alongside the server).
+   **Why it starts there (verified with the candidate's alignment):** transcript word 8, «الله», is aligned to
+   hadith word 7, «الصلاه», then the free words «عليه وسلم» (9–10) are crossed at no cost, and the real quote
+   begins at word 11:
+
+   ```
+   transcript 8..16  «الله عليه وسلم لا يحافظ علي الوضوء الا مءمن»
+   hadith     7..13  «الصلاه ولا يحافظ علي الوضوء الا مءمن»
+   ```
+
+   «الله» ≈ «الصلاه» comes from v3's fuzzy matcher (`v3.js`, `matchWordWithQiraat`, the ASR fallback): two words of
+   4+ letters within one edit *after medial alefs are removed* match at quality 0.85. «الصلاه» without its medial
+   alef is «الصله», one letter (ص) away from «الله». So the most common word in any Islamic speech fuzzy-matches one
+   of the most common words in the hadith corpus. That one spurious word is also why the candidate showed
+   "matched 7, exact run 6". (It is *not* that the hadith text holds the honorific: OHD's matn starts at
+   «اسْتَقِيمُوا» and has none. An earlier version of this report said otherwise; that was wrong.)
 
 2. **The cue is looked for before `tStart`.** `_hasCitationCue` (v3.js) scans the 8 words before the span for a cue
    such as «النبي صلي الله عليه وسلم». With `tStart = 8` the window is words 0–7, which ends at «صلي». The cue needs
@@ -75,6 +85,13 @@ Measured against the reviewed ground truth (`engine_sweep.mjs`, `BASELINE=1` for
 |---|---|---|---|---|
 | 100 | 19 | 0.47 → **0.53** | 3 → 3 | unchanged |
 | 247 | 48 | 0.58 → **0.60** | 8 → 8 | unchanged |
+| 500 | 96 (by position) | 0.60 → **0.61** | 12 → 12 | unchanged |
+
+## A follow-up it points to (not done)
+
+The spurious «الله» ≈ «الصلاه» match can add noise wherever «الصلاة» appears in a hadith, not only here. Making
+«الله» match exactly only (no fuzzy variants), as some formula words already are, would remove it at the root. That
+changes matching everywhere, so it needs the golden tests and a sweep on the 500 reviewed fatwas before it can go in.
 
 ## What it does not do
 

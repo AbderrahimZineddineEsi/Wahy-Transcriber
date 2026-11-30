@@ -1,0 +1,109 @@
+{
+ "questions": 15,
+ "corpus": 40146,
+ "device": "cuda",
+ "dtype": "fp32",
+ "within_source": {
+  "hit@1": 0.867,
+  "hit@3": 1.0,
+  "hit@5": 1.0
+ },
+ "overall": {
+  "hit@1": 0.8,
+  "hit@5": 0.933,
+  "hit@20": 0.933,
+  "median_rank": 1.0
+ },
+ "rows": [
+  {
+   "question": "هل الأحاديث الواردة في الاعتكاف تقصره على المساجد الثلاثة أم يصح في أي مسجد؟",
+   "rank_overall": 1,
+   "rank_in_source": 1,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): كيف نجمع بين حديث \"لا اعتكاف إلا في المساجد الثلاثة\" وبين قو"
+  },
+  {
+   "question": "هل يجب على المسلمين النفير إذا أعلن حاكم بلدهم الجهاد مع عدم وجود خليفة واحد؟",
+   "rank_overall": 22,
+   "rank_in_source": 2,
+   "top1_overall": "Ibn Baz: كيف يُتجنّب وعيدُ \"من مات ولم يَغْزُ\"؟"
+  },
+  {
+   "question": "ما المقصود باسم الله الباطن وهل يعني أنه قريب منا؟",
+   "rank_overall": 1,
+   "rank_in_source": 1,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): هل اسم الله الباطن بمعنى القريب؟"
+  },
+  {
+   "question": "هل يجوز أن نثبت لله الهرولة الواردة في الحديث القدسي؟",
+   "rank_overall": 1,
+   "rank_in_source": 1,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): هل نثبت لله صفة الهرولة كما ورد ذلك في الحديث القدسي؟"
+  },
+  {
+   "question": "أنا أعاني من الصداع وآلام المفاصل فهل يجوز لي أن ألبس سوارا علاجيا؟",
+   "rank_overall": 1,
+   "rank_in_source": 1,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): حكم لبس السوار الطبي لعلاج الروماتيزم وعلاج الصداع"
+  },
+  {
+   "question": "هل يحق للدولة أن تلزم القضاة بحكم واحد وتمنعهم من الاجتهاد؟",
+   "rank_overall": 1,
+   "rank_in_source": 1,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): هل يجوز تقييد الأحكام الشرعية في القضاء ومنع الاجتهاد؟"
+  },
+  {
+   "question": "هل يعد الواسع والوارث من الأسماء الحسنى؟",
+   "rank_overall": 1,
+   "rank_in_source": 1,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): هل الوارث والواسع تُعد من أسماء الله عز وجل؟"
+  },
+  {
+   "question": "شخص شرح كتاب التوحيد وقال إن عبارة عقد لحيته تصحيف وإنها لحاء النخل فهل هذا صحيح؟",
+   "rank_overall": 1,
+   "rank_in_source": 1,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): فسر أحد طلبة العلم جملة \"عقد لحيته\" قال إنها مصحفة وأن الصحي"
+  },
+  {
+   "question": "هل يجوز أن نأخذ أسماء الله من الأفعال التي وردت في القرآن؟",
+   "rank_overall": 1,
+   "rank_in_source": 1,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): هل يصح أن تشتق أسماء الله عز وجل من أفعاله؟"
+  },
+  {
+   "question": "إذا استيقظ الإنسان من نومه بالليل هل يلزمه الاستنجاء قبل الوضوء للصلاة؟",
+   "rank_overall": 2,
+   "rank_in_source": 1,
+   "top1_overall": "Ibn Uthaymeen: هل يجب الاستنجاء والوضوء لكل صلاة ؟"
+  },
+  {
+   "question": "هل يجوز أن أقول عن الله إنه مهندس هذا الكون؟",
+   "rank_overall": 1,
+   "rank_in_source": 1,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): هل يصح أن نصف الله بمهندس الكون؟"
+  },
+  {
+   "question": "ما الحكم في قول بعض الشباب إن الله في السماء وفلان وقبيلته في الأرض؟",
+   "rank_overall": 1,
+   "rank_in_source": 1,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): ما حكم هذه العبارة \"الرحمن في السماء وقبيلة كذا في الأرض\"؟"
+  },
+  {
+   "question": "هل يوجد عدد محدد لأسماء الله وصفاته وهل ألف فيها أحد من العلماء؟",
+   "rank_overall": 1,
+   "rank_in_source": 1,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): هل أسماء الله سبحانه وتعالى وصفاته محصورة بعدد معين؟"
+  },
+  {
+   "question": "هل يصح أن نقول عن البشر إنهم خلفاء الله في الأرض؟",
+   "rank_overall": 1,
+   "rank_in_source": 1,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): ما رأيكم في هذا القول خلفاء الله في الأرض، يعني الناس؟"
+  },
+  {
+   "question": "هل العقيقة تشبه الأضحية في عمر الذبيحة وشروطها؟",
+   "rank_overall": 2,
+   "rank_in_source": 2,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): هل يشترط في العقيقة ما يشترط في الأضحية؟"
+  }
+ ]
+}

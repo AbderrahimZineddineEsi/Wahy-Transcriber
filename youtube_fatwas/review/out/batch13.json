@@ -1,0 +1,430 @@
+[
+ {
+  "video_id": "BAk7FPSjwTg",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "jyKs6nSj6Ow",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "jujxnOBSplE",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "فإذا وجد الماء فليتق الله وليمسه بشرته",
+    "excerpt": "فإذا وجد الماء فليتق الله وليمسه بشرته",
+    "finding_id": 234
+   }
+  ],
+  "findings": [
+   {
+    "id": 234,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "JwkPq7kBDSU",
+  "asr_quality": "fair",
+  "asr_note": "garbled, evasive answer",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "MSsi62ueGHM",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "vxyo0q2aRTs",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "_sbJrCfA3wo",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "RNk__sdFedU",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "oYLiGnOnc0o",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "التغابن 16",
+    "excerpt": "فاتقوا الله ما استطعتم",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "G0q1suwUVrw",
+  "asr_quality": "fair",
+  "asr_note": "repeated question",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "lICeQU_6J0w",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "4xaanwGinyg",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "X4_JE6SHh9w",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "إنها داء وليست بدواء",
+    "excerpt": "أما إنها داء وليست بدواء",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "eCBAZnrjQLs",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "4Y4JqGd1AcE",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "GFueoXH0Pr8",
+  "asr_quality": "fair",
+  "asr_note": "garbled phrases",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "smCCwci56fA",
+  "asr_quality": "fair",
+  "asr_note": "mild slips",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "KX9J7XMG-3Q",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "jmmF9PGEg20",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "Hlil5tCereY",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "P_hbCRBU_jA",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "zlNDiim9SKc",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "SqQvLAe7dtc",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "7F6zQj7Sxzo",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "OGXm2slbzWU",
+  "asr_quality": "fair",
+  "asr_note": "starts mid-answer, question missing",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "axSlrq0El0s",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "إنما الأعمال بالنيات",
+    "excerpt": "إنما الأعمال بالنيات، وإنما لكل مرئن ما نوى",
+    "finding_id": 235
+   }
+  ],
+  "findings": [
+   {
+    "id": 235,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "l2iyi0hz2sY",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "yDxXjCDO6vU",
+  "asr_quality": "fair",
+  "asr_note": "garbled words",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "W1a6FKaHM44",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "wLQl4cjToy4",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "46D7kdDKGcU",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "2rz6aWO3ikg",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "GoY6rOGSpHw",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "VubJ2zmtAzo",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "oB5xjRSMeyA",
+  "asr_quality": "fair",
+  "asr_note": "a few slips",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "iGW2deI-R5A",
+  "asr_quality": "fair",
+  "asr_note": "garbled phrases",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "J9-xOVvnwqs",
+  "asr_quality": "fair",
+  "asr_note": "minor slips",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "U9gkjFUlYqg",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "iDj48LKwueY",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "إنما الأعمال بالنيات",
+    "excerpt": "إنما الأعمال بالنيات وإنما لكل من ما نوى",
+    "finding_id": 236
+   }
+  ],
+  "findings": [
+   {
+    "id": 236,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "oNhOzY_fxS8",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "4qYIXa1ThS4",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "6UsyEGoQL3A",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "-Z4yftNEWgM",
+  "asr_quality": "fair",
+  "asr_note": "cut off at end",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "شهر الله الذي تدعونه المحرم",
+    "excerpt": "شهر الله الذي تدعوناه المحرم",
+    "finding_id": 237
+   }
+  ],
+  "findings": [
+   {
+    "id": 237,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "IDoLutnI-O4",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "J7rhG0lDW0A",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "0WSHBJKE7kM",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "Yd_77C8VN0Y",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "PoebzTdIY1U",
+  "asr_quality": "poor",
+  "asr_note": "garbled, hard to follow",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "Whqhv3lRu-U",
+  "asr_quality": "fair",
+  "asr_note": "garbled phrases",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "d4PIoLvoua4",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ }
+]

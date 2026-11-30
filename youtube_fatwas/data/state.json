@@ -9850,6 +9850,17 @@
     "save": 0.0
    },
    "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 9.167,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
   }
  },
  "fR1G0WEOvcw": {
@@ -9862,6 +9873,43 @@
     "audio": 0.254,
     "transcribe": 5.354,
     "save": 0.255
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.529,
+   "findings": 1,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 15.906,
+   "metrics": {
+    "job_id": "f786b6b400bc417db6ab8a38b0067b0a",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 1,
+    "findings_verified": 1,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 0,
+     "FALSE": 1,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 1,
+    "requests_ok": 1,
+    "requests_failed": 0,
+    "total_latency_ms": 1336,
+    "avg_latency_ms": 1336,
+    "input_tokens": 40,
+    "output_tokens": 0,
+    "avg_input_tokens": 40,
+    "cost_usd": 0.0,
+    "envelope_ms": 5,
+    "elapsed_s": 15.73
    },
    "error": null
   }
@@ -9878,6 +9926,17 @@
     "save": 0.0
    },
    "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
   }
  },
  "ZSvVvqtv6TI": {
@@ -9892,6 +9951,17 @@
     "save": 0.0
    },
    "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
   }
  },
  "BBMryRBstcE": {
@@ -9904,6 +9974,43 @@
     "audio": 1.244,
     "transcribe": 12.598,
     "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 1,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 1.286,
+   "metrics": {
+    "job_id": "9006d64202be4d8a9444f8a8b179c8bd",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 1,
+    "findings_verified": 1,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 1,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 1,
+    "requests_ok": 1,
+    "requests_failed": 0,
+    "total_latency_ms": 1164,
+    "avg_latency_ms": 1164,
+    "input_tokens": 48,
+    "output_tokens": 0,
+    "avg_input_tokens": 48,
+    "cost_usd": 0.0,
+    "envelope_ms": 2,
+    "elapsed_s": 1.18
    },
    "error": null
   }
@@ -9920,6 +10027,17 @@
     "save": 0.0
    },
    "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
   }
  },
  "-K1gNQfPvko": {
@@ -9933,6 +10051,5836 @@
     "save": 0.0
    },
    "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "xFdQvj3M0vg": {
+  "lecture_id": 313,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 10.258,
+   "stages": {
+    "download": 4.361,
+    "audio": 0.253,
+    "transcribe": 5.629,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.272,
+   "findings": 1,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 1.033,
+   "metrics": {
+    "job_id": "a602cc255ce64f8f88addb815256d59c",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 1,
+    "findings_verified": 1,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 1,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 1,
+    "requests_ok": 1,
+    "requests_failed": 0,
+    "total_latency_ms": 866,
+    "avg_latency_ms": 866,
+    "input_tokens": 71,
+    "output_tokens": 0,
+    "avg_input_tokens": 71,
+    "cost_usd": 0.0,
+    "envelope_ms": 1,
+    "elapsed_s": 0.89
+   },
+   "error": null
+  }
+ },
+ "W5pLghdYJRo": {
+  "lecture_id": 314,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 10.203,
+   "stages": {
+    "download": 5.321,
+    "audio": 0.258,
+    "transcribe": 4.56,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "pcvvX70rXkk": {
+  "lecture_id": 315,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 9.737,
+   "stages": {
+    "download": 6.856,
+    "audio": 0.255,
+    "transcribe": 2.53,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "c0A_0H2qLRU": {
+  "lecture_id": 316,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 6.358,
+   "stages": {
+    "download": 3.541,
+    "audio": 0.253,
+    "transcribe": 2.531,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "757LfflpuBU": {
+  "lecture_id": 317,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 9.432,
+   "stages": {
+    "download": 4.552,
+    "audio": 0.253,
+    "transcribe": 4.553,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.278,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "BKgBv1Lsn9g": {
+  "lecture_id": 318,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 12.714,
+   "stages": {
+    "download": 9.905,
+    "audio": 0.253,
+    "transcribe": 2.53,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.272,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "ar5yzWNeUWw": {
+  "lecture_id": 319,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 7.38,
+   "stages": {
+    "download": 5.059,
+    "audio": 0.257,
+    "transcribe": 2.023,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.274,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "mnt7x-K1Vwg": {
+  "lecture_id": 320,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 11.738,
+   "stages": {
+    "download": 6.627,
+    "audio": 0.254,
+    "transcribe": 4.806,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.273,
+   "findings": 1,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 1.539,
+   "metrics": {
+    "job_id": "8d29477dce314892b7202f302b3849ea",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 1,
+    "findings_verified": 1,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 0,
+     "FALSE": 1,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 1,
+    "requests_ok": 1,
+    "requests_failed": 0,
+    "total_latency_ms": 1340,
+    "avg_latency_ms": 1340,
+    "input_tokens": 56,
+    "output_tokens": 0,
+    "avg_input_tokens": 56,
+    "cost_usd": 0.0,
+    "envelope_ms": 1,
+    "elapsed_s": 1.36
+   },
+   "error": null
+  }
+ },
+ "X3eljM8cM0g": {
+  "lecture_id": 321,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 17.057,
+   "stages": {
+    "download": 4.557,
+    "audio": 0.253,
+    "transcribe": 12.153,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.524,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "G-MyNwDaTcs": {
+  "lecture_id": 322,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 11.237,
+   "stages": {
+    "download": 5.578,
+    "audio": 0.254,
+    "transcribe": 5.315,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.274,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "z_8Hz02fsD0": {
+  "lecture_id": 323,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 9.444,
+   "stages": {
+    "download": 3.824,
+    "audio": 0.512,
+    "transcribe": 5.066,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "CNcr6VlTSXk": {
+  "lecture_id": 324,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 7.17,
+   "stages": {
+    "download": 4.078,
+    "audio": 0.254,
+    "transcribe": 2.783,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.298,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "9lfb5mD1-K4": {
+  "lecture_id": 325,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 11.288,
+   "stages": {
+    "download": 5.68,
+    "audio": 0.267,
+    "transcribe": 5.319,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.818,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "EzYqXSERnXs": {
+  "lecture_id": 326,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 9.658,
+   "stages": {
+    "download": 4.807,
+    "audio": 0.253,
+    "transcribe": 4.556,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.276,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "f7CkR5bJdC0": {
+  "lecture_id": 327,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 11.755,
+   "stages": {
+    "download": 5.879,
+    "audio": 0.253,
+    "transcribe": 5.566,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "dqP1nbbdwrc": {
+  "lecture_id": 328,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 10.709,
+   "stages": {
+    "download": 5.576,
+    "audio": 0.254,
+    "transcribe": 4.807,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "qBQnlY96bYY": {
+  "lecture_id": 329,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 16.512,
+   "stages": {
+    "download": 4.553,
+    "audio": 0.254,
+    "transcribe": 11.641,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.526,
+   "findings": 3,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 2.297,
+   "metrics": {
+    "job_id": "d0cc11f9b6424a349bad9b26d95f10cc",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 3,
+    "findings_verified": 3,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 3,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 3,
+    "requests_ok": 3,
+    "requests_failed": 0,
+    "total_latency_ms": 2178,
+    "avg_latency_ms": 726,
+    "input_tokens": 154,
+    "output_tokens": 0,
+    "avg_input_tokens": 51,
+    "cost_usd": 0.0,
+    "envelope_ms": 3,
+    "elapsed_s": 2.21
+   },
+   "error": null
+  }
+ },
+ "lVhkcEkM6mA": {
+  "lecture_id": 330,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 9.653,
+   "stages": {
+    "download": 4.049,
+    "audio": 0.256,
+    "transcribe": 5.312,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.273,
+   "findings": 1,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.78,
+   "metrics": {
+    "job_id": "6bc483da96744353b267dbb21d551cfb",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 1,
+    "findings_verified": 1,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 0,
+     "FALSE": 1,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 1,
+    "requests_ok": 1,
+    "requests_failed": 0,
+    "total_latency_ms": 706,
+    "avg_latency_ms": 706,
+    "input_tokens": 38,
+    "output_tokens": 0,
+    "avg_input_tokens": 38,
+    "cost_usd": 0.0,
+    "envelope_ms": 1,
+    "elapsed_s": 0.73
+   },
+   "error": null
+  }
+ },
+ "73e2KXNdiCA": {
+  "lecture_id": 331,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 9.166,
+   "stages": {
+    "download": 4.049,
+    "audio": 0.253,
+    "transcribe": 4.806,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.275,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "3dkryPuCGG0": {
+  "lecture_id": 332,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 9.202,
+   "stages": {
+    "download": 4.302,
+    "audio": 0.257,
+    "transcribe": 4.554,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.272,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "z36G-P2A1fA": {
+  "lecture_id": 333,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 11.425,
+   "stages": {
+    "download": 6.071,
+    "audio": 0.253,
+    "transcribe": 5.059,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 1,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 1.032,
+   "metrics": {
+    "job_id": "9e7d41d550e14a90b6b8f49f4a2aaf1a",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 1,
+    "findings_verified": 1,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 1,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 1,
+    "requests_ok": 1,
+    "requests_failed": 0,
+    "total_latency_ms": 964,
+    "avg_latency_ms": 964,
+    "input_tokens": 60,
+    "output_tokens": 0,
+    "avg_input_tokens": 60,
+    "cost_usd": 0.0,
+    "envelope_ms": 1,
+    "elapsed_s": 0.98
+   },
+   "error": null
+  }
+ },
+ "PXUve_TjDxA": {
+  "lecture_id": 334,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 9.19,
+   "stages": {
+    "download": 3.57,
+    "audio": 0.256,
+    "transcribe": 5.317,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.272,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "Zp-rHcysbgs": {
+  "lecture_id": 335,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 11.475,
+   "stages": {
+    "download": 5.839,
+    "audio": 0.253,
+    "transcribe": 5.318,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.273,
+   "findings": 1,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 1.036,
+   "metrics": {
+    "job_id": "7f0915415f314ace9c1c13af68126af0",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 1,
+    "findings_verified": 1,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 0,
+     "FALSE": 1,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 1,
+    "requests_ok": 1,
+    "requests_failed": 0,
+    "total_latency_ms": 955,
+    "avg_latency_ms": 955,
+    "input_tokens": 55,
+    "output_tokens": 0,
+    "avg_input_tokens": 55,
+    "cost_usd": 0.0,
+    "envelope_ms": 2,
+    "elapsed_s": 0.98
+   },
+   "error": null
+  }
+ },
+ "s2ACu2H4XOI": {
+  "lecture_id": 336,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 9.003,
+   "stages": {
+    "download": 4.132,
+    "audio": 0.253,
+    "transcribe": 4.556,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.272,
+   "findings": 1,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 1.034,
+   "metrics": {
+    "job_id": "9685f13fb668440781290b0ec5025b67",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 1,
+    "findings_verified": 1,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 1,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 1,
+    "requests_ok": 1,
+    "requests_failed": 0,
+    "total_latency_ms": 968,
+    "avg_latency_ms": 968,
+    "input_tokens": 42,
+    "output_tokens": 0,
+    "avg_input_tokens": 42,
+    "cost_usd": 0.0,
+    "envelope_ms": 1,
+    "elapsed_s": 0.99
+   },
+   "error": null
+  }
+ },
+ "FW5MkZ8mDU8": {
+  "lecture_id": 337,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 10.506,
+   "stages": {
+    "download": 4.893,
+    "audio": 0.253,
+    "transcribe": 5.312,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.277,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "EiDnv6xNbvg": {
+  "lecture_id": 338,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 6.136,
+   "stages": {
+    "download": 3.542,
+    "transcribe": 2.53,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "UFm62Bq_Jq0": {
+  "lecture_id": 339,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 14.246,
+   "stages": {
+    "download": 8.623,
+    "audio": 0.257,
+    "transcribe": 5.314,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.273,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "ggYQgwMZclU": {
+  "lecture_id": 340,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 18.03,
+   "stages": {
+    "download": 12.144,
+    "audio": 0.253,
+    "transcribe": 5.565,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "zdgQ_pYoKKQ": {
+  "lecture_id": 341,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 9.664,
+   "stages": {
+    "download": 6.841,
+    "audio": 0.253,
+    "transcribe": 2.534,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "krzNsuIoCZo": {
+  "lecture_id": 342,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 7.668,
+   "stages": {
+    "download": 5.085,
+    "audio": 0.258,
+    "transcribe": 2.278,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.268,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "VSXEkKZIWN4": {
+  "lecture_id": 343,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 6.398,
+   "stages": {
+    "download": 3.289,
+    "audio": 0.256,
+    "transcribe": 2.785,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "PgRgALPlG4k": {
+  "lecture_id": 344,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 5.87,
+   "stages": {
+    "download": 3.542,
+    "audio": 0.256,
+    "transcribe": 2.023,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "YOYo3Zix72M": {
+  "lecture_id": 345,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 18.774,
+   "stages": {
+    "download": 10.877,
+    "audio": 0.253,
+    "transcribe": 7.603,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "hiIUaXo67NY": {
+  "lecture_id": 346,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 11.758,
+   "stages": {
+    "download": 6.905,
+    "audio": 0.253,
+    "transcribe": 4.562,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "G3et8xnvOEQ": {
+  "lecture_id": 347,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 6.405,
+   "stages": {
+    "download": 3.798,
+    "audio": 0.253,
+    "transcribe": 2.277,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "8lV646aR-e4": {
+  "lecture_id": 348,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 6.889,
+   "stages": {
+    "download": 4.556,
+    "audio": 0.255,
+    "transcribe": 2.025,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "O9KqKtcKRSI": {
+  "lecture_id": 349,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 17.275,
+   "stages": {
+    "download": 6.351,
+    "audio": 0.256,
+    "transcribe": 10.634,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.527,
+   "findings": 4,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 3.565,
+   "metrics": {
+    "job_id": "6217ef810d534bbab591098e77216019",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 4,
+    "findings_verified": 4,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 3,
+     "FALSE": 1,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 4,
+    "requests_ok": 4,
+    "requests_failed": 0,
+    "total_latency_ms": 3424,
+    "avg_latency_ms": 856,
+    "input_tokens": 209,
+    "output_tokens": 0,
+    "avg_input_tokens": 52,
+    "cost_usd": 0.0,
+    "envelope_ms": 3,
+    "elapsed_s": 3.46
+   },
+   "error": null
+  }
+ },
+ "5--Lnjs018I": {
+  "lecture_id": 350,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 7.636,
+   "stages": {
+    "download": 4.555,
+    "transcribe": 3.04,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "q7_INFhoNvE": {
+  "lecture_id": 351,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 18.325,
+   "stages": {
+    "download": 3.828,
+    "audio": 0.511,
+    "transcribe": 13.941,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.272,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "hS5hH2b2fkk": {
+  "lecture_id": 352,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 12.217,
+   "stages": {
+    "download": 6.115,
+    "audio": 0.253,
+    "transcribe": 5.823,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.272,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "bTsy_jGZmmo": {
+  "lecture_id": 353,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 16.283,
+   "stages": {
+    "download": 5.575,
+    "audio": 0.253,
+    "transcribe": 10.395,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.275,
+   "findings": 2,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 2.303,
+   "metrics": {
+    "job_id": "5a10b280c1694f3c86a41f8ec83401b8",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 2,
+    "findings_verified": 2,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 2,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 1,
+    "requests": 2,
+    "requests_ok": 2,
+    "requests_failed": 0,
+    "total_latency_ms": 2103,
+    "avg_latency_ms": 1052,
+    "input_tokens": 114,
+    "output_tokens": 0,
+    "avg_input_tokens": 57,
+    "cost_usd": 0.0,
+    "envelope_ms": 2,
+    "elapsed_s": 2.13
+   },
+   "error": null
+  }
+ },
+ "or0IVpd2B1U": {
+  "lecture_id": 354,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 18.264,
+   "stages": {
+    "download": 7.083,
+    "audio": 0.256,
+    "transcribe": 10.879,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.272,
+   "findings": 1,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 1.538,
+   "metrics": {
+    "job_id": "fbca0a46c3884cbfbe4ab2761869b198",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 1,
+    "findings_verified": 1,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 1,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 1,
+    "requests_ok": 1,
+    "requests_failed": 0,
+    "total_latency_ms": 1333,
+    "avg_latency_ms": 1333,
+    "input_tokens": 56,
+    "output_tokens": 0,
+    "avg_input_tokens": 56,
+    "cost_usd": 0.0,
+    "envelope_ms": 1,
+    "elapsed_s": 1.35
+   },
+   "error": null
+  }
+ },
+ "vDJ_n08uf_s": {
+  "lecture_id": 355,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 38.56,
+   "stages": {
+    "download": 5.821,
+    "audio": 0.253,
+    "transcribe": 32.434,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.778,
+   "findings": 9,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 9.391,
+   "metrics": {
+    "job_id": "37e410e1c94d4ac9ab0556c0337b35f0",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 9,
+    "findings_verified": 9,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 8,
+     "FALSE": 1,
+     "NOT_SURE": 0
+    },
+    "clipped": 2,
+    "requests": 9,
+    "requests_ok": 9,
+    "requests_failed": 0,
+    "total_latency_ms": 9293,
+    "avg_latency_ms": 1033,
+    "input_tokens": 562,
+    "output_tokens": 0,
+    "avg_input_tokens": 62,
+    "cost_usd": 0.0,
+    "envelope_ms": 5,
+    "elapsed_s": 9.36
+   },
+   "error": null
+  }
+ },
+ "xgfO1VQyXB0": {
+  "lecture_id": 356,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 19.251,
+   "stages": {
+    "download": 6.456,
+    "audio": 0.313,
+    "transcribe": 12.456,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 8.893,
+   "findings": 1,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 14.563,
+   "metrics": {
+    "job_id": "3e6d65c7202f4a8dab19b72b500ee0bf",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 1,
+    "findings_verified": 1,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 1,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 1,
+    "requests_ok": 1,
+    "requests_failed": 0,
+    "total_latency_ms": 1446,
+    "avg_latency_ms": 1446,
+    "input_tokens": 56,
+    "output_tokens": 0,
+    "avg_input_tokens": 56,
+    "cost_usd": 0.0,
+    "envelope_ms": 4,
+    "elapsed_s": 14.53
+   },
+   "error": null
+  }
+ },
+ "XElg-_Gj1uw": {
+  "lecture_id": 357,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 13.238,
+   "stages": {
+    "download": 5.592,
+    "audio": 0.253,
+    "transcribe": 7.342,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 1,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 1.035,
+   "metrics": {
+    "job_id": "a5152eded1514928935502fed41a4a87",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 1,
+    "findings_verified": 1,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 1,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 1,
+    "requests_ok": 1,
+    "requests_failed": 0,
+    "total_latency_ms": 866,
+    "avg_latency_ms": 866,
+    "input_tokens": 84,
+    "output_tokens": 0,
+    "avg_input_tokens": 84,
+    "cost_usd": 0.0,
+    "envelope_ms": 2,
+    "elapsed_s": 0.89
+   },
+   "error": null
+  }
+ },
+ "PDrzNd7B6Ew": {
+  "lecture_id": 358,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 14.0,
+   "stages": {
+    "download": 5.818,
+    "audio": 0.254,
+    "transcribe": 7.853,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "qIFeDCsKjH8": {
+  "lecture_id": 359,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 16.524,
+   "stages": {
+    "download": 10.895,
+    "audio": 0.253,
+    "transcribe": 5.316,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 1,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 1.285,
+   "metrics": {
+    "job_id": "8373fe90d1374af1abc1560d020eb156",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 1,
+    "findings_verified": 1,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 0,
+     "FALSE": 1,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 1,
+    "requests_ok": 1,
+    "requests_failed": 0,
+    "total_latency_ms": 1171,
+    "avg_latency_ms": 1171,
+    "input_tokens": 58,
+    "output_tokens": 0,
+    "avg_input_tokens": 58,
+    "cost_usd": 0.0,
+    "envelope_ms": 2,
+    "elapsed_s": 1.19
+   },
+   "error": null
+  }
+ },
+ "gBrHWnOHkzM": {
+  "lecture_id": 360,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 11.436,
+   "stages": {
+    "download": 8.856,
+    "audio": 0.256,
+    "transcribe": 2.281,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "54aekEJJFUs": {
+  "lecture_id": 361,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 10.462,
+   "stages": {
+    "download": 5.567,
+    "audio": 0.508,
+    "transcribe": 4.307,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "u-Uk6vdgMdo": {
+  "lecture_id": 362,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 12.735,
+   "stages": {
+    "download": 9.92,
+    "audio": 0.254,
+    "transcribe": 2.533,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "TCWMdU4P95U": {
+  "lecture_id": 363,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 7.148,
+   "stages": {
+    "download": 4.553,
+    "audio": 0.256,
+    "transcribe": 2.277,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.268,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "fkKmyV9oMSU": {
+  "lecture_id": 364,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 14.005,
+   "stages": {
+    "download": 8.133,
+    "audio": 0.257,
+    "transcribe": 5.564,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 1,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 1.538,
+   "metrics": {
+    "job_id": "cdedab8e082c44f28548e1974db08b26",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 1,
+    "findings_verified": 1,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 0,
+     "FALSE": 1,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 1,
+    "requests_ok": 1,
+    "requests_failed": 0,
+    "total_latency_ms": 1332,
+    "avg_latency_ms": 1332,
+    "input_tokens": 55,
+    "output_tokens": 0,
+    "avg_input_tokens": 55,
+    "cost_usd": 0.0,
+    "envelope_ms": 2,
+    "elapsed_s": 1.36
+   },
+   "error": null
+  }
+ },
+ "A0_OSF_I8ec": {
+  "lecture_id": 365,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 18.799,
+   "stages": {
+    "download": 9.358,
+    "audio": 0.253,
+    "transcribe": 9.105,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.274,
+   "findings": 2,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 2.297,
+   "metrics": {
+    "job_id": "66695c96fe61474fad9d1c30e7344460",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 2,
+    "findings_verified": 2,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 2,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 2,
+    "requests_ok": 2,
+    "requests_failed": 0,
+    "total_latency_ms": 2012,
+    "avg_latency_ms": 1006,
+    "input_tokens": 124,
+    "output_tokens": 0,
+    "avg_input_tokens": 62,
+    "cost_usd": 0.0,
+    "envelope_ms": 3,
+    "elapsed_s": 2.05
+   },
+   "error": null
+  }
+ },
+ "y2b0js5aOJg": {
+  "lecture_id": 366,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 9.42,
+   "stages": {
+    "download": 4.817,
+    "transcribe": 4.557,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "N_KDBQ4lhss": {
+  "lecture_id": 367,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 11.219,
+   "stages": {
+    "download": 6.341,
+    "transcribe": 4.807,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 1,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 1.289,
+   "metrics": {
+    "job_id": "1d3ebe563a324b0f91caa841d7020fdc",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 1,
+    "findings_verified": 1,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 1,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 1,
+    "requests_ok": 1,
+    "requests_failed": 0,
+    "total_latency_ms": 1140,
+    "avg_latency_ms": 1140,
+    "input_tokens": 34,
+    "output_tokens": 0,
+    "avg_input_tokens": 34,
+    "cost_usd": 0.0,
+    "envelope_ms": 1,
+    "elapsed_s": 1.16
+   },
+   "error": null
+  }
+ },
+ "dJYSvga1G2c": {
+  "lecture_id": 368,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 11.668,
+   "stages": {
+    "download": 9.109,
+    "transcribe": 2.529,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "tuq94tXlYy4": {
+  "lecture_id": 369,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 20.542,
+   "stages": {
+    "download": 8.599,
+    "audio": 0.253,
+    "transcribe": 11.639,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.523,
+   "findings": 2,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 2.301,
+   "metrics": {
+    "job_id": "2279634b2d4e4e4190705c0110b071ba",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 2,
+    "findings_verified": 2,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 1,
+     "FALSE": 1,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 2,
+    "requests_ok": 2,
+    "requests_failed": 0,
+    "total_latency_ms": 2083,
+    "avg_latency_ms": 1042,
+    "input_tokens": 99,
+    "output_tokens": 0,
+    "avg_input_tokens": 50,
+    "cost_usd": 0.0,
+    "envelope_ms": 4,
+    "elapsed_s": 2.12
+   },
+   "error": null
+  }
+ },
+ "aS7bTrHeWmI": {
+  "lecture_id": 370,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 12.042,
+   "stages": {
+    "download": 6.672,
+    "audio": 0.256,
+    "transcribe": 5.058,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 1,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.781,
+   "metrics": {
+    "job_id": "2b5168bac4754e5589994a0c5307bb7f",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 1,
+    "findings_verified": 1,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 1,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 1,
+    "requests_ok": 1,
+    "requests_failed": 0,
+    "total_latency_ms": 706,
+    "avg_latency_ms": 706,
+    "input_tokens": 56,
+    "output_tokens": 0,
+    "avg_input_tokens": 56,
+    "cost_usd": 0.0,
+    "envelope_ms": 1,
+    "elapsed_s": 0.73
+   },
+   "error": null
+  }
+ },
+ "Aem78VwF4nw": {
+  "lecture_id": 371,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 22.977,
+   "stages": {
+    "download": 14.275,
+    "audio": 0.253,
+    "transcribe": 8.352,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.523,
+   "findings": 2,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 2.046,
+   "metrics": {
+    "job_id": "ffb5d149679e4d59a4695d41cd2af7b6",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 2,
+    "findings_verified": 2,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 2,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 2,
+    "requests_ok": 2,
+    "requests_failed": 0,
+    "total_latency_ms": 1830,
+    "avg_latency_ms": 915,
+    "input_tokens": 100,
+    "output_tokens": 0,
+    "avg_input_tokens": 50,
+    "cost_usd": 0.0,
+    "envelope_ms": 3,
+    "elapsed_s": 1.87
+   },
+   "error": null
+  }
+ },
+ "9fVIUODLY1c": {
+  "lecture_id": 372,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 16.754,
+   "stages": {
+    "download": 12.145,
+    "transcribe": 4.553,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "4mUTYraZsWY": {
+  "lecture_id": 373,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 7.129,
+   "stages": {
+    "download": 4.553,
+    "audio": 0.258,
+    "transcribe": 2.276,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "sV3Yz0GI77k": {
+  "lecture_id": 374,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 10.943,
+   "stages": {
+    "download": 5.819,
+    "transcribe": 5.061,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "LEJJS_MsIAk": {
+  "lecture_id": 375,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 16.014,
+   "stages": {
+    "download": 10.651,
+    "audio": 0.254,
+    "transcribe": 5.058,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "ljdwQdjPHq4": {
+  "lecture_id": 376,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 12.692,
+   "stages": {
+    "download": 7.338,
+    "audio": 0.256,
+    "transcribe": 5.058,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 1,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.779,
+   "metrics": {
+    "job_id": "55cfba75f4754fc7860865534c95b47d",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 1,
+    "findings_verified": 1,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 1,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 1,
+    "requests_ok": 1,
+    "requests_failed": 0,
+    "total_latency_ms": 702,
+    "avg_latency_ms": 702,
+    "input_tokens": 60,
+    "output_tokens": 0,
+    "avg_input_tokens": 60,
+    "cost_usd": 0.0,
+    "envelope_ms": 1,
+    "elapsed_s": 0.72
+   },
+   "error": null
+  }
+ },
+ "yPiS-rgHJQQ": {
+  "lecture_id": 377,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 26.86,
+   "stages": {
+    "download": 11.644,
+    "audio": 0.257,
+    "transcribe": 14.917,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "X513a-1Vfhc": {
+  "lecture_id": 378,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 9.451,
+   "stages": {
+    "download": 4.329,
+    "audio": 0.255,
+    "transcribe": 4.805,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.268,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "BrXYbau9z6s": {
+  "lecture_id": 379,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 11.495,
+   "stages": {
+    "download": 5.597,
+    "audio": 0.256,
+    "transcribe": 5.565,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 1,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 1.288,
+   "metrics": {
+    "job_id": "29175eb92c3d4dac8622d2bea392d672",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 1,
+    "findings_verified": 1,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 0,
+     "FALSE": 1,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 1,
+    "requests_ok": 1,
+    "requests_failed": 0,
+    "total_latency_ms": 1172,
+    "avg_latency_ms": 1172,
+    "input_tokens": 57,
+    "output_tokens": 0,
+    "avg_input_tokens": 57,
+    "cost_usd": 0.0,
+    "envelope_ms": 1,
+    "elapsed_s": 1.19
+   },
+   "error": null
+  }
+ },
+ "IVDQpEa0xK0": {
+  "lecture_id": 380,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 13.735,
+   "stages": {
+    "download": 10.875,
+    "transcribe": 2.782,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 1,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.779,
+   "metrics": {
+    "job_id": "15d60a06edcf4a47ab52b2bf19738d45",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 1,
+    "findings_verified": 1,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 1,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 1,
+    "requests_ok": 1,
+    "requests_failed": 0,
+    "total_latency_ms": 715,
+    "avg_latency_ms": 715,
+    "input_tokens": 53,
+    "output_tokens": 0,
+    "avg_input_tokens": 53,
+    "cost_usd": 0.0,
+    "envelope_ms": 1,
+    "elapsed_s": 0.74
+   },
+   "error": null
+  }
+ },
+ "I4iY7CN3Tvs": {
+  "lecture_id": 381,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 26.345,
+   "stages": {
+    "download": 20.991,
+    "audio": 0.256,
+    "transcribe": 4.805,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "wpxg4QgDKIo": {
+  "lecture_id": 382,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 10.926,
+   "stages": {
+    "download": 8.351,
+    "audio": 0.253,
+    "transcribe": 2.276,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "UbfkooN2Wnw": {
+  "lecture_id": 383,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 11.444,
+   "stages": {
+    "download": 6.068,
+    "audio": 0.256,
+    "transcribe": 5.058,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.268,
+   "findings": 3,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 2.044,
+   "metrics": {
+    "job_id": "9a0135037bda49eda7fe953f575baa50",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 3,
+    "findings_verified": 3,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 3,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 3,
+    "requests_ok": 3,
+    "requests_failed": 0,
+    "total_latency_ms": 1906,
+    "avg_latency_ms": 635,
+    "input_tokens": 171,
+    "output_tokens": 0,
+    "avg_input_tokens": 57,
+    "cost_usd": 0.0,
+    "envelope_ms": 2,
+    "elapsed_s": 1.94
+   },
+   "error": null
+  }
+ },
+ "oeUQX9LfP_U": {
+  "lecture_id": 384,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 10.681,
+   "stages": {
+    "download": 5.819,
+    "transcribe": 4.805,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 1,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 1.031,
+   "metrics": {
+    "job_id": "e2ad01311d44439bac798fc63df00b62",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 1,
+    "findings_verified": 1,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 1,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 1,
+    "requests_ok": 1,
+    "requests_failed": 0,
+    "total_latency_ms": 876,
+    "avg_latency_ms": 876,
+    "input_tokens": 34,
+    "output_tokens": 0,
+    "avg_input_tokens": 34,
+    "cost_usd": 0.0,
+    "envelope_ms": 1,
+    "elapsed_s": 0.9
+   },
+   "error": null
+  }
+ },
+ "KBy-6GDHs-0": {
+  "lecture_id": 385,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 17.774,
+   "stages": {
+    "download": 7.107,
+    "audio": 0.253,
+    "transcribe": 10.367,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.523,
+   "findings": 3,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 2.552,
+   "metrics": {
+    "job_id": "a638ff8bb9e94a73ab0cee94988e5485",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 3,
+    "findings_verified": 3,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 3,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 2,
+    "requests_ok": 2,
+    "requests_failed": 0,
+    "total_latency_ms": 2483,
+    "avg_latency_ms": 1242,
+    "input_tokens": 135,
+    "output_tokens": 0,
+    "avg_input_tokens": 68,
+    "cost_usd": 0.0,
+    "envelope_ms": 3,
+    "elapsed_s": 2.52
+   },
+   "error": null
+  }
+ },
+ "b903RVLZob8": {
+  "lecture_id": 386,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 13.977,
+   "stages": {
+    "download": 9.107,
+    "audio": 0.256,
+    "transcribe": 4.552,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "P1W-uMF1m9M": {
+  "lecture_id": 387,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 9.15,
+   "stages": {
+    "download": 4.552,
+    "audio": 0.254,
+    "transcribe": 4.299,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 2,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 2.298,
+   "metrics": {
+    "job_id": "79c3863aac594b4b8af8475e551aeb0d",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 2,
+    "findings_verified": 2,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 2,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 2,
+    "requests_ok": 2,
+    "requests_failed": 0,
+    "total_latency_ms": 2138,
+    "avg_latency_ms": 1069,
+    "input_tokens": 105,
+    "output_tokens": 0,
+    "avg_input_tokens": 52,
+    "cost_usd": 0.0,
+    "envelope_ms": 2,
+    "elapsed_s": 2.17
+   },
+   "error": null
+  }
+ },
+ "rbMhuGPGxoM": {
+  "lecture_id": 388,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 10.489,
+   "stages": {
+    "download": 7.62,
+    "audio": 0.257,
+    "transcribe": 2.529,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.272,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "D_7z5LFHrFE": {
+  "lecture_id": 389,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 16.002,
+   "stages": {
+    "download": 12.9,
+    "audio": 0.253,
+    "transcribe": 2.783,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "e4rcqHQDre0": {
+  "lecture_id": 390,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 7.715,
+   "stages": {
+    "download": 4.891,
+    "audio": 0.263,
+    "transcribe": 2.529,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "6zACydR5_gA": {
+  "lecture_id": 391,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 8.635,
+   "stages": {
+    "download": 5.817,
+    "transcribe": 2.782,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 2,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 2.297,
+   "metrics": {
+    "job_id": "285156b16a95444b989c83600262086f",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 2,
+    "findings_verified": 2,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 1,
+     "FALSE": 1,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 2,
+    "requests_ok": 2,
+    "requests_failed": 0,
+    "total_latency_ms": 2119,
+    "avg_latency_ms": 1060,
+    "input_tokens": 88,
+    "output_tokens": 0,
+    "avg_input_tokens": 44,
+    "cost_usd": 0.0,
+    "envelope_ms": 1,
+    "elapsed_s": 2.16
+   },
+   "error": null
+  }
+ },
+ "rbg6Yw1sWHw": {
+  "lecture_id": 392,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 11.979,
+   "stages": {
+    "download": 7.127,
+    "audio": 0.258,
+    "transcribe": 4.552,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 2,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 2.55,
+   "metrics": {
+    "job_id": "86be72f685de44d1afd7922f500eac50",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 2,
+    "findings_verified": 2,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 0,
+     "FALSE": 2,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 2,
+    "requests_ok": 2,
+    "requests_failed": 0,
+    "total_latency_ms": 2493,
+    "avg_latency_ms": 1246,
+    "input_tokens": 99,
+    "output_tokens": 0,
+    "avg_input_tokens": 50,
+    "cost_usd": 0.0,
+    "envelope_ms": 2,
+    "elapsed_s": 2.53
+   },
+   "error": null
+  }
+ },
+ "rPoZnlfhVU8": {
+  "lecture_id": 393,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 6.642,
+   "stages": {
+    "download": 4.048,
+    "audio": 0.255,
+    "transcribe": 2.277,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.268,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "M6jnrNOdydo": {
+  "lecture_id": 394,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 5.357,
+   "stages": {
+    "download": 3.288,
+    "audio": 0.253,
+    "transcribe": 1.771,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "S2TWxO17lKE": {
+  "lecture_id": 395,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 6.652,
+   "stages": {
+    "download": 3.818,
+    "audio": 0.258,
+    "transcribe": 2.53,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.274,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "nqptNaQPz-E": {
+  "lecture_id": 396,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 7.951,
+   "stages": {
+    "download": 5.104,
+    "audio": 0.255,
+    "transcribe": 2.529,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.272,
+   "findings": 1,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.779,
+   "metrics": {
+    "job_id": "481b073853cf4fe5acf33d7de99ebfac",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 1,
+    "findings_verified": 1,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 1,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 1,
+    "requests_ok": 1,
+    "requests_failed": 0,
+    "total_latency_ms": 573,
+    "avg_latency_ms": 573,
+    "input_tokens": 43,
+    "output_tokens": 0,
+    "avg_input_tokens": 43,
+    "cost_usd": 0.0,
+    "envelope_ms": 1,
+    "elapsed_s": 0.6
+   },
+   "error": null
+  }
+ },
+ "jDXWCtTMhek": {
+  "lecture_id": 397,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 10.654,
+   "stages": {
+    "download": 3.037,
+    "audio": 0.253,
+    "transcribe": 7.333,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "i89V5SUOj6s": {
+  "lecture_id": 398,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 9.677,
+   "stages": {
+    "download": 4.048,
+    "audio": 0.253,
+    "transcribe": 5.31,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "pHuqr24WpAk": {
+  "lecture_id": 399,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 13.992,
+   "stages": {
+    "download": 4.825,
+    "audio": 0.253,
+    "transcribe": 8.853,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.273,
+   "findings": 1,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 1.286,
+   "metrics": {
+    "job_id": "c67e411b8c6b4985bcccc9043d86273b",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 1,
+    "findings_verified": 1,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 1,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 1,
+    "requests_ok": 1,
+    "requests_failed": 0,
+    "total_latency_ms": 1145,
+    "avg_latency_ms": 1145,
+    "input_tokens": 45,
+    "output_tokens": 0,
+    "avg_input_tokens": 45,
+    "cost_usd": 0.0,
+    "envelope_ms": 1,
+    "elapsed_s": 1.17
+   },
+   "error": null
+  }
+ },
+ "OULmoafLGaA": {
+  "lecture_id": 400,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 11.549,
+   "stages": {
+    "download": 6.688,
+    "audio": 0.253,
+    "transcribe": 4.552,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "lD6Xwouxgzg": {
+  "lecture_id": 401,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 14.204,
+   "stages": {
+    "download": 8.851,
+    "audio": 0.253,
+    "transcribe": 5.058,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.524,
+   "findings": 3,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 3.318,
+   "metrics": {
+    "job_id": "97f176ca06284b149ba889aea22e4be7",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 3,
+    "findings_verified": 3,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 3,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 1,
+    "requests": 3,
+    "requests_ok": 3,
+    "requests_failed": 0,
+    "total_latency_ms": 3008,
+    "avg_latency_ms": 1003,
+    "input_tokens": 147,
+    "output_tokens": 0,
+    "avg_input_tokens": 49,
+    "cost_usd": 0.0,
+    "envelope_ms": 2,
+    "elapsed_s": 3.05
+   },
+   "error": null
+  }
+ },
+ "NrW4CR4EA7M": {
+  "lecture_id": 402,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 7.386,
+   "stages": {
+    "download": 4.3,
+    "audio": 0.253,
+    "transcribe": 2.782,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.274,
+   "findings": 1,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 1.286,
+   "metrics": {
+    "job_id": "ab0d33b0926447309d730c128f9bbccf",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 1,
+    "findings_verified": 1,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 1,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 1,
+    "requests_ok": 1,
+    "requests_failed": 0,
+    "total_latency_ms": 1141,
+    "avg_latency_ms": 1141,
+    "input_tokens": 45,
+    "output_tokens": 0,
+    "avg_input_tokens": 45,
+    "cost_usd": 0.0,
+    "envelope_ms": 1,
+    "elapsed_s": 1.16
+   },
+   "error": null
+  }
+ },
+ "RfkT3mKLpFw": {
+  "lecture_id": 403,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 12.218,
+   "stages": {
+    "download": 6.832,
+    "transcribe": 5.309,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "__-tu4sRcr0": {
+  "lecture_id": 404,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 13.965,
+   "stages": {
+    "download": 5.085,
+    "audio": 0.257,
+    "transcribe": 8.598,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 2,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 2.55,
+   "metrics": {
+    "job_id": "5fa46ffb5a414b1384c672b1b394957b",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 2,
+    "findings_verified": 2,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 0,
+     "FALSE": 2,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 2,
+    "requests_ok": 2,
+    "requests_failed": 0,
+    "total_latency_ms": 2322,
+    "avg_latency_ms": 1161,
+    "input_tokens": 106,
+    "output_tokens": 0,
+    "avg_input_tokens": 53,
+    "cost_usd": 0.0,
+    "envelope_ms": 1,
+    "elapsed_s": 2.35
+   },
+   "error": null
+  }
+ },
+ "Ll4yePv-DKQ": {
+  "lecture_id": 405,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 12.947,
+   "stages": {
+    "download": 7.083,
+    "audio": 0.255,
+    "transcribe": 5.563,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "sfPwwSAb1dQ": {
+  "lecture_id": 406,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 20.995,
+   "stages": {
+    "download": 6.123,
+    "audio": 0.275,
+    "transcribe": 14.572,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 8.377,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "8ago-15oZg8": {
+  "lecture_id": 407,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 6.437,
+   "stages": {
+    "download": 3.799,
+    "audio": 0.257,
+    "transcribe": 2.278,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "KsicDnvkxL8": {
+  "lecture_id": 408,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 25.133,
+   "stages": {
+    "download": 6.632,
+    "audio": 0.253,
+    "transcribe": 18.212,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "n1R7SckY01s": {
+  "lecture_id": 409,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 22.866,
+   "stages": {
+    "download": 6.072,
+    "audio": 0.253,
+    "transcribe": 16.452,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.272,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "hnvQ98YJq7g": {
+  "lecture_id": 410,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 24.339,
+   "stages": {
+    "download": 18.215,
+    "audio": 0.253,
+    "transcribe": 5.818,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 1,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 14.689,
+   "metrics": {
+    "job_id": "457613e50af64a4a954d6915b9f2d820",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 1,
+    "findings_verified": 1,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 1,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 1,
+    "requests_ok": 1,
+    "requests_failed": 0,
+    "total_latency_ms": 1621,
+    "avg_latency_ms": 1621,
+    "input_tokens": 58,
+    "output_tokens": 0,
+    "avg_input_tokens": 58,
+    "cost_usd": 0.0,
+    "envelope_ms": 5,
+    "elapsed_s": 14.64
+   },
+   "error": null
+  }
+ },
+ "axZbj41JvJA": {
+  "lecture_id": 411,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 15.989,
+   "stages": {
+    "download": 4.806,
+    "audio": 0.253,
+    "transcribe": 10.873,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "G_7t7QJag8U": {
+  "lecture_id": 412,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 12.72,
+   "stages": {
+    "download": 6.842,
+    "audio": 0.253,
+    "transcribe": 5.563,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "NtI0QWDAZh8": {
+  "lecture_id": 413,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 47.636,
+   "stages": {
+    "download": 31.112,
+    "audio": 0.253,
+    "transcribe": 16.183,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.272,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "5dUR_BJ3Zgw": {
+  "lecture_id": 414,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 10.69,
+   "stages": {
+    "download": 5.085,
+    "transcribe": 5.565,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "FoyXwz519zA": {
+  "lecture_id": 415,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 34.729,
+   "stages": {
+    "download": 23.779,
+    "audio": 0.253,
+    "transcribe": 10.62,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "WgdYWrbB1C0": {
+  "lecture_id": 416,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 45.587,
+   "stages": {
+    "download": 37.179,
+    "audio": 0.253,
+    "transcribe": 8.093,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "e-ALuYDBe4E": {
+  "lecture_id": 417,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 12.685,
+   "stages": {
+    "download": 4.554,
+    "audio": 0.253,
+    "transcribe": 7.842,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.268,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "LMnRpKFhn6Q": {
+  "lecture_id": 418,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 11.212,
+   "stages": {
+    "download": 5.568,
+    "transcribe": 5.567,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.268,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "Dy384ZBin2A": {
+  "lecture_id": 419,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 16.71,
+   "stages": {
+    "download": 7.843,
+    "audio": 0.255,
+    "transcribe": 8.597,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.268,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "QUBCYKUT5xI": {
+  "lecture_id": 420,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 21.822,
+   "stages": {
+    "download": 8.354,
+    "audio": 0.253,
+    "transcribe": 13.152,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.272,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "Dn8BRTmpEBI": {
+  "lecture_id": 421,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 12.719,
+   "stages": {
+    "download": 7.349,
+    "audio": 0.258,
+    "transcribe": 5.06,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "sn-l36EuUcE": {
+  "lecture_id": 422,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 18.065,
+   "stages": {
+    "download": 4.069,
+    "audio": 0.255,
+    "transcribe": 13.653,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "PSIXNMdeR9c": {
+  "lecture_id": 423,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 37.791,
+   "stages": {
+    "download": 32.15,
+    "audio": 0.253,
+    "transcribe": 5.31,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "DNfYEnCg8nc": {
+  "lecture_id": 424,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 21.902,
+   "stages": {
+    "download": 5.666,
+    "audio": 0.253,
+    "transcribe": 15.932,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "MU23OHSxIks": {
+  "lecture_id": 425,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 41.249,
+   "stages": {
+    "download": 30.349,
+    "audio": 0.253,
+    "transcribe": 10.622,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.268,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "7PbDM2mbUkI": {
+  "lecture_id": 426,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 10.425,
+   "stages": {
+    "download": 4.814,
+    "transcribe": 5.565,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "kZY6oXH8OeA": {
+  "lecture_id": 427,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 11.931,
+   "stages": {
+    "download": 6.576,
+    "audio": 0.256,
+    "transcribe": 5.057,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "JxAQSYcmAo8": {
+  "lecture_id": 428,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 18.058,
+   "stages": {
+    "download": 6.886,
+    "audio": 0.253,
+    "transcribe": 10.873,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "Q6Xoim0yL3o": {
+  "lecture_id": 429,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 11.916,
+   "stages": {
+    "download": 5.563,
+    "audio": 0.255,
+    "transcribe": 6.068,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "o5EzUjPUiRQ": {
+  "lecture_id": 430,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 21.029,
+   "stages": {
+    "download": 4.553,
+    "audio": 0.257,
+    "transcribe": 16.186,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "3Yy8eN5pevg": {
+  "lecture_id": 431,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 46.341,
+   "stages": {
+    "download": 24.793,
+    "audio": 0.253,
+    "transcribe": 21.239,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "gsxNzBaJ-2k": {
+  "lecture_id": 432,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 13.433,
+   "stages": {
+    "download": 5.563,
+    "audio": 0.253,
+    "transcribe": 7.591,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "KNXcw9y3ynM": {
+  "lecture_id": 433,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 27.124,
+   "stages": {
+    "download": 14.417,
+    "audio": 0.253,
+    "transcribe": 12.393,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.523,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "mK2sbzF89Ro": {
+  "lecture_id": 434,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 35.214,
+   "stages": {
+    "download": 15.444,
+    "audio": 0.253,
+    "transcribe": 19.471,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.268,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "UMqfG5E0Ve8": {
+  "lecture_id": 435,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 13.71,
+   "stages": {
+    "download": 8.1,
+    "transcribe": 5.565,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.268,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "JnlYlk2Pw5c": {
+  "lecture_id": 436,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 16.225,
+   "stages": {
+    "download": 10.124,
+    "audio": 0.253,
+    "transcribe": 5.818,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "XmThCAwebP8": {
+  "lecture_id": 437,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 12.707,
+   "stages": {
+    "download": 7.338,
+    "audio": 0.257,
+    "transcribe": 5.061,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "YtHiFgSQwP8": {
+  "lecture_id": 438,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 9.418,
+   "stages": {
+    "download": 4.046,
+    "audio": 0.253,
+    "transcribe": 5.057,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "rj3E5LEm0Lo": {
+  "lecture_id": 439,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 10.201,
+   "stages": {
+    "download": 4.327,
+    "audio": 0.253,
+    "transcribe": 5.564,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "0aResjk3Rrw": {
+  "lecture_id": 440,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 9.453,
+   "stages": {
+    "download": 3.802,
+    "audio": 0.253,
+    "transcribe": 5.311,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "75su7iHazuU": {
+  "lecture_id": 441,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 10.174,
+   "stages": {
+    "download": 4.311,
+    "audio": 0.253,
+    "transcribe": 5.563,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "77l4gQYInks": {
+  "lecture_id": 442,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 11.2,
+   "stages": {
+    "download": 5.819,
+    "audio": 0.257,
+    "transcribe": 5.057,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "47nPv9Fmiqc": {
+  "lecture_id": 443,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 11.225,
+   "stages": {
+    "download": 5.611,
+    "transcribe": 5.568,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "omLrgq2BeNQ": {
+  "lecture_id": 444,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 13.212,
+   "stages": {
+    "download": 7.588,
+    "audio": 0.253,
+    "transcribe": 5.311,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "dsXqpPQp_Ag": {
+  "lecture_id": 445,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 21.036,
+   "stages": {
+    "download": 7.089,
+    "audio": 0.253,
+    "transcribe": 13.669,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "cCEws0sholg": {
+  "lecture_id": 446,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 13.243,
+   "stages": {
+    "download": 7.084,
+    "audio": 0.256,
+    "transcribe": 5.816,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "vIx9zjcYKtg": {
+  "lecture_id": 447,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 11.425,
+   "stages": {
+    "download": 5.824,
+    "audio": 0.253,
+    "transcribe": 5.312,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "35yLhOJeHZ4": {
+  "lecture_id": 448,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 22.593,
+   "stages": {
+    "download": 5.333,
+    "audio": 0.253,
+    "transcribe": 16.945,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "fyJG4uhnj_c": {
+  "lecture_id": 449,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 13.242,
+   "stages": {
+    "download": 7.336,
+    "audio": 0.253,
+    "transcribe": 5.564,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "W6ZQSk91KKw": {
+  "lecture_id": 450,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 20.308,
+   "stages": {
+    "download": 14.951,
+    "audio": 0.253,
+    "transcribe": 5.058,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "nc1thYU8FmU": {
+  "lecture_id": 451,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 18.048,
+   "stages": {
+    "download": 12.394,
+    "transcribe": 5.567,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.268,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "hu6X543WUaY": {
+  "lecture_id": 452,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 22.597,
+   "stages": {
+    "download": 5.831,
+    "audio": 0.255,
+    "transcribe": 16.441,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "akxJTodKN8g": {
+  "lecture_id": 453,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 28.923,
+   "stages": {
+    "download": 17.961,
+    "audio": 0.253,
+    "transcribe": 10.62,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "J7PSc8ihjHM": {
+  "lecture_id": 454,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 15.753,
+   "stages": {
+    "download": 7.597,
+    "audio": 0.253,
+    "transcribe": 7.841,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "b8Fzcr5xT5k": {
+  "lecture_id": 455,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 17.792,
+   "stages": {
+    "download": 5.616,
+    "audio": 0.253,
+    "transcribe": 11.888,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "BAk7FPSjwTg": {
+  "lecture_id": 456,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 20.531,
+   "stages": {
+    "download": 6.382,
+    "audio": 0.259,
+    "transcribe": 13.866,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.268,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "jyKs6nSj6Ow": {
+  "lecture_id": 457,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 11.244,
+   "stages": {
+    "download": 4.82,
+    "audio": 0.253,
+    "transcribe": 6.083,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "jujxnOBSplE": {
+  "lecture_id": 507,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 12.176,
+   "stages": {
+    "download": 4.3,
+    "audio": 0.253,
+    "transcribe": 7.587,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.277,
+   "findings": 1,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 15.115,
+   "metrics": {
+    "job_id": "7f6b11efb87e451faf8e6b2480c261da",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 1,
+    "findings_verified": 1,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 1,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 1,
+    "requests_ok": 1,
+    "requests_failed": 0,
+    "total_latency_ms": 1334,
+    "avg_latency_ms": 1334,
+    "input_tokens": 64,
+    "output_tokens": 0,
+    "avg_input_tokens": 64,
+    "cost_usd": 0.0,
+    "envelope_ms": 7,
+    "elapsed_s": 15.07
+   },
+   "error": null
+  }
+ },
+ "JwkPq7kBDSU": {
+  "lecture_id": 460,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 22.856,
+   "stages": {
+    "download": 6.868,
+    "audio": 0.253,
+    "transcribe": 15.688,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "MSsi62ueGHM": {
+  "lecture_id": 461,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 13.217,
+   "stages": {
+    "download": 7.586,
+    "audio": 0.253,
+    "transcribe": 5.31,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.275,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "vxyo0q2aRTs": {
+  "lecture_id": 462,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 13.733,
+   "stages": {
+    "download": 6.071,
+    "audio": 0.253,
+    "transcribe": 7.337,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "_sbJrCfA3wo": {
+  "lecture_id": 463,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 16.234,
+   "stages": {
+    "download": 6.326,
+    "audio": 0.253,
+    "transcribe": 9.613,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "RNk__sdFedU": {
+  "lecture_id": 464,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 21.025,
+   "stages": {
+    "download": 9.865,
+    "audio": 0.253,
+    "transcribe": 10.878,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "oYLiGnOnc0o": {
+  "lecture_id": 465,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 29.629,
+   "stages": {
+    "download": 11.636,
+    "transcribe": 17.958,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "G0q1suwUVrw": {
+  "lecture_id": 466,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 128.271,
+   "stages": {
+    "download": 121.655,
+    "audio": 0.253,
+    "transcribe": 6.323,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "lICeQU_6J0w": {
+  "lecture_id": 467,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 11.3,
+   "stages": {
+    "download": 6.404,
+    "audio": 0.253,
+    "transcribe": 4.554,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "4xaanwGinyg": {
+  "lecture_id": 468,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 11.677,
+   "stages": {
+    "download": 6.322,
+    "audio": 0.256,
+    "transcribe": 5.057,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "X4_JE6SHh9w": {
+  "lecture_id": 469,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 11.957,
+   "stages": {
+    "download": 6.07,
+    "audio": 0.257,
+    "transcribe": 5.563,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.268,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "eCBAZnrjQLs": {
+  "lecture_id": 470,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 6.874,
+   "stages": {
+    "download": 4.047,
+    "audio": 0.253,
+    "transcribe": 2.528,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "4Y4JqGd1AcE": {
+  "lecture_id": 471,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 8.904,
+   "stages": {
+    "download": 4.553,
+    "audio": 0.253,
+    "transcribe": 4.045,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.268,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "GFueoXH0Pr8": {
+  "lecture_id": 472,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 13.736,
+   "stages": {
+    "download": 5.312,
+    "audio": 0.257,
+    "transcribe": 8.104,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "smCCwci56fA": {
+  "lecture_id": 473,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 9.923,
+   "stages": {
+    "download": 4.299,
+    "audio": 0.255,
+    "transcribe": 5.312,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.274,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "KX9J7XMG-3Q": {
+  "lecture_id": 474,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 7.687,
+   "stages": {
+    "download": 5.313,
+    "audio": 0.253,
+    "transcribe": 2.024,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "jmmF9PGEg20": {
+  "lecture_id": 475,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 9.436,
+   "stages": {
+    "download": 6.858,
+    "audio": 0.254,
+    "transcribe": 2.276,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "Hlil5tCereY": {
+  "lecture_id": 476,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 8.899,
+   "stages": {
+    "download": 6.575,
+    "audio": 0.255,
+    "transcribe": 2.024,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.268,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "P_hbCRBU_jA": {
+  "lecture_id": 477,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 8.427,
+   "stages": {
+    "download": 5.819,
+    "audio": 0.257,
+    "transcribe": 2.296,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "zlNDiim9SKc": {
+  "lecture_id": 478,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 8.679,
+   "stages": {
+    "download": 6.118,
+    "audio": 0.253,
+    "transcribe": 2.277,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.268,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "SqQvLAe7dtc": {
+  "lecture_id": 479,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 6.914,
+   "stages": {
+    "download": 3.793,
+    "audio": 0.253,
+    "transcribe": 2.781,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "7F6zQj7Sxzo": {
+  "lecture_id": 480,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 8.191,
+   "stages": {
+    "download": 5.827,
+    "audio": 0.254,
+    "transcribe": 2.024,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "OGXm2slbzWU": {
+  "lecture_id": 481,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 8.156,
+   "stages": {
+    "download": 3.544,
+    "transcribe": 4.551,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "axSlrq0El0s": {
+  "lecture_id": 482,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 7.908,
+   "stages": {
+    "download": 5.06,
+    "audio": 0.257,
+    "transcribe": 2.529,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 1,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.78,
+   "metrics": {
+    "job_id": "da4bb487d71f4670a89151cbdfec9142",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 1,
+    "findings_verified": 1,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 1,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 1,
+    "requests_ok": 1,
+    "requests_failed": 0,
+    "total_latency_ms": 591,
+    "avg_latency_ms": 591,
+    "input_tokens": 42,
+    "output_tokens": 0,
+    "avg_input_tokens": 42,
+    "cost_usd": 0.0,
+    "envelope_ms": 1,
+    "elapsed_s": 0.61
+   },
+   "error": null
+  }
+ },
+ "l2iyi0hz2sY": {
+  "lecture_id": 483,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 8.165,
+   "stages": {
+    "download": 5.31,
+    "audio": 0.253,
+    "transcribe": 2.529,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "yDxXjCDO6vU": {
+  "lecture_id": 484,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 9.684,
+   "stages": {
+    "download": 4.066,
+    "audio": 0.256,
+    "transcribe": 5.058,
+    "save": 0.253
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "W1a6FKaHM44": {
+  "lecture_id": 485,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 13.256,
+   "stages": {
+    "download": 5.6,
+    "audio": 0.253,
+    "transcribe": 7.335,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "wLQl4cjToy4": {
+  "lecture_id": 486,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 11.432,
+   "stages": {
+    "download": 7.088,
+    "audio": 0.253,
+    "transcribe": 4.052,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "46D7kdDKGcU": {
+  "lecture_id": 487,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 9.143,
+   "stages": {
+    "download": 6.584,
+    "audio": 0.253,
+    "transcribe": 2.276,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.268,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "2rz6aWO3ikg": {
+  "lecture_id": 488,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 6.884,
+   "stages": {
+    "download": 3.807,
+    "audio": 0.253,
+    "transcribe": 2.782,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "GoY6rOGSpHw": {
+  "lecture_id": 489,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 6.367,
+   "stages": {
+    "download": 3.541,
+    "audio": 0.256,
+    "transcribe": 2.529,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "VubJ2zmtAzo": {
+  "lecture_id": 490,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 8.153,
+   "stages": {
+    "download": 3.29,
+    "audio": 0.254,
+    "transcribe": 4.552,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "oB5xjRSMeyA": {
+  "lecture_id": 491,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 10.946,
+   "stages": {
+    "download": 5.586,
+    "audio": 0.257,
+    "transcribe": 5.058,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.271,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "iGW2deI-R5A": {
+  "lecture_id": 492,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 10.165,
+   "stages": {
+    "download": 5.311,
+    "audio": 0.254,
+    "transcribe": 4.553,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "J9-xOVvnwqs": {
+  "lecture_id": 493,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 10.706,
+   "stages": {
+    "download": 4.825,
+    "audio": 0.259,
+    "transcribe": 5.562,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "U9gkjFUlYqg": {
+  "lecture_id": 494,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 8.453,
+   "stages": {
+    "download": 5.853,
+    "audio": 0.258,
+    "transcribe": 2.276,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "iDj48LKwueY": {
+  "lecture_id": 495,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 8.36,
+   "stages": {
+    "download": 3.541,
+    "transcribe": 4.804,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.268,
+   "findings": 1,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.778,
+   "metrics": {
+    "job_id": "3029b6434bb7419f98107c407eb40426",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 1,
+    "findings_verified": 1,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 1,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 1,
+    "requests_ok": 1,
+    "requests_failed": 0,
+    "total_latency_ms": 721,
+    "avg_latency_ms": 721,
+    "input_tokens": 55,
+    "output_tokens": 0,
+    "avg_input_tokens": 55,
+    "cost_usd": 0.0,
+    "envelope_ms": 1,
+    "elapsed_s": 0.74
+   },
+   "error": null
+  }
+ },
+ "oNhOzY_fxS8": {
+  "lecture_id": 496,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 8.699,
+   "stages": {
+    "download": 3.566,
+    "audio": 0.257,
+    "transcribe": 4.804,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "4qYIXa1ThS4": {
+  "lecture_id": 497,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 9.445,
+   "stages": {
+    "download": 6.576,
+    "audio": 0.253,
+    "transcribe": 2.53,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.268,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "6UsyEGoQL3A": {
+  "lecture_id": 498,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 9.421,
+   "stages": {
+    "download": 4.817,
+    "audio": 0.253,
+    "transcribe": 4.299,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "-Z4yftNEWgM": {
+  "lecture_id": 499,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 6.378,
+   "stages": {
+    "download": 3.543,
+    "audio": 0.253,
+    "transcribe": 2.529,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 1,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.528,
+   "metrics": {
+    "job_id": "f5f4905e776040bface165d29f24bd31",
+    "status": "done",
+    "provider": "laya",
+    "model": "ZenoAbderrahim/laya-wahy-r6-v3_mixed",
+    "findings_total": 1,
+    "findings_verified": 1,
+    "findings_failed": 0,
+    "verdict_counts": {
+     "CORRECT": 1,
+     "FALSE": 0,
+     "NOT_SURE": 0
+    },
+    "clipped": 0,
+    "requests": 1,
+    "requests_ok": 1,
+    "requests_failed": 0,
+    "total_latency_ms": 495,
+    "avg_latency_ms": 495,
+    "input_tokens": 46,
+    "output_tokens": 0,
+    "avg_input_tokens": 46,
+    "cost_usd": 0.0,
+    "envelope_ms": 1,
+    "elapsed_s": 0.51
+   },
+   "error": null
+  }
+ },
+ "IDoLutnI-O4": {
+  "lecture_id": 500,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 6.389,
+   "stages": {
+    "download": 4.072,
+    "audio": 0.256,
+    "transcribe": 2.023,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "J7rhG0lDW0A": {
+  "lecture_id": 501,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 11.43,
+   "stages": {
+    "download": 6.833,
+    "audio": 0.256,
+    "transcribe": 4.3,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "0WSHBJKE7kM": {
+  "lecture_id": 502,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 8.661,
+   "stages": {
+    "download": 5.832,
+    "audio": 0.255,
+    "transcribe": 2.528,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "Yd_77C8VN0Y": {
+  "lecture_id": 503,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 6.894,
+   "stages": {
+    "download": 4.054,
+    "audio": 0.255,
+    "transcribe": 2.529,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.268,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "PoebzTdIY1U": {
+  "lecture_id": 504,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 14.217,
+   "stages": {
+    "download": 9.362,
+    "audio": 0.253,
+    "transcribe": 4.551,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.269,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "Whqhv3lRu-U": {
+  "lecture_id": 505,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 12.006,
+   "stages": {
+    "download": 4.368,
+    "audio": 0.253,
+    "transcribe": 7.332,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
+  }
+ },
+ "d4PIoLvoua4": {
+  "lecture_id": 506,
+  "transcribe": {
+   "status": "done",
+   "wall_s": 9.495,
+   "stages": {
+    "download": 4.882,
+    "audio": 0.253,
+    "transcribe": 4.298,
+    "save": 0.0
+   },
+   "error": null
+  },
+  "detect": {
+   "status": "done",
+   "wall_s": 0.27,
+   "findings": 0,
+   "error": null
+  },
+  "verify": {
+   "status": "done",
+   "wall_s": 0.0,
+   "skipped": "no findings"
   }
  }
 }
