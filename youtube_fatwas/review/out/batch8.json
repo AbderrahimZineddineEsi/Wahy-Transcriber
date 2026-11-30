@@ -1,0 +1,592 @@
+[
+ {
+  "video_id": "up9rjaKTnlA",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "-mI0a__O7ZY",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الإخلاص 1",
+    "excerpt": "قل هو الله أحد",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "FMxwuEGhGJg",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "FtEcsan81EY",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "eBp6Ygi0zu4",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "صلوا علي حيث كنتم فإن صلاتكم تبلغني",
+    "excerpt": "صلوا عليها حيث كنتم، فإن صلاتكم تبلغني",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "7447zdghUHc",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "-JPrCwTALWg",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "A5jI7u8XoaA",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "المائدة 35 / الإسراء 57",
+    "excerpt": "يبتغون إليه الوسيلة أي القرب منه",
+    "finding_id": null
+   },
+   {
+    "type": "QURAN",
+    "ref": "الإسراء 57",
+    "excerpt": "يبتغون إلى ربهم الوسيلة",
+    "finding_id": 118
+   }
+  ],
+  "findings": [
+   {
+    "id": 118,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": false,
+    "note": "span overruns into the sheikh's gloss 'يعني القرب'"
+   }
+  ]
+ },
+ {
+  "video_id": "CcB-Pg1HY18",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "لعن الله الواشمة والمستوشمة",
+    "excerpt": "لعان الله الوشم والمستوشم",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "JxXsTs78l_c",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "lKdKZ5YkbUQ",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "n0btqq5RUJI",
+  "asr_quality": "good",
+  "asr_note": "hallucinated tail 'ترجمة نانسي قنقر'",
+  "gt_quotes": [],
+  "findings": [
+   {
+    "id": 119,
+    "real_quote": false,
+    "ref_ok": null,
+    "laya_ok": null,
+    "boundary_ok": null,
+    "note": "names the mosque, not the verse"
+   }
+  ]
+ },
+ {
+  "video_id": "x2U5-_9JP-g",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "7_fUIeS2jK0",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": [
+   {
+    "id": 120,
+    "real_quote": false,
+    "ref_ok": null,
+    "laya_ok": null,
+    "boundary_ok": null,
+    "note": "questioner narrates the case, not the hadith"
+   }
+  ]
+ },
+ {
+  "video_id": "x7nCGr5lfkA",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "HfMC0biVz1Y",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "إن الله طيب لا يقبل إلا طيبا",
+    "excerpt": "إن الله طيب لا يقبل إلا طيب",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "dHfNcajQkvA",
+  "asr_quality": "good",
+  "asr_note": "hallucinated tail 'ترجمة نانسي قنقر'",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "أسألك بكل اسم هو لك سميت به نفسك",
+    "excerpt": "أسألك بكل اسمٍ ولك سمَّيت به نفسك",
+    "finding_id": 121
+   },
+   {
+    "type": "QURAN",
+    "ref": "الأعراف 180",
+    "excerpt": "ولله الأسماء والحُسنى فادعوه بها",
+    "finding_id": 122
+   },
+   {
+    "type": "HADITH",
+    "ref": "إن لله تسعة وتسعين اسما",
+    "excerpt": "إن لله تسعةً وتسعين اسمًا مئةً إلا واحدة",
+    "finding_id": 123
+   }
+  ],
+  "findings": [
+   {
+    "id": 121,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 122,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 123,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "C2gjIIZEKfM",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "ljF1026AXR4",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "drKhqIRDY8I",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "EWKLj-1mJvU",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "gfI2gIndFBQ",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "kSIlrVb9x_I",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "البقرة 255",
+    "excerpt": "ولا يحيطون بشيء من علمه إلا بما شاء",
+    "finding_id": 124
+   }
+  ],
+  "findings": [
+   {
+    "id": 124,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "MOxSRzCRAI0",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "النساء 29",
+    "excerpt": "ولا تقتلوا أمفسكم، إن الله كان بكم رحيم",
+    "finding_id": 125
+   },
+   {
+    "type": "QURAN",
+    "ref": "النساء 30",
+    "excerpt": "ومن يفعل ذلك عدواناً وظلماً فسوف نصليه ناراً",
+    "finding_id": 126
+   },
+   {
+    "type": "HADITH",
+    "ref": "من قتل نفسه بحديدة",
+    "excerpt": "من قتل نفسه بحديدة، فحديدته بيده",
+    "finding_id": 127
+   }
+  ],
+  "findings": [
+   {
+    "id": 125,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 126,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 127,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "Yzdb2RC0km0",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "GJi80tfb8YI",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "JEh1fqlUhR4",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الشورى 11",
+    "excerpt": "ليس كمثله شيء",
+    "finding_id": 128
+   }
+  ],
+  "findings": [
+   {
+    "id": 128,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "kep6jaqf9Ik",
+  "asr_quality": "good",
+  "asr_note": "hallucinated tail 'ترجمة نانسي قنقر'",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "Aqt3MdE5vHw",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "طه 5",
+    "excerpt": "الرحمن على العرش استواء",
+    "finding_id": 129
+   }
+  ],
+  "findings": [
+   {
+    "id": 129,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": "Malik's saying that follows is a scholar's words, not counted"
+   }
+  ]
+ },
+ {
+  "video_id": "M-NSONxE5is",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "MXhL3is24Yg",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "إن القلوب بين إصبعين من أصابع الرحمن",
+    "excerpt": "إن قلوب العباد بين أصبعين من أصابع الرحمن",
+    "finding_id": 130
+   },
+   {
+    "type": "QURAN",
+    "ref": "الأنبياء 104",
+    "excerpt": "يوم نطوي السماء كطي السجل للكتب",
+    "finding_id": 131
+   }
+  ],
+  "findings": [
+   {
+    "id": 130,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 131,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "KkiPT4qwcWs",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "qxJ1ddc0Z0s",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "النمل 62",
+    "excerpt": "ويجعلكم خلفاء الأرض",
+    "finding_id": 132
+   },
+   {
+    "type": "HADITH",
+    "ref": "اللهم أنت الصاحب في السفر والخليفة في الأهل",
+    "excerpt": "اللهم أنت الصاحب في السفر، والخليفة في الأهل",
+    "finding_id": 133
+   },
+   {
+    "type": "HADITH",
+    "ref": "الدجال: إن يخرج وأنا فيكم فأنا حجيجه وإلا فالله خليفتي على كل مسلم",
+    "excerpt": "إن يظهر وأنا فيكم فأنا حجيج، وإلا فالله خليفتي على كل مسلم",
+    "finding_id": 134
+   }
+  ],
+  "findings": [
+   {
+    "id": 132,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 133,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 134,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": false,
+    "note": "stops before 'وإلا فالله خليفتي'; finding 135 overlaps it"
+   },
+   {
+    "id": 135,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": false,
+    "note": "overlaps 134, same hadith, cut before 'مسلم'"
+   }
+  ]
+ },
+ {
+  "video_id": "V6UpDNbrOT8",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "أفضل الصيام بعد شهر رمضان شهر الله المحرم",
+    "excerpt": "أخضل الصيام بعد شهر رمضان شهر الله الذي تدعونه المحرم",
+    "finding_id": 136
+   },
+   {
+    "type": "HADITH",
+    "ref": "كان يصوم حتى نقول لا يفطر",
+    "excerpt": "يصوم حتى نقول لا يفطر، وكان يفطر حتى نقول لا يصوم",
+    "finding_id": 137
+   },
+   {
+    "type": "HADITH",
+    "ref": "أما أنا فأصوم وأفطر",
+    "excerpt": "وأنا أصوم وأفطر",
+    "finding_id": null
+   }
+  ],
+  "findings": [
+   {
+    "id": 136,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 137,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "cFvSSxrXxQw",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "IvsVn2C5gNU",
+  "asr_quality": "good",
+  "asr_note": "hallucinated tail 'ترجمة نانسي قنقر'",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "النساء 145",
+    "excerpt": "الدرك الأسفل من النار",
+    "finding_id": 138
+   }
+  ],
+  "findings": [
+   {
+    "id": 138,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ }
+]

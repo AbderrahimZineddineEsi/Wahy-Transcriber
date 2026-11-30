@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import statistics as st
 from collections import Counter, defaultdict
 from datetime import datetime
@@ -27,11 +28,17 @@ def load_fatwas() -> list[dict]:
     return [json.loads(x) for x in (DATA / "fatwas.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
 
 
-def packets(n_batches: int) -> None:
+def packets(n_batches: int, first: int = 1) -> None:
+    """Pack the fatwas no review covers yet into n batches, named batch<first>, batch<first+1>, ..."""
     out = REVIEW / "packets"
     out.mkdir(parents=True, exist_ok=True)
+    done = set()
+    for p in (REVIEW / "out").glob("*.json"):
+        done |= {rv["video_id"] for rv in json.loads(p.read_text(encoding="utf-8"))}
     items = []
     for r in load_fatwas():
+        if r["video_id"] in done:
+            continue
         items.append({
             "video_id": r["video_id"], "title": r["title"], "transcript": r["transcript"],
             "findings": [{
@@ -43,8 +50,8 @@ def packets(n_batches: int) -> None:
     size = -(-len(items) // n_batches)
     for b in range(n_batches):
         chunk = items[b * size:(b + 1) * size]
-        (out / f"batch{b + 1}.json").write_text(json.dumps(chunk, ensure_ascii=False, indent=1))
-        print(f"batch{b + 1}: {len(chunk)} fatwas, {sum(len(c['findings']) for c in chunk)} findings")
+        (out / f"batch{first + b}.json").write_text(json.dumps(chunk, ensure_ascii=False, indent=1))
+        print(f"batch{first + b}: {len(chunk)} fatwas, {sum(len(c['findings']) for c in chunk)} findings")
 
 
 def prf(tp: int, fp: int, fn: int) -> dict:
@@ -55,44 +62,99 @@ def prf(tp: int, fp: int, fn: int) -> dict:
             "f1": f1 and round(f1, 3)}
 
 
+_AR_DIAC = re.compile(r"[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]")
+
+
+def _norm(w: str) -> str:
+    w = _AR_DIAC.sub("", w)
+    w = re.sub(r"[إأآٱ]", "ا", w).replace("ى", "ي").replace("ة", "ه").replace("ؤ", "ء").replace("ئ", "ء")
+    return re.sub(r"[^\w]", "", w)
+
+
+def _locate(words: list[str], excerpt: str):
+    """The (start, end) word span where the excerpt is said: best window by shared words, at least half."""
+    ex = [_norm(w) for w in excerpt.split() if _norm(w)]
+    best = None
+    for i in range(0, max(0, len(words) - len(ex)) + 1):
+        hit = sum(1 for j, w in enumerate(ex) if i + j < len(words) and words[i + j] == w)
+        if best is None or hit > best[2]:
+            best = (i, i + len(ex) - 1, hit)
+    return best[:2] if ex and best and best[2] / len(ex) >= 0.5 else None
+
+
+def _judgements() -> dict:
+    """Reviewer verdicts per finding, keyed by (video, unit_id, word_start, word_end), so they survive a re-detection
+    that renumbers the findings. Old reviews name findings by the ids of the run they saw (fatwas_run1.jsonl)."""
+    sig = {}
+    for snap in ("fatwas_run1.jsonl", "fatwas.jsonl"):
+        p = DATA / snap
+        if p.exists():
+            for line in p.read_text(encoding="utf-8").splitlines():
+                r = json.loads(line)
+                for f in r["findings"]:
+                    sig.setdefault((snap, r["video_id"], f["id"]), (r["video_id"], f["unit_id"], f["word_start"], f["word_end"]))
+    out = {}
+    for p in sorted((REVIEW / "out").glob("*.json")):
+        snap = "fatwas_run1.jsonl" if int(p.stem[5:]) <= 4 else "fatwas.jsonl"   # batches 1-4 saw run 1
+        for rv in json.loads(p.read_text(encoding="utf-8")):
+            for j in rv.get("findings", []):
+                k = sig.get((snap, rv["video_id"], j["id"]))
+                if k:
+                    out[k] = j
+    return out
+
+
 def quality() -> dict:
     fatwas = {r["video_id"]: r for r in load_fatwas()}
     reviews = {}
     for p in sorted((REVIEW / "out").glob("*.json")):
         for rv in json.loads(p.read_text(encoding="utf-8")):
             reviews[rv["video_id"]] = rv
+    judged = _judgements()
     eng = defaultdict(Counter)    # by type: tp fp fn
     laya = defaultdict(Counter)   # by type: tp fp fn tn not_sure
-    ref_ok, bnd = Counter(), Counter()
-    asr = Counter()
+    ref_ok, bnd, asr, how = Counter(), Counter(), Counter(), Counter()
     per_fatwa, missing = [], [v for v in fatwas if v not in reviews]
+    kind = lambda t: "QURAN" if t == "QURAN" else "HADITH"   # dhikr scored with hadith
+    missed = []
     for vid, rv in reviews.items():
         fw = fatwas.get(vid)
         if not fw:
             continue
         asr[rv.get("asr_quality", "?")] += 1
-        fmap = {f["id"]: f for f in fw["findings"]}
-        judged = {j["id"]: j for j in rv.get("findings", [])}
-        for fid, f in fmap.items():
-            j = judged.get(fid)
-            if j is None:
+        words = [_norm(w) for w in fw["transcript"].split()]
+        gts = [(q, _locate(words, q.get("excerpt", ""))) for q in rv.get("gt_quotes", [])]
+        unplaced = sum(1 for _, at in gts if at is None)
+        how["gt_unplaced"] += unplaced
+        for q, at in gts:
+            if at is None:
+                eng[kind(q.get("type"))]["fn"] += 1
+                missed.append(f"{vid} {q.get('type')} {q.get('ref')} (excerpt not found in transcript)")
                 continue
-            t, real = f["type"], bool(j.get("real_quote"))
+            hit = any(f["word_start"] <= at[1] + 1 and f["word_end"] >= at[0] - 1 for f in fw["findings"])
+            if not hit:
+                eng[kind(q.get("type"))]["fn"] += 1
+                missed.append(f"{vid} {q.get('type')} {q.get('ref')}: {q.get('excerpt')}")
+        for f in fw["findings"]:
+            t = kind(f["type"])
+            j = judged.get((vid, f["unit_id"], f["word_start"], f["word_end"]))
+            if j is not None:
+                real, how["judged"] = bool(j.get("real_quote")), how["judged"] + 1
+            else:
+                real = any(at and f["word_start"] <= at[1] + 1 and f["word_end"] >= at[0] - 1 for _, at in gts)
+                how["by_overlap"] += 1
             verdict = (f["laya"] or {}).get("verdict")
             eng[t]["tp" if real else "fp"] += 1
             if verdict == "NOT_SURE":
                 laya[t]["not_sure"] += 1
             accepted = verdict == "CORRECT"
             laya[t][("tp" if accepted else "fn") if real else ("fp" if accepted else "tn")] += 1
-            if real and j.get("ref_ok") is not None:
+            if j is not None and real and j.get("ref_ok") is not None:
                 ref_ok["ok" if j["ref_ok"] else "wrong"] += 1
-            if real and j.get("boundary_ok") is not None:
+            if j is not None and real and j.get("boundary_ok") is not None:
                 claimed_cut = (f["laya"] or {}).get("boundary") not in (None, "", "OK", "COMPLETE")
                 bnd[("span_ok" if j["boundary_ok"] else "span_bad") + ("/laya_says_cut" if claimed_cut else "/laya_says_ok")] += 1
-        for q in rv.get("gt_quotes", []):
-            if q.get("finding_id") in (None, "null") or q.get("finding_id") not in fmap:
-                eng[q.get("type", "?")]["fn"] += 1
-        per_fatwa.append({"video_id": vid, "gt": len(rv.get("gt_quotes", [])), "findings": len(fmap)})
+        per_fatwa.append({"video_id": vid, "gt": len(gts), "findings": len(fw["findings"])})
 
     def total(c: dict) -> Counter:
         s = Counter()
@@ -101,19 +163,23 @@ def quality() -> dict:
         return s
 
     et, lt = total(eng), total(laya)
+    # engine TP counts findings, FN counts quotes: recall uses quotes found = gt - fn
+    gt_n = sum(p["gt"] for p in per_fatwa)
     return {
         "reviewed": len(reviews), "not_reviewed": missing,
         "fatwas_with_quotes": sum(1 for p in per_fatwa if p["gt"]),
-        "gt_quotes": sum(p["gt"] for p in per_fatwa),
+        "gt_quotes": gt_n, "finding_truth": dict(how),
         "asr_quality": dict(asr),
         "engine": {"all": prf(et["tp"], et["fp"], et["fn"]),
                    **{t: prf(c["tp"], c["fp"], c["fn"]) for t, c in eng.items()}},
+        "engine_quote_recall": round(1 - et["fn"] / max(1, gt_n), 3),
         "engine_ref_accuracy": dict(ref_ok),
         "laya": {"all": {**prf(lt["tp"], lt["fp"], lt["fn"]), "tn": lt["tn"], "not_sure": lt["not_sure"],
                          "accuracy": round((lt["tp"] + lt["tn"]) / max(1, sum(lt[k] for k in ("tp", "fp", "fn", "tn"))), 3)},
                  **{t: {**prf(c["tp"], c["fp"], c["fn"]), "tn": c["tn"], "not_sure": c["not_sure"]} for t, c in laya.items()}},
         "end_to_end": prf(lt["tp"], lt["fp"], et["fn"] + lt["fn"]),
         "boundary": dict(bnd),
+        "engine_missed": missed,
     }
 
 
@@ -189,9 +255,10 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["packets", "report"])
     ap.add_argument("--batches", type=int, default=4)
+    ap.add_argument("--first", type=int, default=1, help="number of the first new batch")
     a = ap.parse_args()
     if a.cmd == "packets":
-        packets(a.batches)
+        packets(a.batches, a.first)
     else:
         rep = {"resources": resources(), "quality": quality() if (REVIEW / "out").exists() else None}
         (DATA / "report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=2))

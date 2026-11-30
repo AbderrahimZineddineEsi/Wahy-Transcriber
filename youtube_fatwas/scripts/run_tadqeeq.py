@@ -20,6 +20,7 @@ Outputs (youtube_fatwas/data/):
 from __future__ import annotations
 
 import argparse
+import fcntl
 import json
 import re
 import subprocess
@@ -44,7 +45,7 @@ def now() -> float:
 
 def clean_title(raw: str) -> str:
     """'[254 /641] question text الشيخ صالح الفوزان' -> 'question text'."""
-    t = re.sub(r"^\s*\[\s*\d+\s*[/-]\s*\d+\s*\]\s*", "", raw)
+    t = re.sub(r"^\s*\[\s*\d+\s*[/-]\s*\d+\s*\]\s*", "", raw or "")   # deleted / private videos have no title
     t = re.sub(r"\s*[-|–]?\s*(?:ل?لشيخ|الشيخ|معالي الشيخ)?\s*(?:العلامة\s*)?(?:د\.?\s*)?صالح\s*(?:بن\s*)?(?:فوزان\s*)?ال?فوزان|\s*[-|–]?\s*الشيخ\s+الفوزان\s*$", "", t)
     return t.strip()
 
@@ -54,7 +55,6 @@ class Run:
         self.base = base.rstrip("/")
         self.s = requests.Session()
         self.state_path = DATA / "state.json"
-        self.state = json.loads(self.state_path.read_text()) if self.state_path.exists() else {}
         METRICS.mkdir(parents=True, exist_ok=True)
         self.events = (METRICS / "events.jsonl").open("a", encoding="utf-8")
 
@@ -65,10 +65,23 @@ class Run:
             raise RuntimeError(f"{method} {path} -> {r.status_code}: {r.text[:400]}")
         return r.json() if r.content else None
 
-    def save(self) -> None:
-        tmp = self.state_path.with_suffix(".tmp")
-        tmp.write_text(json.dumps(self.state, ensure_ascii=False, indent=1))
-        tmp.replace(self.state_path)
+    # state.json is shared by processes running different phases at once (transcription in the background while
+    # detection and Laya run on what is already transcribed): every read reloads it, every write merges only the keys
+    # it sets, under a lock.
+    def _load(self) -> dict:
+        return json.loads(self.state_path.read_text()) if self.state_path.exists() else {}
+
+    def get(self, vid: str) -> dict:
+        return self._load().get(vid, {})
+
+    def put(self, vid: str, **keys) -> None:
+        with (DATA / "state.lock").open("w") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            state = self._load()
+            state.setdefault(vid, {}).update(keys)
+            tmp = self.state_path.with_suffix(".tmp")
+            tmp.write_text(json.dumps(state, ensure_ascii=False, indent=1))
+            tmp.replace(self.state_path)
 
     def event(self, **e) -> None:
         e["t"] = now()
@@ -106,7 +119,7 @@ class Run:
 
     # ---- phases -------------------------------------------------------------------------------------------
     def transcribe(self, v: dict) -> None:
-        st = self.state.setdefault(v["id"], {})
+        st = self.get(v["id"])
         if st.get("lecture_id") and st.get("transcribe", {}).get("status") == "done":
             return
         self.event(stage="transcribe", vid=v["id"], edge="start")
@@ -114,14 +127,13 @@ class Run:
         started = self.api("POST", "/api/transcriptions/youtube",
                            json={"url": v["url"], "title": v["title"], "model": ASR_MODEL, "auto_fallback": False})
         job, stages = self.wait_job(started["job"]["id"])
-        st["lecture_id"] = started["lecture"]["id"]
-        st["transcribe"] = {"status": job["status"], "wall_s": round(now() - t0, 3), "stages": stages,
-                            "error": job.get("error")}
+        self.put(v["id"], lecture_id=started["lecture"]["id"],
+                 transcribe={"status": job["status"], "wall_s": round(now() - t0, 3), "stages": stages,
+                             "error": job.get("error")})
         self.event(stage="transcribe", vid=v["id"], edge="end", status=job["status"])
-        self.save()
 
     def detect(self, v: dict) -> None:
-        st = self.state.get(v["id"], {})
+        st = self.get(v["id"])
         if not st.get("lecture_id") or st.get("transcribe", {}).get("status") != "done":
             return
         if st.get("detect", {}).get("status") == "done":
@@ -132,19 +144,17 @@ class Run:
         started = self.api("POST", f"/api/lectures/{lid}/detect", json={})
         job, _ = self.wait_job(started["job"]["id"])
         n = self.api("GET", f"/api/lectures/{lid}/findings")["count"]
-        st["detect"] = {"status": job["status"], "wall_s": round(now() - t0, 3), "findings": n,
-                        "error": job.get("error")}
+        self.put(v["id"], detect={"status": job["status"], "wall_s": round(now() - t0, 3), "findings": n,
+                                  "error": job.get("error")})
         self.event(stage="detect", vid=v["id"], edge="end", status=job["status"])
-        self.save()
 
     def verify(self, v: dict) -> None:
-        st = self.state.get(v["id"], {})
+        st = self.get(v["id"])
         if st.get("detect", {}).get("status") != "done" or st.get("verify", {}).get("status") == "done":
             return
         lid = st["lecture_id"]
         if st["detect"]["findings"] == 0:
-            st["verify"] = {"status": "done", "wall_s": 0.0, "skipped": "no findings"}
-            self.save()
+            self.put(v["id"], verify={"status": "done", "wall_s": 0.0, "skipped": "no findings"})
             return
         self.event(stage="verify", vid=v["id"], edge="start")
         t0 = now()
@@ -152,16 +162,15 @@ class Run:
         job_id = started.get("job", started).get("id")
         job, _ = self.wait_job(job_id)
         metrics = self.api("GET", f"/api/verification/passes/{job_id}")
-        st["verify"] = {"status": job["status"], "wall_s": round(now() - t0, 3), "metrics": metrics,
-                        "error": job.get("error")}
+        self.put(v["id"], verify={"status": job["status"], "wall_s": round(now() - t0, 3), "metrics": metrics,
+                                  "error": job.get("error")})
         self.event(stage="verify", vid=v["id"], edge="end", status=job["status"])
-        self.save()
 
     def collect(self, videos: list[dict]) -> None:
         with (DATA / "fatwas.jsonl").open("w", encoding="utf-8") as f:
             for v in videos:
-                st = self.state.get(v["id"], {})
-                if not st.get("lecture_id"):
+                st = self.get(v["id"])
+                if (st.get(self.collect_after) or {}).get("status") != "done":   # only videos past that phase
                     continue
                 lid = st["lecture_id"]
                 lec = self.api("GET", f"/api/lectures/{lid}")
@@ -190,21 +199,30 @@ class Run:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=100)
+    ap.add_argument("--range", help="a:b, playlist entries a..b-1 (overrides --n); collect still covers 0..b-1")
+    ap.add_argument("--collect-after", default="verify", choices=["detect", "verify"],
+                    help="collect videos once this phase is done (detect: for review packets before Laya ran)")
+    ap.add_argument("--no-gpu", action="store_true", help="do not sample the GPU (another process already does)")
     ap.add_argument("--base", default="http://127.0.0.1:8130")
     ap.add_argument("--phases", default="transcribe,detect,verify,collect")
     a = ap.parse_args()
 
     raw = json.loads((DATA / "playlist.json").read_text())
     videos = [{"id": e["id"], "url": f"https://www.youtube.com/watch?v={e['id']}", "raw_title": e["title"],
-               "title": clean_title(e["title"]), "duration": e.get("duration")} for e in raw["entries"][:a.n]]
-    (DATA / "selection.json").write_text(json.dumps(videos, ensure_ascii=False, indent=1))
+               "title": clean_title(e["title"]), "duration": e.get("duration")} for e in raw["entries"]]
+    lo, hi = (int(x) for x in a.range.split(":")) if a.range else (0, a.n)
+    sel = DATA / "selection.json"
+    if not sel.exists() or len(json.loads(sel.read_text())) < hi:
+        sel.write_text(json.dumps(videos[:hi], ensure_ascii=False, indent=1))
+    upto, videos = videos[:hi], videos[lo:hi]
 
     METRICS.mkdir(parents=True, exist_ok=True)
-    gpu = subprocess.Popen(
+    gpu = None if a.no_gpu else subprocess.Popen(
         ["nvidia-smi", "--query-gpu=timestamp,utilization.gpu,memory.used,power.draw",
          "--format=csv,noheader,nounits", "-lms", "500"],
         stdout=(METRICS / "gpu.csv").open("a"), stderr=subprocess.DEVNULL)
     run = Run(a.base)
+    run.collect_after = a.collect_after
     try:
         run.setup()
         phases = a.phases.split(",")
@@ -216,15 +234,15 @@ def main() -> None:
                 try:
                     getattr(run, phase)(v)
                 except Exception as e:  # one bad video must not stop the run
-                    run.state.setdefault(v["id"], {})[phase] = {"status": "error", "error": str(e)[:500]}
-                    run.save()
+                    run.put(v["id"], **{phase: {"status": "error", "error": str(e)[:500]}})
                 print(f"[{datetime.now(timezone.utc):%H:%M:%S}] {phase} {i}/{len(videos)} {v['id']} "
-                      f"{run.state.get(v['id'], {}).get(phase, {}).get('status')}", flush=True)
+                      f"{run.get(v['id']).get(phase, {}).get('status')}", flush=True)
             run.event(stage=phase, edge="phase_end")
         if "collect" in phases:
-            run.collect(videos)
+            run.collect(upto)
     finally:
-        gpu.terminate()
+        if gpu:
+            gpu.terminate()
 
 
 if __name__ == "__main__":

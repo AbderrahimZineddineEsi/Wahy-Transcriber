@@ -23,8 +23,8 @@ describe.skipIf(!ready)("v5 on fatwa clips", () => {
     corpus = { ayat: c.ayat, hadiths: JSON.parse(fs.readFileSync(OHD, "utf8")).hadiths };
   });
 
-  // 37klxebd1qI, Whisper's words. The hadith's text holds «صلى الله عليه وسلم», so the span started at «الله عليه وسلم»
-  // and the cue window before it never held the whole «النبي صلى الله عليه وسلم»: no cue, 21.3 against a bar of 22.
+  // 37klxebd1qI, Whisper's words. The candidate's span started at «الله عليه وسلم», inside the honorific, so the cue
+  // window before it never held the whole «النبي صلى الله عليه وسلم»: no cue, 21.3 against a bar of 22.
   const clip = words("يقول فضيلة الشيخ وفقكم الله بقول النبي صلى الله عليه وسلم لا يحافظ على الوضوء إلا مؤمن " +
     "فلو أن هناك شخصا يتوضأ كل ساعة هل يدخل في هذا الحديث");
   const hadith = (fs: ReturnType<typeof detect>) => fs.filter((f) => f.sourceType === "HADITH");

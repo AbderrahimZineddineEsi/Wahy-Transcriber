@@ -908,8 +908,8 @@ class WahyEngineV5 {
     }
 
     // v5 (YouTube fatwas review, youtube_fatwas/ENGINE_REVIEW.md bug 1): where a hadith / dhikr cue is looked for.
-    // A hadith's own text often holds «صلى الله عليه وسلم», so its span can start inside the honorific that ends the
-    // cue («بقول النبي صلى | الله عليه وسلم لا يحافظ…»): the 8-word window before tStart then never holds the whole cue.
+    // A hadith candidate's span can start inside the honorific that ends its cue («بقول النبي صلى | الله عليه وسلم
+    // لا يحافظ…», 37klxebd1qI): the 8-word window before tStart then never holds the whole cue.
     // _trimParenthetical drops those words from the finding, but only at output, after the cue decided acceptance;
     // so the cue is looked for before the first word that is not free (an honorific or aside), as the trimmed span
     // will start. Quran cues are unchanged.
