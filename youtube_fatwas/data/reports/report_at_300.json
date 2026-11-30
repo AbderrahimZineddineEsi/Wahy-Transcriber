@@ -1,0 +1,221 @@
+{
+  "resources": {
+    "wall": {
+      "transcribe": {
+        "n": 306,
+        "total_s": 4796.2,
+        "mean_s": 15.67,
+        "median_s": 13.45,
+        "max_s": 48.67
+      },
+      "detect": {
+        "n": 300,
+        "total_s": 126.8,
+        "mean_s": 0.42,
+        "median_s": 0.27,
+        "max_s": 9.28
+      },
+      "verify": {
+        "n": 91,
+        "total_s": 418.5,
+        "mean_s": 4.6,
+        "median_s": 1.3,
+        "max_s": 43.97
+      }
+    },
+    "transcribe_substages": {
+      "download": {
+        "n": 305,
+        "total_s": 2533.1,
+        "mean_s": 8.31,
+        "median_s": 7.14,
+        "max_s": 33.91
+      },
+      "audio": {
+        "n": 279,
+        "total_s": 94.2,
+        "mean_s": 0.34,
+        "median_s": 0.26,
+        "max_s": 1.24
+      },
+      "transcribe": {
+        "n": 306,
+        "total_s": 2147.8,
+        "mean_s": 7.02,
+        "median_s": 5.06,
+        "max_s": 35.33
+      },
+      "save": {
+        "n": 306,
+        "total_s": 2.6,
+        "mean_s": 0.01,
+        "median_s": 0.0,
+        "max_s": 0.27
+      }
+    },
+    "gpu": {
+      "transcribe": {
+        "samples": 9592,
+        "util_mean_pct": 40.6,
+        "util_busy_pct": 43.8,
+        "vram_peak_mb": 1635.0,
+        "vram_mean_mb": 1136,
+        "power_mean_w": null
+      },
+      "detect": {
+        "samples": 352,
+        "util_mean_pct": 28.3,
+        "util_busy_pct": 30.4,
+        "vram_peak_mb": 1385.0,
+        "vram_mean_mb": 1074,
+        "power_mean_w": null
+      },
+      "verify": {
+        "samples": 910,
+        "util_mean_pct": 54.6,
+        "util_busy_pct": 61.6,
+        "vram_peak_mb": 1635.0,
+        "vram_mean_mb": 963,
+        "power_mean_w": null
+      }
+    },
+    "laya_requests": {
+      "passes": 91,
+      "findings_verified": 126,
+      "total_latency_ms": 127117,
+      "envelope_ms": 10113,
+      "cost_usd": 0.0
+    },
+    "audio_total_min": 226.1,
+    "asr_real_time_factor": 0.158
+  },
+  "quality": {
+    "reviewed": 300,
+    "not_reviewed": [],
+    "fatwas_with_quotes": 103,
+    "gt_quotes": 148,
+    "finding_truth": {
+      "gt_unplaced": 1,
+      "judged": 125,
+      "by_overlap": 1
+    },
+    "asr_quality": {
+      "good": 222,
+      "fair": 75,
+      "poor": 3
+    },
+    "engine": {
+      "all": {
+        "tp": 114,
+        "fp": 12,
+        "fn": 33,
+        "precision": 0.905,
+        "recall": 0.776,
+        "f1": 0.835
+      },
+      "QURAN": {
+        "tp": 75,
+        "fp": 6,
+        "fn": 9,
+        "precision": 0.926,
+        "recall": 0.893,
+        "f1": 0.909
+      },
+      "HADITH": {
+        "tp": 39,
+        "fp": 6,
+        "fn": 24,
+        "precision": 0.867,
+        "recall": 0.619,
+        "f1": 0.722
+      }
+    },
+    "engine_quote_recall": 0.777,
+    "engine_ref_accuracy": {
+      "ok": 111,
+      "wrong": 2
+    },
+    "laya": {
+      "all": {
+        "tp": 101,
+        "fp": 4,
+        "fn": 13,
+        "precision": 0.962,
+        "recall": 0.886,
+        "f1": 0.922,
+        "tn": 8,
+        "not_sure": 0,
+        "accuracy": 0.865
+      },
+      "QURAN": {
+        "tp": 63,
+        "fp": 0,
+        "fn": 12,
+        "precision": 1.0,
+        "recall": 0.84,
+        "f1": 0.913,
+        "tn": 6,
+        "not_sure": 0
+      },
+      "HADITH": {
+        "tp": 38,
+        "fp": 4,
+        "fn": 1,
+        "precision": 0.905,
+        "recall": 0.974,
+        "f1": 0.938,
+        "tn": 2,
+        "not_sure": 0
+      }
+    },
+    "end_to_end": {
+      "tp": 101,
+      "fp": 4,
+      "fn": 46,
+      "precision": 0.962,
+      "recall": 0.687,
+      "f1": 0.802
+    },
+    "boundary": {
+      "span_ok/laya_says_ok": 89,
+      "span_ok/laya_says_cut": 9,
+      "span_bad/laya_says_cut": 6,
+      "span_bad/laya_says_ok": 9
+    },
+    "engine_missed": [
+      "hwJZV1mJ3aw HADITH غيروا هذا الشيب وجنبوه السواد: غيروا هذا الشيخ وجنبوه السواد",
+      "wkKlGIlorXo HADITH لا تقوم الساعة حتى لا يكون في الأرض من يقول الله الله: لا تقوم الساعة حتى لا يكون في الأرض من يقول الله الله",
+      "gomGbGld2KY HADITH ولئن سألني لأعطينه ولئن استعاذني لأعيذنه: لأن سألني لا أعطي أنه ولأن استعاذني لا أعيد أنه",
+      "7wwNliobV8o HADITH أسألك بأنك أنت الله المنان: أسألك بأنك أنت الله المنان",
+      "FZSktJhR0VI QURAN ص 82 (excerpt not found in transcript)",
+      "9QlFE5dXRS4 DHIKR أعوذ بكلمات الله التامات: أعوذ بكلمات الله",
+      "OSFnY2TtNfQ QURAN الزمر 67: السماوات مطويات بيمين",
+      "OSFnY2TtNfQ HADITH كتب التوراة بيده: وكتب التوراة بيده",
+      "Pe2mGhYWnss QURAN التوبة 5: فإذا سلخ الأشهر الحرم",
+      "7zXjAa5_fLM QURAN المائدة 6: وامسحوا برؤوسكم",
+      "_7eGksNaprk HADITH لأن يمتلئ جوف أحدكم قيحا خير من أن يمتلئ شعرا: لأن أملأ بطني قيحاً خيراً من أملأه شعراً",
+      "D2hSuEZXetI HADITH لا اعتكاف إلا في المساجد الثلاثة (أثر حذيفة): لا اعتكاف إلا في المساجد الثلاثة",
+      "9-7dM-PXVQA HADITH يد الله مع الجماعة: يد الله مع الجماعة",
+      "DCELe-Na_xc HADITH لا اعتكاف إلا في المساجد الثلاثة: لا اعتكاف إلا في المساجد الثلاثة",
+      "kDtaDLetk_k HADITH إن الله جميل يحب الجمال: إن الله جميل يحب الجمال",
+      "z6zLS6ixK-8 HADITH العظمة إزاري والكبرياء ردائي: العظمة إزاري والكبرياء ردائي",
+      "KbpICYfboC4 HADITH أفضل الصلاة بعد المكتوبة قيام الليل: أفضل الصلاة بعد المكتوبة قيام الليل",
+      "UOijUKtFmsQ DHIKR اللهم اشف أنت الشافي: اللهم شفي أنت الشافي",
+      "p-x2cMvtVlY HADITH إن الله هو الطبيب: إن الله هو الطبيب",
+      "-mI0a__O7ZY QURAN الإخلاص 1: قل هو الله أحد",
+      "eBp6Ygi0zu4 HADITH صلوا علي حيث كنتم فإن صلاتكم تبلغني: صلوا عليها حيث كنتم، فإن صلاتكم تبلغني",
+      "A5jI7u8XoaA QURAN المائدة 35 / الإسراء 57: يبتغون إليه الوسيلة أي القرب منه",
+      "CcB-Pg1HY18 HADITH لعن الله الواشمة والمستوشمة: لعان الله الوشم والمستوشم",
+      "HfMC0biVz1Y HADITH إن الله طيب لا يقبل إلا طيبا: إن الله طيب لا يقبل إلا طيب",
+      "V6UpDNbrOT8 HADITH أما أنا فأصوم وأفطر: وأنا أصوم وأفطر",
+      "uZeD9GXQG94 QURAN طه 5: الرحمن عارش استواء",
+      "fQYxN6lG3H8 HADITH لا شخص أغير من الله: لا شخص أغير من الله",
+      "vcxO6dzg1p8 QURAN على العرش استوى (الأعراف 54 / طه 5): الله في السماء على العرش استوى",
+      "8QOn0OZY-m4 QURAN الأحزاب 21: لقد كان لكم في رسول الله غسوة حسنة",
+      "KV4BIN3u27Y HADITH فيضع فيها الجبار قدمه: فيضع فيها الجبار قدمه",
+      "kfv9vkvxE_Q HADITH ولئن سألني لأعطينه ولئن استعاذني لأعيذنه: ولا إن سألني لا أعطينه، ولا إن استعاذني لا أعيدنه",
+      "IXbLjqatoj8 HADITH إن الله لا يمل حتى تملوا: لا يملُّ الله حتى تملُّه",
+      "IXbLjqatoj8 HADITH سبعة يظلهم الله في ظله: يظلُّه الله في ظله"
+    ]
+  }
+}

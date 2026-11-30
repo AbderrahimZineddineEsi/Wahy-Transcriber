@@ -1,0 +1,872 @@
+[
+ {
+  "video_id": "W1_EZ1JRoLg",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الأنعام 112",
+    "excerpt": "شياطين الإنس والجن يوحي بعضهم إلى بحض زخرف القول غرورا",
+    "finding_id": 139
+   }
+  ],
+  "findings": [
+   {
+    "id": 139,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "-V-UjaZhv4g",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "النساء 60",
+    "excerpt": "ألم ترا إلى الذين يزعمون أنهم آمنوا",
+    "finding_id": 140
+   },
+   {
+    "type": "HADITH",
+    "ref": "لا تأخذكم في الله لومة لائم",
+    "excerpt": "لا تأخذهم في الله لومة لايم",
+    "finding_id": 141
+   }
+  ],
+  "findings": [
+   {
+    "id": 140,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 141,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": "phrase also in المائدة 54; counted as hadith wording"
+   }
+  ]
+ },
+ {
+  "video_id": "ev5z0TsPUTY",
+  "asr_quality": "fair",
+  "asr_note": "hallucinated tail \"ترجمة نانسي قنقر\" repeated; some slips",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "uZeD9GXQG94",
+  "asr_quality": "fair",
+  "asr_note": "minor slips (عارش)",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "طه 5",
+    "excerpt": "الرحمن عارش استواء",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "K9rxr8Adc9I",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "وسكت عن أشياء رحمة لكم غير نسيان",
+    "excerpt": "سكت الله عن أشياء رحمةً لنا غير نسيان",
+    "finding_id": 142
+   }
+  ],
+  "findings": [
+   {
+    "id": 142,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "I2tqXHgG6iw",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "JCKsHzUqpQo",
+  "asr_quality": "fair",
+  "asr_note": "garbled words in the answer",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "ILrlqqNXlkk",
+  "asr_quality": "fair",
+  "asr_note": "slips (الطيعون)",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "keiz1CrIBb0",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "i5O0zN49S9g",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "إن الله سميع بصير (وأشار إلى عينه وأذنه)",
+    "excerpt": "إن الله سميعٌ بصير، وأشار إلى عينه وأذنه",
+    "finding_id": 143
+   }
+  ],
+  "findings": [
+   {
+    "id": 143,
+    "real_quote": true,
+    "ref_ok": false,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": "quoted as hadith (أبو داود، آية النساء 58 مع الإشارة); engine matched Quran Hajj 75 wording"
+   }
+  ]
+ },
+ {
+  "video_id": "fQYxN6lG3H8",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "لا شخص أغير من الله",
+    "excerpt": "لا شخص أغير من الله",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "f7akOfDTLvE",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "l8KbSlVkuvY",
+  "asr_quality": "fair",
+  "asr_note": "duplicated, garbled question fragment",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الشورى 11",
+    "excerpt": "ليس كمثله شيء",
+    "finding_id": 144
+   }
+  ],
+  "findings": [
+   {
+    "id": 144,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "mxtmMVssQSo",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "G2wo32ySd-Y",
+  "asr_quality": "fair",
+  "asr_note": "hallucinated tail \"ترجمة نانسي قنقر\"",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "اللهم أنت الظاهر فليس فوقك شيء وأنت الباطن فليس دونك شيء",
+    "excerpt": "أنت الظاهر فليس فوقك شيء، وأنت الباطن فليس دونك شيء",
+    "finding_id": 145
+   },
+   {
+    "type": "HADITH",
+    "ref": "اللهم أنت الظاهر فليس فوقك شيء وأنت الباطن فليس دونك شيء",
+    "excerpt": "أنت الظاهر فليس فوقك شيء، وأنت الباطن فليس دونك شيء (second mention)",
+    "finding_id": 146
+   }
+  ],
+  "findings": [
+   {
+    "id": 145,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 146,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "qgbmWSfIQ2I",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "احفظ الله تجده أمامك / تعرف إلى الله في الرخاء يعرفك في الشدة",
+    "excerpt": "احفظ الله تجده أمامك تعرَّف إلى الله في الرخاء يعرفك في الشدة",
+    "finding_id": 147
+   },
+   {
+    "type": "QURAN",
+    "ref": "آل عمران 54",
+    "excerpt": "ومكروا ومكر الله",
+    "finding_id": 148
+   },
+   {
+    "type": "QURAN",
+    "ref": "التوبة 67",
+    "excerpt": "نسوا الله فنسيهم",
+    "finding_id": 149
+   }
+  ],
+  "findings": [
+   {
+    "id": 147,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 148,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 149,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "8uLAe_KXvlo",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "OgIoiXfjqKk",
+  "asr_quality": "fair",
+  "asr_note": "slips (القنوة, راكل بسيارك)",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "من قاتل لتكون كلمة الله هي العليا فهو في سبيل الله",
+    "excerpt": "من جاهد من قاتل لتكون كلمة الله هي العليا، لا وفي سبيل الله",
+    "finding_id": 150
+   }
+  ],
+  "findings": [
+   {
+    "id": 150,
+    "real_quote": true,
+    "ref_ok": false,
+    "laya_ok": null,
+    "boundary_ok": false,
+    "note": "hadith من قاتل لتكون كلمة الله هي العليا, not Tawba 40; span cuts the hadith"
+   }
+  ]
+ },
+ {
+  "video_id": "CgrPUMt8EK4",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "uoSzyJJZeyc",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الشورى 40",
+    "excerpt": "جزاء سيئة سيئة مثلها",
+    "finding_id": 151
+   }
+  ],
+  "findings": [
+   {
+    "id": 151,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "AGlB1a-H2UI",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "s2Y9vpe_UxM",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "nlaeTAHyH5A",
+  "asr_quality": "fair",
+  "asr_note": "slips (غزيل, ماهي)",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "38CIpGwJxfs",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "البقرة 17",
+    "excerpt": "ذهب الله بنورهم",
+    "finding_id": 152
+   }
+  ],
+  "findings": [
+   {
+    "id": 152,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": "span is the words as said; Laya MISSING_START not justified"
+   }
+  ]
+ },
+ {
+  "video_id": "T2Xu3gTZi5w",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "a73tthgb13A",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الأعراف 180",
+    "excerpt": "ولله الأسماء الحسنى",
+    "finding_id": 153
+   }
+  ],
+  "findings": [
+   {
+    "id": 153,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "r8eDalpAwgM",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "النساء 83",
+    "excerpt": "وإذا جاءهم أمر من الأمن أو الخوف أذاعوا به ... لعلمه الذين يستنبطونهم",
+    "finding_id": 154
+   }
+  ],
+  "findings": [
+   {
+    "id": 154,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": false,
+    "note": "span overruns into the sheikh commentary"
+   }
+  ]
+ },
+ {
+  "video_id": "0lUfJJI28Jo",
+  "asr_quality": "fair",
+  "asr_note": "no punctuation, small slips",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "KJYRNG5vLAQ",
+  "asr_quality": "fair",
+  "asr_note": "slips (الغفور حب, الفرق الظالم)",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "XfsKDlNY-jg",
+  "asr_quality": "fair",
+  "asr_note": "slips (سعى, الكارح)",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "التوبة 46",
+    "excerpt": "ولكن كره الله انبعاثهم",
+    "finding_id": 155
+   },
+   {
+    "type": "QURAN",
+    "ref": "التوبة 46",
+    "excerpt": "كره الله انبعاثهم (second mention)",
+    "finding_id": 156
+   }
+  ],
+  "findings": [
+   {
+    "id": 155,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 156,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": false,
+    "note": "second mention; span includes non-quote words تأتي بالفعل"
+   }
+  ]
+ },
+ {
+  "video_id": "AL9-c4aINHo",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "vcxO6dzg1p8",
+  "asr_quality": "fair",
+  "asr_note": "question duplicated, no punctuation",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "على العرش استوى (الأعراف 54 / طه 5)",
+    "excerpt": "الله في السماء على العرش استوى",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "t-jx33w21lw",
+  "asr_quality": "fair",
+  "asr_note": "slips (العاموي, التفاجئه)",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "SJOggKXNk5s",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "uUUOfgJcPDA",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "139iwfUHzyM",
+  "asr_quality": "fair",
+  "asr_note": "answer is \"أدري والله\"; unclear",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "KvlAPDFO2kQ",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "من تقرب إلي شبرا تقربت إليه ذراعا ... تقربت منه باعا",
+    "excerpt": "فإن تقرب إلي ذراعاً تقربت منه باعا",
+    "finding_id": 157
+   }
+  ],
+  "findings": [
+   {
+    "id": 157,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "cAxoVGyZ_Hw",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "u5VOOm3vGoI",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "TR_1FnsHheI",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "حديث يضع الجبار فيها قدمه",
+    "excerpt": "يضع رب العزة فيها قدمه",
+    "finding_id": 158
+   }
+  ],
+  "findings": [
+   {
+    "id": 158,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "j_yBkHTQFI8",
+  "asr_quality": "fair",
+  "asr_note": "several slips",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "sni_H05MR1M",
+  "asr_quality": "fair",
+  "asr_note": "unrelated sentence about الاستعاذة بالمخلوق mixed in the middle",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "Z9kujsz1KV8",
+  "asr_quality": "poor",
+  "asr_note": "استغاثة heard as استعاذة throughout, الإثم والعدوى, promo tail \"اشتركوا في القناة\"",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "القصص 15",
+    "excerpt": "استغاثه الذي من شيعته على الذي من عدوه",
+    "finding_id": 159
+   },
+   {
+    "type": "QURAN",
+    "ref": "المائدة 2",
+    "excerpt": "تعاونوا على البر والتقوى ولا تعاونوا على الإثم والعدوى",
+    "finding_id": 160
+   }
+  ],
+  "findings": [
+   {
+    "id": 159,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 160,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "8QOn0OZY-m4",
+  "asr_quality": "fair",
+  "asr_note": "hallucinated tail \"ترجمة نانسي قنقر\"; غسوة for أسوة",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الأحزاب 21",
+    "excerpt": "لقد كان لكم في رسول الله غسوة حسنة",
+    "finding_id": null
+   },
+   {
+    "type": "QURAN",
+    "ref": "النساء 59",
+    "excerpt": "فإن تنازعتم في شيء فاردوه إلى الله والرسول",
+    "finding_id": 161
+   }
+  ],
+  "findings": [
+   {
+    "id": 161,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "4s7bVMGEXWY",
+  "asr_quality": "poor",
+  "asr_note": "many slips (ذمناً, تلعوا, واجه for وجه), duplicated question",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "KV4BIN3u27Y",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "فيضع فيها الجبار قدمه",
+    "excerpt": "فيضع فيها الجبار قدمه",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "kfv9vkvxE_Q",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "ومن أتاني يمشي أتيته هرولة",
+    "excerpt": "أتاني يمشي أتيته هرولة",
+    "finding_id": 162
+   },
+   {
+    "type": "HADITH",
+    "ref": "ولئن سألني لأعطينه ولئن استعاذني لأعيذنه",
+    "excerpt": "ولا إن سألني لا أعطينه، ولا إن استعاذني لا أعيدنه",
+    "finding_id": null
+   }
+  ],
+  "findings": [
+   {
+    "id": 162,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "z9QYDsAFQ4g",
+  "asr_quality": "fair",
+  "asr_note": "slips (بكلامينا, فأل)",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "rlLdy2VPMfA",
+  "asr_quality": "fair",
+  "asr_note": "some slips (هم تعلم)",
+  "gt_quotes": [],
+  "findings": [
+   {
+    "id": 163,
+    "real_quote": false,
+    "ref_ok": null,
+    "laya_ok": null,
+    "boundary_ok": null,
+    "note": "the word كاتب in a human example, not a verse"
+   }
+  ]
+ },
+ {
+  "video_id": "z2twD4ozRNc",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "المائدة 116",
+    "excerpt": "تعلم ما في نفسي ولا أعلم ما في نفسي",
+    "finding_id": 164
+   },
+   {
+    "type": "QURAN",
+    "ref": "آل عمران 28",
+    "excerpt": "ويحذركم الله نفسه",
+    "finding_id": null
+   }
+  ],
+  "findings": [
+   {
+    "id": 164,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "fKwm46K8bXo",
+  "asr_quality": "fair",
+  "asr_note": "slips (المرتبع)",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "XLBO4UucRO0",
+  "asr_quality": "fair",
+  "asr_note": "garbled answer",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "IXbLjqatoj8",
+  "asr_quality": "fair",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "إن الله لا يمل حتى تملوا",
+    "excerpt": "لا يملُّ الله حتى تملُّه",
+    "finding_id": null
+   },
+   {
+    "type": "HADITH",
+    "ref": "سبعة يظلهم الله في ظله",
+    "excerpt": "يظلُّه الله في ظله",
+    "finding_id": null
+   },
+   {
+    "type": "QURAN",
+    "ref": "التوبة 79",
+    "excerpt": "فيسطرون منهم، سخر الله منهم",
+    "finding_id": 165
+   },
+   {
+    "type": "QURAN",
+    "ref": "البقرة 15",
+    "excerpt": "الله يستهزئُ بهم، ويمُدَّهم",
+    "finding_id": 166
+   },
+   {
+    "type": "QURAN",
+    "ref": "آل عمران 54",
+    "excerpt": "ومكروا، ومكر الله",
+    "finding_id": 167
+   }
+  ],
+  "findings": [
+   {
+    "id": 165,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 166,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 167,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ }
+]
