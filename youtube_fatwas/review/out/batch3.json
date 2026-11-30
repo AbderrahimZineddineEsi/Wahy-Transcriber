@@ -1,0 +1,251 @@
+[
+ {
+  "video_id": "I3Dnk-kFbB0",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "H9xkdefTPFs",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "Pe2mGhYWnss",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "التوبة 5",
+    "excerpt": "أقتلوا المشركين حيث وجدتموهم",
+    "finding_id": 32
+   },
+   {
+    "type": "QURAN",
+    "ref": "التوبة 5",
+    "excerpt": "فإذا سلخ الأشهر الحرم",
+    "finding_id": null
+   },
+   {
+    "type": "QURAN",
+    "ref": "التوبة 2",
+    "excerpt": "فسيح في الأرض أربعة أشهر",
+    "finding_id": 33
+   }
+  ],
+  "findings": [
+   {
+    "id": 32,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 33,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 34,
+    "real_quote": false,
+    "ref_ok": null,
+    "laya_ok": false,
+    "boundary_ok": null,
+    "note": "list of month names, not a hadith quote; Laya CORRECT is wrong"
+   }
+  ]
+ },
+ {
+  "video_id": "1vPrCnFc0Ls",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "7zXjAa5_fLM",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "المائدة 6",
+    "excerpt": "وامسحوا برؤوسكم",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "CFqeEbVVS2U",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "64Q4r3597sU",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "P2mcHhdeI8E",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "37klxebd1qI",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "لا يحافظ على الوضوء إلا مؤمن",
+    "excerpt": "لا يحافظ على الوضوء إلا مؤمن",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "nXa84EFT2Q4",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "6P2zLnpfYYk",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "YU87Uq5q4Hg",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "_7eGksNaprk",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "لأن يمتلئ جوف أحدكم قيحا خير من أن يمتلئ شعرا",
+    "excerpt": "لأن أملأ بطني قيحاً خيراً من أملأه شعراً",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "zjCraj5mClg",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "MLrNV1DMNeo",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "CNUMghKm2XE",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "q1nA2UuoxAo",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "-hRYNjLsVL8",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "fK9M14TUaTE",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "AsnsVtzZovk",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "fznpMmDIAlE",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "nCdPqA3pjwI",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "qm7ta6nBX38",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "6ZjcFU6O6xk",
+  "asr_quality": "fair",
+  "asr_note": "hallucinated tail 'ترجمة نانسي قنقر'",
+  "gt_quotes": [],
+  "findings": [
+   {
+    "id": 35,
+    "real_quote": false,
+    "ref_ok": null,
+    "laya_ok": true,
+    "boundary_ok": null,
+    "note": "ordinary phrase, not Quran"
+   }
+  ]
+ },
+ {
+  "video_id": "RM5lVGnA6zc",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ }
+]

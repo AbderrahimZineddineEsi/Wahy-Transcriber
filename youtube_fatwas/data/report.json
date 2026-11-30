@@ -1,0 +1,186 @@
+{
+  "resources": {
+    "wall": {
+      "transcribe": {
+        "n": 100,
+        "total_s": 1470.8,
+        "mean_s": 14.71,
+        "median_s": 13.32,
+        "max_s": 31.78
+      },
+      "detect": {
+        "n": 100,
+        "total_s": 48.8,
+        "mean_s": 0.49,
+        "median_s": 0.29,
+        "max_s": 10.22
+      },
+      "verify": {
+        "n": 30,
+        "total_s": 76.4,
+        "mean_s": 2.55,
+        "median_s": 1.31,
+        "max_s": 32.42
+      }
+    },
+    "transcribe_substages": {
+      "download": {
+        "n": 100,
+        "total_s": 816.8,
+        "mean_s": 8.17,
+        "median_s": 7.2,
+        "max_s": 16.45
+      },
+      "audio": {
+        "n": 98,
+        "total_s": 40.3,
+        "mean_s": 0.41,
+        "median_s": 0.51,
+        "max_s": 0.76
+      },
+      "transcribe": {
+        "n": 100,
+        "total_s": 607.4,
+        "mean_s": 6.07,
+        "median_s": 5.06,
+        "max_s": 26.07
+      },
+      "save": {
+        "n": 100,
+        "total_s": 0.8,
+        "mean_s": 0.01,
+        "median_s": 0.0,
+        "max_s": 0.26
+      }
+    },
+    "gpu": {
+      "transcribe": {
+        "samples": 2940,
+        "util_mean_pct": 37.1,
+        "util_busy_pct": 39.6,
+        "vram_peak_mb": 1635.0,
+        "vram_mean_mb": 1141,
+        "power_mean_w": null
+      },
+      "detect": {
+        "samples": 98,
+        "util_mean_pct": 0.0,
+        "util_busy_pct": 0.0,
+        "vram_peak_mb": 1097.0,
+        "vram_mean_mb": 1063,
+        "power_mean_w": null
+      },
+      "verify": {
+        "samples": 153,
+        "util_mean_pct": 54.4,
+        "util_busy_pct": 59.5,
+        "vram_peak_mb": 1635.0,
+        "vram_mean_mb": 1026,
+        "power_mean_w": null
+      }
+    },
+    "laya_requests": {
+      "passes": 30,
+      "findings_verified": 41,
+      "total_latency_ms": 41722,
+      "envelope_ms": 95,
+      "cost_usd": 0.0
+    },
+    "audio_total_min": 69.0,
+    "asr_real_time_factor": 0.147
+  },
+  "quality": {
+    "reviewed": 100,
+    "not_reviewed": [],
+    "fatwas_with_quotes": 36,
+    "gt_quotes": 51,
+    "asr_quality": {
+      "good": 89,
+      "fair": 11
+    },
+    "engine": {
+      "all": {
+        "tp": 36,
+        "fp": 5,
+        "fn": 15,
+        "precision": 0.878,
+        "recall": 0.706,
+        "f1": 0.783
+      },
+      "QURAN": {
+        "tp": 27,
+        "fp": 2,
+        "fn": 5,
+        "precision": 0.931,
+        "recall": 0.844,
+        "f1": 0.885
+      },
+      "HADITH": {
+        "tp": 9,
+        "fp": 3,
+        "fn": 9,
+        "precision": 0.75,
+        "recall": 0.5,
+        "f1": 0.6
+      },
+      "DHIKR": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+      }
+    },
+    "engine_ref_accuracy": {
+      "ok": 36
+    },
+    "laya": {
+      "all": {
+        "tp": 31,
+        "fp": 3,
+        "fn": 5,
+        "precision": 0.912,
+        "recall": 0.861,
+        "f1": 0.886,
+        "tn": 2,
+        "not_sure": 0,
+        "accuracy": 0.805
+      },
+      "QURAN": {
+        "tp": 22,
+        "fp": 0,
+        "fn": 5,
+        "precision": 1.0,
+        "recall": 0.815,
+        "f1": 0.898,
+        "tn": 2,
+        "not_sure": 0
+      },
+      "HADITH": {
+        "tp": 9,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.857,
+        "tn": 0,
+        "not_sure": 0
+      }
+    },
+    "end_to_end": {
+      "tp": 31,
+      "fp": 3,
+      "fn": 20,
+      "precision": 0.912,
+      "recall": 0.608,
+      "f1": 0.729
+    },
+    "boundary": {
+      "span_ok/laya_says_ok": 29,
+      "span_ok/laya_says_cut": 3,
+      "span_bad/laya_says_cut": 2,
+      "span_bad/laya_says_ok": 2
+    }
+  }
+}

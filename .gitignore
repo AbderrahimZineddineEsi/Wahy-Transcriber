@@ -27,3 +27,9 @@ web/dist/
 !/data/.gitkeep
 web/test-results/
 web/playwright-report/
+
+# Claude Code personal settings
+.claude/settings.local.json
+
+# youtube_fatwas: the isolated Tadqeeq data dir (DB, media) and raw run state
+youtube_fatwas/work/

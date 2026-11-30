@@ -1,0 +1,376 @@
+[
+ {
+  "video_id": "0MkFaQbeIT4",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "SU_teSuef2w",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "5gPKDqlMfJ0",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "drtyckyEGqI",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "العنكبوت 69",
+    "excerpt": "والذين جاهدوا فينا لنهدينهم سبولنا",
+    "finding_id": 1
+   },
+   {
+    "type": "QURAN",
+    "ref": "الحج 78",
+    "excerpt": "وجاهدوا في الله حق جهاده",
+    "finding_id": 2
+   }
+  ],
+  "findings": [
+   {
+    "id": 1,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 2,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "63czPzuqVDs",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "l6wxwbx_q3M",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "Dlczy0EyI7k",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "HrzVECVwuOg",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "من قاتل لتكون كلمة الله هي العليا فهو في سبيل الله",
+    "excerpt": "من قاتل لتكون كلمة الله هي العليا",
+    "finding_id": 3
+   }
+  ],
+  "findings": [
+   {
+    "id": 3,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "CVMy3w8A1lg",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "hwJZV1mJ3aw",
+  "asr_quality": "fair",
+  "asr_note": "sheikh name garbled (الشيب heard as الشيخ)",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "غيروا هذا الشيب وجنبوه السواد",
+    "excerpt": "غيروا هذا الشيخ وجنبوه السواد",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "2onNJ_H6Q_8",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "Dehk8oLnwbg",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "التوبة 32",
+    "excerpt": "ويأبى الله إلا أن يتم نوره",
+    "finding_id": 4
+   }
+  ],
+  "findings": [
+   {
+    "id": 4,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": true,
+    "note": "Laya says MISSING_START but the sheikh says only this clause; span matches as said"
+   }
+  ]
+ },
+ {
+  "video_id": "_BE5qztmrCc",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "aGZ4TTgeCko",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "9wQ_ssRF8JY",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "التوبة 29",
+    "excerpt": "قاتلوا الذين لا يؤمنون بالله ... من الذين أوتوا الكتاب",
+    "finding_id": 5
+   },
+   {
+    "type": "HADITH",
+    "ref": "أخذ الجزية من مجوس هجر",
+    "excerpt": "أخذ النبي صلى الله عليه وسلم الجزية من مجوس هجر",
+    "finding_id": 6
+   }
+  ],
+  "findings": [
+   {
+    "id": 5,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": true,
+    "note": "sheikh skips ولا يحرمون... clause; fine"
+   },
+   {
+    "id": 6,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": true,
+    "note": "trailing وأخذها is only the start of a paraphrase; span acceptable"
+   }
+  ]
+ },
+ {
+  "video_id": "pBasgl0V3RI",
+  "asr_quality": "fair",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "القلوب بين إصبعين من أصابع الرحمن",
+    "excerpt": "القلوب بين أصفعين من أصابع الرحمن",
+    "finding_id": 7
+   }
+  ],
+  "findings": [
+   {
+    "id": 7,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "e-fnI9jdQIE",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "m6asv97mUMo",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "mKrakTnUZLc",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "المائدة 116",
+    "excerpt": "تعلم ما في نفسي ولا أعلم ما في نفسك",
+    "finding_id": 8
+   },
+   {
+    "type": "QURAN",
+    "ref": "آل عمران 28",
+    "excerpt": "ويحذركم الله نفسه",
+    "finding_id": null
+   },
+   {
+    "type": "QURAN",
+    "ref": "المائدة 116",
+    "excerpt": "وتعلم ما في نفسي ولا أعلم ما في نفسه",
+    "finding_id": 9
+   }
+  ],
+  "findings": [
+   {
+    "id": 8,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 9,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": true,
+    "note": "second repetition of the same verse (sheikh says نفسه)"
+   }
+  ]
+ },
+ {
+  "video_id": "VIhR9BrAPpA",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الهمزة 6",
+    "excerpt": "نار الله الموقدة",
+    "finding_id": 10
+   }
+  ],
+  "findings": [
+   {
+    "id": 10,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": false,
+    "boundary_ok": true,
+    "note": "questioner quotes the verse (3 words); Laya FALSE is wrong"
+   }
+  ]
+ },
+ {
+  "video_id": "WN3CiSBRUMY",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "YaKXgxSS3iw",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "DHIKR",
+    "ref": "دعاء: اللهم إني أسألك بأنك أنت الله الواحد الأحد الصمد الذي لم يلد ولم يولد",
+    "excerpt": "أسألك بأنك أنت الله الواحد الأحد الفرد الصمد الذي لم يلد ولم يولد",
+    "finding_id": 11
+   }
+  ],
+  "findings": [
+   {
+    "id": 11,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": false,
+    "note": "span runs over the sheikh's commentary and the questioner's altered start; real du'a is Abu Dawud/Tirmidhi"
+   }
+  ]
+ },
+ {
+  "video_id": "Hi5aUE-56Jo",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "N2kDLIPLMZw",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "البقرة 255",
+    "excerpt": "الله لا إله إلا هو الحي القيوم",
+    "finding_id": 12
+   }
+  ],
+  "findings": [
+   {
+    "id": 12,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "1acbd4Nt7G8",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ }
+]
