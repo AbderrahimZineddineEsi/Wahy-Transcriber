@@ -105,10 +105,109 @@ Cut near the target length at the longest pause (gap between words) within ±20 
 - `review.py`: `fatwas(repo, run, page, filters)`, one fatwa with findings, Laya verdicts, `start_s` for the player;
   exclusions toggle through hub.
 
-## 5. Kaggle launch: research result goes here
+## 5. Kaggle launch: research result (2026-12-01, Kaggle CLI 2.2.5, free phone-verified account)
 
-(filled in by the research agent: can a verified free account push + run a GPU T4×2 notebook with internet from the
-API, does the `HF_TOKEN` secret stay attached to an API-pushed kernel, how to read status/logs, limits.)
+Verified by real pushes of throw-away private kernels `abderrahimzineddine/tadqeeq-api-test` (GPU T4x2) and
+`abderrahimzineddine/tadqeeq-api-test-cpu` (no GPU). Probe script (throw-away, not in repo)
+(prints `nvidia-smi -L`, HF GET status, secret True/False + exception type, `/kaggle/input` file count).
+
+### 5.1 What works (verified)
+- **Push + run from the API/CLI works on a free account**: `kaggle kernels push` creates a new private kernel (version 1)
+  and queues a run in the same call. Pushing the same slug again creates version 2 and runs it. No UI step needed.
+- **Internet works** with `"enable_internet": "true"`: HTTP GET to the HF model API returned **200** from inside the run.
+- **Status, logs and output work while/after running** (see 5.3). **No /kaggle/input files** unless `dataset_sources` is set
+  (the dir exists but is empty: 0 files).
+- **GPU T4x2 works on the free account**: the run printed `GPU 0: Tesla T4` and `GPU 1: Tesla T4` (two T4s), HF GET 200,
+  0 input files. But it sat in `QUEUED` for **~50 min** (pushed ~09:21, `COMPLETE` at 10:13, nothing else of the account
+  running) before a worker was free, then ran in seconds. A CPU run (no GPU) starts in ~1 min (RUNNING +1 min, COMPLETE
+  +2 min). So: **launch latency for a free GPU is unpredictable (minutes to an hour); the platform must show "queued" as a
+  normal state and never treat it as a failure.** The 12 h session clock starts only when RUNNING.
+- **`kaggle quota`** (new in CLI 2.x) prints the weekly accelerator quota; this account at test time:
+  `GPU used 2.31h / remaining 27.69h / total 30.00h`, `TPU 0.00 / 20.00 h`, refresh `2026-12-05T00:00:00+00:00`.
+  Under the hood: `GetAcceleratorQuotaStatistics` (kagglesdk `kernels_api_service`). Poll it before launching and after.
+
+### 5.2 Exact metadata + command that worked
+`kernel-metadata.json` (folder also holds `probe.py`; for the real run `code_file` is the generated `.ipynb` and
+`kernel_type` is `notebook`):
+```json
+{
+  "id": "abderrahimzineddine/tadqeeq-api-test",
+  "title": "tadqeeq-api-test",
+  "code_file": "probe.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
+```
+```bash
+kaggle kernels push -p <folder> -t 43200 --accelerator NvidiaTeslaT4
+# -> "Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/<user>/<slug>"
+```
+Notes from the CLI source (`kaggle_api_extended.kernels_push`): booleans may be strings or bools; `--accelerator` overrides
+`machine_shape` (which overrides the legacy `enable_gpu`); `-t` = session timeout in seconds (Kaggle's own session cap applies, 12 h per KAGGLE-RUN-1 experience); `is_private` defaults true, `enable_internet` defaults true in code (the doc says false, so always
+write it explicitly); `dataset_sources` is a list of `user/dataset-slug` (attach the platform's HF cache/data datasets
+this way); optional `docker_image`, `keywords`. The kernel slug must equal the lowercased-dashed title, otherwise the
+push is rejected or renamed: derive `id` from `title`. `--no-run` = Quick Save (new version, nothing executes).
+Accelerators listed in the CLI docs: NvidiaTeslaT4 (T4x2), NvidiaL4, NvidiaTeslaA100/H100/RtxPro6000 (not for normal
+free accounts), TpuV5E8, TpuV6E8. Free accounts: use `NvidiaTeslaT4`.
+
+### 5.3 Status, logs, output, cancel, quota, limits
+| Need | Command | Behaviour (verified unless noted) |
+|---|---|---|
+| status | `kaggle kernels status <owner>/<slug>` | one line `... has status "KernelWorkerStatus.QUEUED/RUNNING/COMPLETE/ERROR/CANCEL_REQUESTED/CANCEL_ACKNOWLEDGED"`; latest version only (`<slug>/<version>` also accepted). Pending on `QUEUED` until a worker is free. |
+| logs | `kaggle kernels logs <slug> [-f]` | prints the JSON stream `{"stream_name","time","data"}` of stdout/stderr. Worked after COMPLETE; `-f` (follow) is documented for a running session (not tried because the GPU run never started). |
+| output files | `kaggle kernels output <slug> -p <dir>` | downloads `/kaggle/working` files of the latest version **plus** `<slug>.log`; only meaningful after the run ended. For a long run the notebook should push its own progress/results to HF so the platform does not depend on this. |
+| cancel | **no CLI command** (`kaggle kernels` has only list/files/get/init/push/pull/output/status/logs/update/delete/topics) | kagglesdk has `KernelsApiService.CancelKernelSession(kernel_session_id: int)` (`POST /api/v1/kernels/cancel-session/{id}`), but nothing in the CLI exposes a session id, so it is **unverified** and not reliably usable. Fallbacks: cancel in the UI (Kaggle page -> Stop), or `kaggle kernels delete -y <slug>` (kills the kernel; destroys history). Do not rely on API cancel in the platform: give the run its own wall-clock budget (`-t`, `BUDGET_H`) and a stop-flag file/HF flag the notebook checks. |
+| quota | `kaggle quota` | verified (5.1). |
+| rate limit | n/a | We got HTTP 429 on `kernels output` earlier today; during this test ~60 `status` calls spaced 35-60 s apart gave no 429, but two transient failures (`api.kaggle.com` connect timeout, DNS failure, i.e. the local ISP). The platform must: poll status every >= 60 s, treat any exception as "unknown, retry", back off exponentially on 429 (start 60 s, double to 10 min), call `output`/`logs` once at the end (not in a loop), and cache results. |
+
+### 5.4 Secrets (the HF token): what is verified and what is not
+- Kaggle's own docs: secrets are defined **only in the web UI** (notebook editor -> Add-ons -> Secrets) and read at run
+  time with `kaggle_secrets.UserSecretsClient().get_secret("LABEL")`. The metadata file and the push request have
+  **no secrets field** (checked in the CLI source and in `kagglesdk` request types: `ApiSaveKernelRequest`
+  carries datasets/competitions/kernels/models/docker image/machine shape only). There is no CLI/API command to create,
+  list or attach a secret.
+- **Verified**: in an **API-created kernel with no secret attached**, `get_secret("HF_TOKEN")` raises
+  `ConnectionError("Connection error trying to communicate with service.")` (not a "not found" error), identically in a
+  script and in a notebook kernel, with internet on. So a fresh API kernel has **no working secrets service**; the code must
+  catch the exception and fall back (print only True/False, never the value).
+- **Not verified (needs a one-time manual step)**: whether a secret attached once in the UI stays attached to the kernel
+  after later `kaggle kernels push` versions. Documentation is silent. One third-party project (HF Space `cuilabs/bee`,
+  `scripts/bootstrap_kaggle_secrets.py`) states in comments that CLI/API pushes drop the UI-attached secret binding and
+  works around it with a private dataset; that is a single unverified claim, so treat persistence as **unknown**.
+  Pushing a new version rewrites the kernel's code/metadata, and the secret attachment is stored per kernel (the
+  "Attached" toggle in Add-ons -> Secrets), so it may well persist, but nobody here has proof.
+- **One-time check the user can do (2 minutes, no tokens leave the machine)**: (1) in the platform, run
+  `kaggle kernels push` for the platform-owned kernel `<user>/tadqeeq-platform-run` (any tiny probe, CPU, no GPU needed);
+  (2) on kaggle.com open that kernel -> Edit -> Add-ons -> Secrets -> add label `HF_TOKEN` (a **write-scoped** HF token, or
+  a token scoped to the dataset repos only), toggle it **Attached** -> Save Version (this run should print True);
+  (3) push again from the platform with a different code body and read the log: `HF_TOKEN available: True/False`.
+  True = persists, use the plan below. False = secrets are lost on every API push, use fallback B/C.
+
+### 5.5 Recommended way to give the run an HF token
+Plan A (try first, costs nothing): **one platform-owned kernel with a UI-attached `HF_TOKEN` secret, re-pushed by the API**.
+The generated notebook reads the token in this order: `UserSecretsClient().get_secret("HF_TOKEN")` -> env `HF_TOKEN` ->
+`/kaggle/input/<token-dataset>/token.txt` -> none (then the run still does everything that needs only read access, and
+**holds results in /kaggle/working instead of failing**, so a missing token never wastes a GPU session; the platform
+tells the user "token missing, results not uploaded"). The notebook logs only `HF_TOKEN available: True/False` and the source.
+Fallbacks if the attachment does not persist (all verified to be technically possible, none tested with a real token):
+- **B. Private Kaggle dataset holding the token** (`kaggle datasets create`, `is_private`), attached with
+  `"dataset_sources": ["<user>/tadqeeq-hf-token"]`; the notebook reads `/kaggle/input/tadqeeq-hf-token/token.txt`.
+  Fully API-driven and survives every push, but the token is stored unencrypted on Kaggle and the dataset must stay
+  private; use a fine-grained HF token limited to the platform's dataset repos (write) so a leak is contained.
+  Rotate it if the Kaggle account is ever shared.
+- **C. Manual: a "Copy settings cell" / download notebook** (already in section 4): the user opens the notebook in the
+  Kaggle UI once per run, secrets attached by hand, presses Save & Run All. Always works, loses automation.
+- **D. No token on Kaggle at all**: the notebook only writes shards to `/kaggle/working` (output); the platform downloads
+  `kaggle kernels output` and uploads to HF locally. Needs no secret, but output size limits (not checked) and
+  the 429 rate limit make it the weakest path for long runs.
 
 ## 6. UI (Gradio Blocks, tabs)
 

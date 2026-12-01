@@ -1161,9 +1161,10 @@ named in Settings (`{kernel}`) and runs it on GPU T4 ×2 with internet, private.
 **write** token as the Kaggle secret `HF_TOKEN`, and Kaggle attaches secrets per notebook, by hand: open
 [the kernel on Kaggle](https://www.kaggle.com/code/{kernel}) → *Edit* → *Add-ons → Secrets* → tick `HF_TOKEN`
 (create it there once if needed) → *Save Version*. If the kernel does not exist yet, the first launch creates it and
-that run stops without the token: attach the secret, then launch again. (Whether Kaggle keeps the secret attached
-across API pushes is not confirmed yet: SPEC section 5 is still open. If a launched run says the token is missing,
-attach it again.) Alternatives: an attached private Kaggle dataset holding `hf_token.txt`, or set the kernel in
+that run stops without the token: attach the secret, then launch again. Kaggle's API cannot attach secrets, and
+whether a secret attached in the UI stays attached after the next API push is **not verified yet** (tested
+2026-12-01): if a launched run says the token is missing, attach it again. **A GPU run can sit in `QUEUED` for a
+long time** (≈50 min in the test) before it starts; that is normal. Alternatives: an attached private Kaggle dataset holding `hf_token.txt`, or set the kernel in
 Settings to the notebook you already use (it already has the secret). Simplest: **Copy settings cell**."""
 
 
