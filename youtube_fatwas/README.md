@@ -23,7 +23,14 @@ and add the secret `HF_TOKEN` (a write token). In the first cell, set:
 | `START`, `END` | playlist positions, 1-based and inclusive; `0` = from the start / to the end |
 | `DATASET` | an existing name **adds** this run to it (videos it already has are skipped, from any playlist); a new name creates a private HF dataset |
 | `SCHOLAR` | for a new dataset only: the scholar's name as Daleel shows it, e.g. `Al-Albani (YouTube)` |
-| `TITLE_STRIP`, `MAX_MINUTES` | optional title regex to remove; longer videos are skipped (one video = one fatwa) |
+| `MODE`, `THRESHOLD_MIN`, `SLICE_MIN`, `OVERLAP_S` | `fatwa` (one video = one fatwa, longer videos skipped), `lecture` (every video cut into ~3-min passages, `kaggle/slice_lectures.py`) or `auto` (videos over the threshold cut); empty / 0 = the dataset's own |
+| `TITLE_STRIP` | optional title regex to remove |
+| `ACTION`, `RESLICE_RUN` | `"reslice"` re-cuts and re-embeds an existing run with new slice settings (no download, no Whisper) |
+| `LIVE` | upload a progress snapshot to `live/<run>.json` in the dataset every few minutes |
+
+The notebook is two cells: these settings, and a runner that clones this branch and runs `kaggle/notebook_main.py`,
+so a code change never needs a new import: paste a new settings cell into the same notebook. No `HF_TOKEN` secret?
+An attached private Kaggle dataset holding `hf_token.txt` works too.
 
 Then Save & Run All. Each dataset is an HF dataset repo (`kaggle/dataset_hub.py`): `dataset.json` plus one
 `runs/<run>/` per run, holding `done_ids.txt`, `tadqeeq/` (raw Whisper words, findings, Laya verdicts, timings) and

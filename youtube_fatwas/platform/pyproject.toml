@@ -1,0 +1,30 @@
+[project]
+name = "fatwa-platform"
+version = "0.1.0"
+description = "Fatwa Farm platform: a local web app for the YouTube -> Tadqeeq -> Daleel pipeline"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "gradio",
+    "huggingface_hub",
+    "pandas",
+    "requests",
+    "yt-dlp",
+    "kaggle",
+    "pytest",
+    "six>=1.17.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["fatwa_platform"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+markers = [
+    "network: talks to Hugging Face / YouTube (read only)",
+    "heavy: starts the Daleel search worker (~3 GB RAM)",
+]

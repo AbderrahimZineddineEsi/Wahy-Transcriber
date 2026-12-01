@@ -54,7 +54,7 @@ s.update(left_for_next_run=2954, youtube_blocked=True, note=(
     'YouTube answered "confirm you are not a bot" from minute 40 (after 1,526 downloads) to the end: the 2,954 '
     '"download_failed" were all that, so they are left for the next run (KAGGLE-RUN-1.md).'))
 (N / R2 / "tadqeeq/summary.json").write_text(json.dumps(s, ensure_ascii=False, indent=1))
-meta = {"name": "fawzan-youtube-fatwas", "scholar": "Saleh Al-Fawzan (YouTube)", "format": H.FORMAT,
+meta = {"name": "fawzan-youtube-fatwas", "scholar": "Saleh Al-Fawzan (YouTube)", "format": 1,
         "created": "2026-11-30T00:00:00+00:00", "runs": [
     {"run_id": R1.split("/")[1], **PL, "start": 1, "end": 500, "done": len(ids[R1]),
      "note": "laptop GTX 1050, Whisper turbo int8; reviewed by Sonnet agents (RESULTS-500.md)", "finished": "2026-11-30T23:00:00+00:00"},

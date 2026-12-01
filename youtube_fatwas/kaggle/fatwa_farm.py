@@ -6,10 +6,12 @@
 
 Folders are the queues, so a crash or a time-out loses at most the items in flight, and a re-run resumes: a video
 already in fatwas.jsonl, or listed in --skip-ids (the dataset's earlier runs, see dataset_hub.py), is never redone.
-Any playlist or channel URL works; --start/--end pick a slice (1-based positions, inclusive). When YouTube starts
-answering "confirm you're not a bot", the farm pauses once, then stops downloading and finishes what it has: the
-videos it could not fetch are not marked done, so the next run picks them up. Stdlib + requests only (runs in
-Kaggle's Python); the servers and Whisper run in Tadqeeq's own venv.
+Any playlist or channel URL works; --start/--end pick a slice (1-based positions, inclusive). --max-minutes skips
+longer videos (fatwa mode); 0 keeps every video (lecture/auto runs: slice_lectures.py cuts long ones afterwards).
+When YouTube starts answering "confirm you're not a bot", the farm pauses once, then stops downloading and finishes
+what it has: the videos it could not fetch are not marked done, so the next run picks them up. Stdlib + requests
+only (runs in Kaggle's Python); the servers and Whisper run in Tadqeeq's own venv. With --live-repo, a progress
+snapshot goes to live/<run_id>.json in that HF dataset every --live-every seconds (best effort, huggingface_hub).
 
     python youtube_fatwas/kaggle/fatwa_farm.py --work /kaggle/working/farm --gpus 0,1 \
         --playlist https://www.youtube.com/playlist?list=PLLDw9qEkVzfY --start 1 --end 200
@@ -58,6 +60,16 @@ def clean_title(raw: str | None, extra: str = "") -> str:
     return t.strip(" -|–—:.") or (raw or "").strip()
 
 
+def load_dataset_hub():
+    """dataset_hub.py (huggingface_hub), loaded only when a live snapshot is uploaded."""
+    if "dataset_hub" not in sys.modules:
+        spec = importlib.util.spec_from_file_location("dataset_hub", Path(__file__).with_name("dataset_hub.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        sys.modules["dataset_hub"] = mod
+    return sys.modules["dataset_hub"]
+
+
 def now() -> float:
     return time.time()
 
@@ -82,6 +94,10 @@ class Farm:
         self.paused_until = 0.0
         self.left_for_next_run = 0       # videos not downloaded (YouTube block or time budget): a later run does them
         self.blocked = False
+        self.total = 0
+        self.stage = "starting"
+        self.live_sent_final = False
+        self.live_busy = threading.Lock()
         self.procs: list[subprocess.Popen] = []
         self.servers: list[str] = []
         self.timings = (self.w / "timings.jsonl").open("a", encoding="utf-8")
@@ -136,8 +152,9 @@ class Farm:
                 if e.get("title") and e["id"] not in done and e["id"] not in too_long
                 and (e["id"] in only if only else e["id"] not in skip)]
         self.say(f"playlist {n_all} videos, positions {start}-{end}: {len(skip & {e['id'] for e in entries})} already in "
-                 f"the dataset, {len(done)} already in this work dir, {len(too_long)} longer than {self.a.max_minutes} min "
-                 f"(skipped), {len(vids)} to do")
+                 f"the dataset, {len(done)} already in this work dir, "
+                 + (f"{len(too_long)} longer than {self.a.max_minutes:g} min (skipped), " if self.a.max_minutes else "")
+                 + f"{len(vids)} to do")
         return vids[: self.a.limit] if self.a.limit else vids
 
     def cookie_args(self) -> list[str]:
@@ -188,6 +205,16 @@ class Farm:
                            "laya_device": self.a.laya_device}, timeout=30).raise_for_status()
         self.say(f"{len(self.servers)} Tadqeeq servers ready (engine v5, Open Hadith Data, Laya {LAYA_CHECKPOINT})")
 
+    @staticmethod
+    def job_timeout(audio_s: float | None) -> float:
+        """Detection and Laya of one video: 30 min, plus 2 s per second of audio (a 2-hour lecture: 4.5 h)."""
+        return 1800 + 2 * float(audio_s or 0)
+
+    @staticmethod
+    def http_timeout(audio_s: float | None, base: float = 60) -> float:
+        """An HTTP call that carries a whole lecture (import, findings, words, export): longer for long audio."""
+        return base + float(audio_s or 0) / 20
+
     def wait_job(self, base: str, job_id: str, timeout: float = 1800) -> dict:
         end = now() + timeout
         while now() < end:
@@ -224,7 +251,7 @@ class Farm:
                 r = subprocess.run([str(VPY), "-m", "yt_dlp", "-f", "bestaudio[ext=m4a]/bestaudio", "--no-playlist",
                                     "--retries", "3", "--socket-timeout", "30", "--no-progress", *self.cookie_args(),
                                     "-o", str(tmpdir / f"{v['id']}.%(ext)s"), f"https://www.youtube.com/watch?v={v['id']}"],
-                                   capture_output=True, text=True, timeout=600)
+                                   capture_output=True, text=True, timeout=max(600, 0.5 * (v.get("duration") or 0)))
                 files = [p for p in tmpdir.iterdir() if p.stat().st_size > 0 and not p.name.endswith(".part")]
                 if r.returncode == 0 and files:
                     ok = True
@@ -331,34 +358,36 @@ class Farm:
 
     def process(self, s: requests.Session, base: str, meta: dict, asr: dict) -> dict:
         vid, t = meta["id"], {}
+        audio_s = asr.get("audio_s") or meta.get("duration")
+        tmo, job_tmo = self.http_timeout(audio_s), self.job_timeout(audio_s)
         t1 = now()
         lec = s.post(base + "/api/lectures/import", files={"file": (f"{vid}.srt", self.srt(asr["words"]).encode(), "text/plain")},
-                     data={"title": meta["title"]}, timeout=120)
+                     data={"title": meta["title"]}, timeout=2 * tmo)
         lec.raise_for_status()
         lid = lec.json()["id"]
         t["import_s"] = round(now() - t1, 3)
         t1 = now()
-        job = s.post(f"{base}/api/lectures/{lid}/detect", json={}, timeout=120).json()["job"]
-        j = self.wait_job(base, job["id"])
+        job = s.post(f"{base}/api/lectures/{lid}/detect", json={}, timeout=2 * tmo).json()["job"]
+        j = self.wait_job(base, job["id"], job_tmo)
         if j["status"] != "done":
             raise RuntimeError(f"detect {j['status']}: {j.get('error')}")
         t["detect_s"] = round(now() - t1, 3)
-        fnd = s.get(f"{base}/api/lectures/{lid}/findings", timeout=60).json()
+        fnd = s.get(f"{base}/api/lectures/{lid}/findings", timeout=tmo).json()
         metrics = None
         if fnd["count"]:
             t1 = now()
-            started = s.post(f"{base}/api/lectures/{lid}/verification", json={"scope": "ALL"}, timeout=120).json()
+            started = s.post(f"{base}/api/lectures/{lid}/verification", json={"scope": "ALL"}, timeout=2 * tmo).json()
             job_id = started.get("job", started)["id"]
-            j = self.wait_job(base, job_id)
+            j = self.wait_job(base, job_id, job_tmo)
             if j["status"] != "done":
                 raise RuntimeError(f"verify {j['status']}: {j.get('error')}")
             metrics = s.get(f"{base}/api/verification/passes/{job_id}", timeout=60).json()
             t["verify_s"] = round(now() - t1, 3)
-            fnd = s.get(f"{base}/api/lectures/{lid}/findings", timeout=60).json()
-        lecture = s.get(f"{base}/api/lectures/{lid}", timeout=60).json()
+            fnd = s.get(f"{base}/api/lectures/{lid}/findings", timeout=tmo).json()
+        lecture = s.get(f"{base}/api/lectures/{lid}", timeout=tmo).json()
         words = [w["text"] for w in lecture["words"]]
         answer = s.get(f"{base}/api/lectures/{lid}/export/txt", params={"script": "standard", "show": "CORRECT"},
-                       timeout=60).text
+                       timeout=tmo).text
         self.timing(video_id=vid, stage="tadqeeq", server=base, findings=fnd["count"], **t)
         return {
             "video_id": vid, "url": f"https://www.youtube.com/watch?v={vid}", "raw_title": meta["raw_title"],
@@ -373,6 +402,10 @@ class Farm:
                 "spoken": " ".join(words[x["word_start"]:x["word_end"] + 1]),
                 "canonical": x["data"].get("fullText") or x["data"].get("canonicalText") or x["data"].get("text"),
                 "laya": x["verdict"],
+                # what the txt export writes (slice_lectures.render needs them to write a slice the same way)
+                "canonical_text": x["data"].get("canonicalText"),
+                "segments": x["data"].get("segments"), "commentary_gaps": x["data"].get("commentaryGaps"),
+                "canonical_segments": x["data"].get("canonicalSegments"),
             } for x in fnd["findings"]],
         }
 
@@ -381,11 +414,60 @@ class Farm:
             p.poll() is not None for p in self.procs if "asr_worker.py" in " ".join(p.args))
 
     # ---- monitoring ---------------------------------------------------------------------------------------------
+    def snapshot(self, finished: bool = False) -> dict:
+        """The live progress record (live/<run_id>.json; the platform's Runs tab reads it)."""
+        audio = len(list((self.w / "audio").iterdir())) if (self.w / "audio").exists() else 0
+        words = len(list((self.w / "words").glob("*.json")))
+        with self.lock:
+            c = dict(self.counts)
+        hours = (now() - self.t0) / 3600
+        done = c.get("done", 0)
+        rate = done / max(1e-9, hours)
+        left = max(0, self.total - done - c.get("download_failed", 0))
+        return {"run_id": self.a.live_run, "t": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "elapsed_min": round(hours * 60, 1), "stage": self.stage, "total": self.total, "done": done,
+                "downloaded": c.get("download_ok", 0), "download_failed": c.get("download_failed", 0),
+                "bot_checks": c.get("bot_check", 0), "waiting_audio": audio, "waiting_words": words,
+                "rate_h": round(rate, 1), "eta_h": 0.0 if finished else (round(left / rate, 2) if rate else None),
+                "blocked": self.blocked, "finished": finished}
+
+    def push_live(self, finished: bool = False) -> None:
+        """Upload the snapshot to <live-repo>/live/<live-run>.json. Best effort: a failure is logged, never raised;
+        a regular snapshot is skipped while the previous upload is still running, the final one waits for it."""
+        if not (self.a.live_repo and self.a.live_run):
+            return
+        try:
+            snap = self.snapshot(finished)
+            (self.w / "live.json").write_text(json.dumps(snap, ensure_ascii=False))
+        except Exception as e:
+            self.say(f"live snapshot failed (ignored): {type(e).__name__}")
+            return
+
+        def go() -> None:
+            if not self.live_busy.acquire(blocking=finished, timeout=120 if finished else -1):
+                return
+            try:
+                hub = load_dataset_hub()
+                hub.push_live(self.a.live_repo, self.a.live_run, snap)
+            except Exception as e:   # no network, no token, HF rate limit...: the farm goes on
+                self.say(f"live upload failed (ignored): {type(e).__name__}: {str(e)[:120]}")
+            finally:
+                self.live_busy.release()
+        if finished:
+            self.live_sent_final = True
+            go()
+        else:
+            threading.Thread(target=go, daemon=True).start()
+
     def monitor(self, total: int) -> None:
         smi = self.spawn(["nvidia-smi", "--query-gpu=timestamp,index,utilization.gpu,memory.used",
                           "--format=csv,noheader,nounits", "-l", "1"], "gpu.csv.log")
         last = 0.0
+        last_live = now()
         while not self.finished.is_set():
+            if now() - last_live >= self.a.live_every:
+                last_live = now()
+                self.push_live()
             if now() - last >= self.a.report_every:
                 last = now()
                 audio = len(list((self.w / "audio").iterdir()))
@@ -403,17 +485,25 @@ class Farm:
 
     # ---- the run ------------------------------------------------------------------------------------------------
     def run(self) -> None:
+        self.stage = "playlist"
+        self.push_live()
         vids = self.videos()
+        self.total = len(vids)
         leftover = [p for p in (self.w / "audio").iterdir()] + list((self.w / "words").glob("*.json"))
         if leftover:
             self.say(f"resuming {len(leftover)} items left in audio/ and words/ by an earlier run")
         if not vids and not leftover:
             self.say("nothing to do")
+            self.stage = "nothing to do"
+            self.push_live(finished=True)
             return
         self.finished = threading.Event()
         (self.w / "downloads.done").unlink(missing_ok=True)   # a previous run's flag would stop Whisper at once
+        self.stage = "starting servers"
+        self.push_live()
         self.start_servers()
         self.start_asr()
+        self.stage = "farm"
         mon = threading.Thread(target=self.monitor, args=(len(vids),), daemon=True)
         mon.start()
         queue = list(vids)
@@ -428,11 +518,14 @@ class Farm:
         self.left_for_next_run = len(queue)                  # final: in-flight videos were put back by now
         (self.w / "downloads.done").touch()
         self.say("downloads finished; waiting for Whisper and Tadqeeq to drain")
+        self.stage = "draining"
         for t in cons:
             t.join()
         self.finished.set()
         mon.join(timeout=5)
         self.summary(len(vids))
+        self.stage = "farm done"
+        self.push_live(finished=True)
 
     def summary(self, total: int) -> None:
         rows = [json.loads(x) for x in (self.w / "timings.jsonl").read_text().splitlines() if x.strip()]
@@ -511,10 +604,18 @@ def main() -> None:
     ap.add_argument("--only-ids", default="", help="comma-separated video ids (testing); ignores --skip-ids")
     ap.add_argument("--node", default=shutil.which("node") or "node")
     ap.add_argument("--report-every", type=float, default=60)
+    ap.add_argument("--live-repo", default="", help="HF dataset repo that gets live/<live-run>.json (needs HF_TOKEN)")
+    ap.add_argument("--live-run", default="", help="the run id, the snapshot's file name")
+    ap.add_argument("--live-every", type=float, default=300, help="seconds between live snapshots")
     farm = Farm(ap.parse_args())
     try:
         farm.run()
+    except BaseException:
+        farm.stage = "failed"
+        raise
     finally:
+        if not farm.live_sent_final:
+            farm.push_live(finished=True)
         farm.close()
 
 
