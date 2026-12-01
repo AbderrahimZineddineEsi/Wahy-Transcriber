@@ -33,3 +33,4 @@ web/playwright-report/
 
 # youtube_fatwas: the isolated Tadqeeq data dir (DB, media) and raw run state
 youtube_fatwas/work/
+tadqeeq_studio_wahy_transcriber_ai_summary.md
