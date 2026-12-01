@@ -5,10 +5,14 @@
            ──► fatwas.jsonl (+ timings.jsonl, gpu.csv, progress.log, summary.json)
 
 Folders are the queues, so a crash or a time-out loses at most the items in flight, and a re-run resumes: a video
-already in fatwas.jsonl, or listed in --skip-ids, is never redone. Stdlib + requests only (runs in Kaggle's Python);
-the servers and Whisper run in Tadqeeq's own venv.
+already in fatwas.jsonl, or listed in --skip-ids (the dataset's earlier runs, see dataset_hub.py), is never redone.
+Any playlist or channel URL works; --start/--end pick a slice (1-based positions, inclusive). When YouTube starts
+answering "confirm you're not a bot", the farm pauses once, then stops downloading and finishes what it has: the
+videos it could not fetch are not marked done, so the next run picks them up. Stdlib + requests only (runs in
+Kaggle's Python); the servers and Whisper run in Tadqeeq's own venv.
 
-    python youtube_fatwas/kaggle/fatwa_farm.py --work /kaggle/working/farm --gpus 0,1
+    python youtube_fatwas/kaggle/fatwa_farm.py --work /kaggle/working/farm --gpus 0,1 \
+        --playlist https://www.youtube.com/playlist?list=PLLDw9qEkVzfY --start 1 --end 200
 """
 from __future__ import annotations
 
@@ -16,6 +20,7 @@ import argparse
 import importlib.util
 import json
 import os
+import re
 import shutil
 import signal
 import subprocess
@@ -37,7 +42,20 @@ HADITH_SOURCE = "open_hadith_data"
 _spec = importlib.util.spec_from_file_location("run_tadqeeq", REPO / "youtube_fatwas/scripts/run_tadqeeq.py")
 _rt = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_rt)
-clean_title = _rt.clean_title          # the same title cleaning as the first 500
+_fawzan_title = _rt.clean_title        # the cleaning used for the first 500 (Fawzan's channel)
+BOT_CHECK = ("confirm you’re not a bot", "confirm you're not a bot", "Sign in to confirm")
+_HONORIFIC = r"(?:الشيخ|للشيخ|لشيخ|العلامة|فضيلة|سماحة|معالي|المحدث|الإمام|رحمه\s+الله|حفظه\s+الله)"
+
+
+def clean_title(raw: str | None, extra: str = "") -> str:
+    """Video title -> fatwa title. Drops a leading episode number ('[254 /641]', '[30]'), a trailing ' - الشيخ …'
+    or ' | العلامة …' credit, Fawzan's own credit, and the optional --title-strip regex."""
+    t = _fawzan_title(raw or "")
+    t = re.sub(r"^\s*\[\s*\d+\s*(?:[/-]\s*\d+\s*)?\]\s*[-–:.]?\s*", "", t)
+    t = re.sub(rf"\s*[-|–—]\s*[^-|–—]*{_HONORIFIC}[^-|–—]*$", "", t)
+    if extra:
+        t = re.sub(extra, "", t)
+    return t.strip(" -|–—:.") or (raw or "").strip()
 
 
 def now() -> float:
@@ -59,6 +77,11 @@ class Farm:
         self.stop_downloads = threading.Event()
         self.abort = threading.Event()
         self.counts: Counter = Counter()
+        self.bot_streak = 0              # consecutive "confirm you're not a bot" answers
+        self.bot_pauses = 0
+        self.paused_until = 0.0
+        self.left_for_next_run = 0       # videos not downloaded (YouTube block or time budget): a later run does them
+        self.blocked = False
         self.procs: list[subprocess.Popen] = []
         self.servers: list[str] = []
         self.timings = (self.w / "timings.jsonl").open("a", encoding="utf-8")
@@ -95,6 +118,10 @@ class Farm:
                 {"id": e["id"], "title": e.get("title"), "duration": e.get("duration")} for e in d["entries"]]},
                 ensure_ascii=False))
         entries = json.loads(pl.read_text())["entries"]
+        n_all = len(entries)
+        start = max(1, self.a.start or 1)
+        end = min(n_all, self.a.end or n_all)
+        entries = entries[start - 1:end]                     # positions in the playlist, 1-based, inclusive
         skip = set()
         if self.a.skip_ids and Path(self.a.skip_ids).exists():
             skip |= {x.strip() for x in Path(self.a.skip_ids).read_text().split() if x.strip()}
@@ -103,11 +130,14 @@ class Farm:
             if line.strip():
                 done.add(json.loads(line)["video_id"])
         only = set(self.a.only_ids.split(",")) if self.a.only_ids else None
-        vids = [{"id": e["id"], "title": clean_title(e.get("title")), "raw_title": e.get("title"),
+        too_long = {e["id"] for e in entries if self.a.max_minutes and (e.get("duration") or 0) > 60 * self.a.max_minutes}
+        vids = [{"id": e["id"], "title": clean_title(e.get("title"), self.a.title_strip), "raw_title": e.get("title"),
                  "duration": e.get("duration")} for e in entries
-                if e.get("title") and e["id"] not in done and (e["id"] in only if only else e["id"] not in skip)]
-        self.say(f"playlist {len(entries)} videos: {len(skip & {e['id'] for e in entries})} skipped (done before), "
-                 f"{len(done)} already in this work dir, {len(vids)} to do")
+                if e.get("title") and e["id"] not in done and e["id"] not in too_long
+                and (e["id"] in only if only else e["id"] not in skip)]
+        self.say(f"playlist {n_all} videos, positions {start}-{end}: {len(skip & {e['id'] for e in entries})} already in "
+                 f"the dataset, {len(done)} already in this work dir, {len(too_long)} longer than {self.a.max_minutes} min "
+                 f"(skipped), {len(vids)} to do")
         return vids[: self.a.limit] if self.a.limit else vids
 
     def cookie_args(self) -> list[str]:
@@ -170,6 +200,10 @@ class Farm:
     # ---- stage 1: downloads -------------------------------------------------------------------------------------
     def downloader(self, queue: list[dict], k: int) -> None:
         while not self.stop_downloads.is_set() and not self.abort.is_set():
+            while now() < self.paused_until and not self.stop_downloads.is_set():   # YouTube asked us to slow down
+                time.sleep(5)
+            if self.stop_downloads.is_set():
+                return
             with self.lock:
                 if not queue:
                     return
@@ -196,25 +230,48 @@ class Farm:
                     ok = True
                     break
                 err = (r.stderr or r.stdout)[-400:]
+                if any(b in err for b in BOT_CHECK):
+                    break
                 time.sleep(3 + 5 * attempt)
+            if not ok and any(b in err for b in BOT_CHECK):
+                shutil.rmtree(tmpdir, ignore_errors=True)
+                self.on_bot_check(queue, v)
+                continue
             with self.lock:
                 self.counts["download_ok" if ok else "download_failed"] += 1
-                tried = self.counts["download_ok"] + self.counts["download_failed"]
-                okc = self.counts["download_ok"]
+                if ok:
+                    self.bot_streak = 0
             if ok:
+                (self.w / "meta").mkdir(exist_ok=True)       # before the hand-over: the consumer reads it
+                (self.w / "meta" / f"{v['id']}.json").write_text(json.dumps(v, ensure_ascii=False))
                 f = files[0]
                 f.rename(self.w / "audio" / f"{v['id']}{f.suffix}")   # same filesystem: atomic hand-over
-                (self.w / "meta").mkdir(exist_ok=True)
-                (self.w / "meta" / f"{v['id']}.json").write_text(json.dumps(v, ensure_ascii=False))
-            else:
-                (self.w / "download_failed").mkdir(exist_ok=True)
-                (self.w / "download_failed" / f"{v['id']}.txt").write_text(err)
+            else:   # deleted, private, members-only...: logged, retried by a later run
+                with self.lock, (self.w / "download_failed.tsv").open("a", encoding="utf-8") as f:
+                    f.write(f"{v['id']}\t{' '.join(err.split())[-300:]}\n")
             shutil.rmtree(tmpdir, ignore_errors=True)
             self.timing(video_id=v["id"], stage="download", ok=ok, s=round(now() - t1, 2), worker=f"dl{k}")
-            if tried >= 25 and okc / tried < 0.2:
-                self.say("ABORT: YouTube refuses most downloads from this machine (bot check). "
-                         "Add a cookies.txt (see the notebook) and run again.")
-                self.abort.set()
+
+    def on_bot_check(self, queue: list[dict], v: dict) -> None:
+        """YouTube's "confirm you're not a bot": the video goes back in the queue (it is not a failure). After
+        --bot-streak in a row, pause --bot-pause-min once; if it is still blocked after that, stop downloading."""
+        with self.lock:
+            queue.insert(0, v)
+            self.counts["bot_check"] += 1
+            self.bot_streak += 1
+            if self.bot_streak < self.a.bot_streak or now() < self.paused_until or self.stop_downloads.is_set():
+                return
+            self.bot_streak = 0
+            if self.bot_pauses < self.a.bot_pauses:
+                self.bot_pauses += 1
+                self.paused_until = now() + 60 * self.a.bot_pause_min
+                self.say(f"YouTube bot check after {self.counts['download_ok']} downloads: pausing downloads "
+                         f"{self.a.bot_pause_min:g} min (Whisper and Tadqeeq keep working)")
+                return
+            self.blocked = True
+            self.stop_downloads.set()
+            self.say(f"YouTube still blocks this machine: no more downloads. {len(queue)} videos are left for the next "
+                     f"run (run the notebook again later, or add cookies.txt)")
 
     # ---- stage 2: Whisper workers -------------------------------------------------------------------------------
     def start_asr(self) -> None:
@@ -339,7 +396,7 @@ class Farm:
                 left = total - c.get("done", 0) - c.get("download_failed", 0)
                 eta = f"{left / rate:.1f} h" if rate else "?"
                 self.say(f"done {c.get('done', 0)}/{total} | downloaded {c.get('download_ok', 0)} "
-                         f"(failed {c.get('download_failed', 0)}) | waiting: audio {audio}, words {words} | "
+                         f"(failed {c.get('download_failed', 0)}, bot checks {c.get('bot_check', 0)}) | waiting: audio {audio}, words {words} | "
                          f"tadqeeq failed {c.get('tadqeeq_failed', 0)} | {rate:.0f}/h, ETA {eta}")
             time.sleep(1)
         smi.terminate()
@@ -368,6 +425,7 @@ class Farm:
             t.start()
         for t in dls:
             t.join()
+        self.left_for_next_run = len(queue)                  # final: in-flight videos were put back by now
         (self.w / "downloads.done").touch()
         self.say("downloads finished; waiting for Whisper and Tadqeeq to drain")
         for t in cons:
@@ -404,7 +462,8 @@ class Farm:
                     gpu[p[1]]["util"].append(float(p[2]))
                     gpu[p[1]]["mem"].append(float(p[3]))
         out = {
-            "videos_planned": total, "counts": dict(self.counts), "wall_min": round((now() - self.t0) / 60, 1),
+            "videos_planned": total, "counts": dict(self.counts), "left_for_next_run": self.left_for_next_run,
+            "youtube_blocked": self.blocked, "wall_min": round((now() - self.t0) / 60, 1),
             "audio_min": round(audio_s / 60, 1), "asr_realtime_factor_per_worker": round(sum(stage["asr_s"]) / max(1, audio_s), 3),
             "stages": {k: st(v) for k, v in stage.items()},
             "gpu": {k: {"util_mean_pct": round(sum(v["util"]) / len(v["util"]), 1), "vram_peak_mb": max(v["mem"])}
@@ -413,6 +472,8 @@ class Farm:
             "finished_utc": datetime.now(timezone.utc).isoformat(),
         }
         (self.w / "summary.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
+        done = [json.loads(x)["video_id"] for x in (self.w / "fatwas.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+        (self.w / "done_ids.txt").write_text("\n".join(done) + "\n")
         self.say("summary: " + json.dumps({k: out[k] for k in ("counts", "wall_min", "audio_min")}, ensure_ascii=False))
 
     def close(self) -> None:
@@ -427,10 +488,17 @@ class Farm:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--work", required=True)
-    ap.add_argument("--playlist", default="https://www.youtube.com/playlist?list=PLLDw9qEkVzfY")
-    ap.add_argument("--skip-ids", default=str(REPO / "youtube_fatwas/kaggle/done_ids.txt"))
+    ap.add_argument("--playlist", required=True, help="a YouTube playlist or channel URL")
+    ap.add_argument("--start", type=int, default=0, help="first playlist position to do (1-based; 0 = the first)")
+    ap.add_argument("--end", type=int, default=0, help="last playlist position to do (inclusive; 0 = the last)")
+    ap.add_argument("--skip-ids", default="", help="file of video ids already done (whitespace-separated)")
+    ap.add_argument("--title-strip", default="", help="extra regex removed from every title")
+    ap.add_argument("--max-minutes", type=float, default=20, help="skip longer videos (one video = one fatwa); 0 = no cap")
+    ap.add_argument("--bot-streak", type=int, default=8, help="bot checks in a row that count as a block")
+    ap.add_argument("--bot-pause-min", type=float, default=10)
+    ap.add_argument("--bot-pauses", type=int, default=1, help="pauses before giving up on downloads for this run")
     ap.add_argument("--gpus", default="0,1", type=lambda s: [x.strip() for x in s.split(",") if x.strip()])
-    ap.add_argument("--asr-per-gpu", type=int, default=1)
+    ap.add_argument("--asr-per-gpu", type=int, default=2, help="Whisper workers per GPU (1 left a T4 ~43%% busy)")
     ap.add_argument("--asr-model", default="large-v3-turbo")
     ap.add_argument("--asr-compute", default="float16", help="float16 on T4/P100; int8 on small GPUs")
     ap.add_argument("--laya-device", default="cuda")

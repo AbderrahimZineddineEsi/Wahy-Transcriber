@@ -9,7 +9,28 @@ First test: the first **100** videos of
 [فتاوى الدروس للشيخ صالح الفوزان](https://www.youtube.com/playlist?list=PLLDw9qEkVzfY) (4,999 videos, median 37 s,
 official channel @dralfawzann). Run on 2026-11-30, on the GTX 1050 laptop (3 GB).
 
-See also: [RESULTS-500.md](RESULTS-500.md) (the 500-fatwa run), [ENGINE_REVIEW.md](ENGINE_REVIEW.md), [FIX-1-cue-after-honorific.md](FIX-1-cue-after-honorific.md).
+See also: [RESULTS-500.md](RESULTS-500.md) (the 500-fatwa run), [KAGGLE-RUN-1.md](KAGGLE-RUN-1.md) (1,543 more on
+Kaggle), [ENGINE_REVIEW.md](ENGINE_REVIEW.md), [FIX-1-cue-after-honorific.md](FIX-1-cue-after-honorific.md).
+
+## Any playlist, on Kaggle (one click)
+
+Import [kaggle/fatwa_farm_kaggle.ipynb](kaggle/fatwa_farm_kaggle.ipynb) into Kaggle. Set GPU T4 ×2, turn Internet on,
+and add the secret `HF_TOKEN` (a write token). In the first cell, set:
+
+| | |
+|---|---|
+| `PLAYLIST_URL` | any playlist (or channel `/videos`) URL |
+| `START`, `END` | playlist positions, 1-based and inclusive; `0` = from the start / to the end |
+| `DATASET` | an existing name **adds** this run to it (videos it already has are skipped, from any playlist); a new name creates a private HF dataset |
+| `SCHOLAR` | for a new dataset only: the scholar's name as Daleel shows it, e.g. `Al-Albani (YouTube)` |
+| `TITLE_STRIP`, `MAX_MINUTES` | optional title regex to remove; longer videos are skipped (one video = one fatwa) |
+
+Then Save & Run All. Each dataset is an HF dataset repo (`kaggle/dataset_hub.py`): `dataset.json` plus one
+`runs/<run>/` per run, holding `done_ids.txt`, `tadqeeq/` (raw Whisper words, findings, Laya verdicts, timings) and
+`daleel/` (`clean.csv` + `embeddings.pt`). It is tagged `daleel-fatwas`, and **Daleel downloads every dataset with
+that tag when it starts**: each one appears as its own scholar, and each fatwa's button opens its video. YouTube
+blocks a Kaggle machine after roughly 1,500 downloads. The run then stops cleanly, and the next run continues.
+`make_notebook.py` writes the notebook.
 
 ## Run it
 
