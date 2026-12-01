@@ -33,9 +33,10 @@ FAKE_TOKEN = "hf_FAKEtoken0123456789abcdefFAKE"
 
 # ---- cells -----------------------------------------------------------------------------------------------------
 def test_settings_cell_round_trip():
-    want = {**C.DEFAULTS, "PLAYLIST_URL": "https://www.youtube.com/playlist?list=PLx-1_y", "MODE": "auto",
+    want = {**C.DEFAULTS, "SOURCE_URL": "https://www.youtube.com/playlist?list=PLx-1_y", "MODE": "auto",
             "TITLE_STRIP": r"\s*-\s*سلسلة الهدى والنور.*$", "SCHOLAR": "Al-Albani (YouTube)", "SLICE_MIN": 4,
-            "OVERLAP_S": 0, "LIVE": False, "START": 3, "END": 90, "DATASET": "albani-fatwas"}
+            "OVERLAP_S": 0, "LIVE": False, "START": 3, "END": 90, "DATASET": "albani-fatwas",
+            "INCLUDE_VIDEO": True, "GROUPS": ["أحكام الصيام", "a|b"]}
     src = C.settings_cell(want)
     ns: dict = {}
     exec(compile(src, "<settings>", "exec"), ns)
@@ -49,6 +50,37 @@ def test_settings_cell_round_trip():
     ns = {}
     exec(C.settings_cell({"NEW_KNOB": 5}), ns)                     # unknown keys are kept for a newer notebook_main
     assert ns["NEW_KNOB"] == 5
+
+
+def test_playlist_url_alias():
+    url = "https://archive.org/details/fawzan-durus-cut"
+    for given in ({"PLAYLIST_URL": url}, {**C.DEFAULTS, "PLAYLIST_URL": url}):    # the platform merges DEFAULTS first
+        ns: dict = {}
+        exec(C.settings_cell(given), ns)
+        assert ns["SOURCE_URL"] == ns["PLAYLIST_URL"] == url
+        assert NM.settings_from(ns)["SOURCE_URL"] == url
+    assert "PLAYLIST_URL" not in C.settings_cell({"SOURCE_URL": url})
+    try:
+        C.settings_cell({"SOURCE_URL": url, "PLAYLIST_URL": "https://www.youtube.com/playlist?list=PLother"})
+        raise AssertionError("two different URLs accepted")
+    except ValueError:
+        pass
+    assert NM.settings_from({"PLAYLIST_URL": url})["SOURCE_URL"] == url             # an old settings cell
+    try:                                                                             # an old line left over
+        NM.settings_from({"SOURCE_URL": url, "PLAYLIST_URL": "https://www.youtube.com/playlist?list=PLx"})
+        raise AssertionError("conflict accepted")
+    except SystemExit as e:
+        assert "differ" in str(e)
+    s = NM.settings_from({"SOURCE_URL": url, "GROUPS": "أ | ب"})
+    assert s["GROUPS"] == ["أ", "ب"] and NM.source_label(url) == "fawzan-durus-cut"
+    assert NM.make_run_id(s, NM.datetime(2026, 12, 1, 9, 5, tzinfo=NM.timezone.utc)) == "2026-12-01_0905_fawzan-durus-cut"
+    assert NM.source_label("https://archive.org/search?query=creator%3A%28x%29") == "archive_search"
+    for bad in ({"GROUPS": [1]}, {"GROUPS": "x", "SOURCE_URL": ""}):
+        try:
+            NM.settings_from(bad)
+            raise AssertionError(bad)
+        except SystemExit:
+            pass
 
 
 def test_notebook_two_cells_and_parses():
@@ -65,9 +97,9 @@ def test_notebook_two_cells_and_parses():
 # ---- settings, token, run id, mode ---------------------------------------------------------------------------
 def test_settings_defaults_and_errors():
     s = NM.settings_from({})
-    assert s == {**C.DEFAULTS, "ACTION": "farm", "MODE": ""}
+    assert s == {**C.DEFAULTS, "ACTION": "farm", "MODE": ""} and "PLAYLIST_URL" not in C.DEFAULTS
     for bad in ({"ACTION": "x"}, {"MODE": "talk"}, {"DATASET": "a b"}, {"ACTION": "reslice"}, {"START": -1},
-                {"RUN_ID": "a/b"}, {"PLAYLIST_URL": ""}):
+                {"RUN_ID": "a/b"}, {"SOURCE_URL": ""}):
         try:
             NM.settings_from(bad)
         except SystemExit:
@@ -119,11 +151,17 @@ def test_farm_args():
     assert parts[parts.index("--max-minutes") + 1] == "0"
     assert parts[parts.index("--title-strip") + 1] == r"\s*-\s*$x"            # quoted for the shell, intact
     assert parts[parts.index("--live-repo") + 1] == "u/d" and parts[parts.index("--live-run") + 1] == p.run_id
-    assert parts[parts.index("--limit") + 1] == "40"
+    assert parts[parts.index("--limit") + 1] == "40" and parts[parts.index("--source-url") + 1] == C.DEFAULTS["SOURCE_URL"]
+    assert parts[parts.index("--skip-keys") + 1] == "/tmp/x/farm/skip_keys.txt"
+    assert "--include-video" not in parts and "--groups" not in parts
     fatwa = shlex.split(p.farm_args("fatwa", {"threshold_min": 25, "slice_min": 3, "overlap_s": 20}, "/k/cookies.txt"))
     assert fatwa[fatwa.index("--max-minutes") + 1] == "25" and fatwa[fatwa.index("--cookies") + 1] == "/k/cookies.txt"
     p.s = {**s, "LIVE": False}
     assert "--live-repo" not in p.farm_args("auto", {"threshold_min": 20, "slice_min": 3, "overlap_s": 20}, "")
+    p.s = NM.settings_from({"SOURCE_URL": "https://archive.org/details/x", "INCLUDE_VIDEO": True,
+                            "GROUPS": ["أحكام الصيام", "it's"]})
+    arc = shlex.split(p.farm_args("fatwa", {"threshold_min": 20, "slice_min": 3, "overlap_s": 20}, ""))
+    assert "--include-video" in arc and json.loads(arc[arc.index("--groups") + 1]) == ["أحكام الصيام", "it's"]
 
 
 # ---- dataset_hub (a fake Hub) ------------------------------------------------------------------------------------
@@ -232,8 +270,9 @@ def test_farm_no_cap_timeouts_and_live():
         (w / "playlist.json").write_text(json.dumps({"id": "PL", "title": "t", "entries": [
             {"id": "short", "title": "سؤال", "duration": 60}, {"id": "lecture", "title": "درس", "duration": 5400}]}))
         (w / "fatwas.jsonl").write_text("")
-        a = argparse.Namespace(work=str(w), start=0, end=0, skip_ids="", only_ids="", title_strip="", limit=0,
-                               max_minutes=0, live_repo="u/d", live_run="R1", live_every=300)
+        a = argparse.Namespace(work=str(w), start=0, end=0, skip_ids="", skip_keys="", only_ids="", title_strip="",
+                               limit=0, max_minutes=0, live_repo="u/d", live_run="R1", live_every=300, source="",
+                               playlist="https://www.youtube.com/playlist?list=PL", groups="", include_video=False)
         farm = FF.Farm(a)
         assert [v["id"] for v in farm.videos()] == ["short", "lecture"]          # 0 = no cap
         farm.a.max_minutes = 20

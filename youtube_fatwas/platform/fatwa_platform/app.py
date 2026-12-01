@@ -13,6 +13,7 @@ import html
 import inspect
 import json
 import os
+import queue
 import re
 import sys
 import threading
@@ -31,7 +32,10 @@ ANY = "Any"
 SLICE_CHOICES = ["2", "3", "4", "5"]
 WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 FORM_KEYS = ["url", "dataset", "new_name", "new_scholar", "start", "end", "mode", "threshold_min", "slice_min",
-             "overlap_s", "title_strip", "limit", "budget_h", "download_workers", "asr_per_gpu", "consumers", "live"]
+             "overlap_s", "title_strip", "limit", "budget_h", "download_workers", "asr_per_gpu", "consumers", "live",
+             "groups", "include_video"]
+YOUTUBE_RE = re.compile(r"https?://(www\.|m\.)?(youtube\.com|youtu\.be)/")
+ARCHIVE_LABEL = "Listen on archive.org"
 
 
 # ---- errors -------------------------------------------------------------------------------------------------------
@@ -130,6 +134,14 @@ def done_map(refresh: bool = False) -> dict:
     return cached("done", 600, lambda: hub.all_done_ids(refresh=refresh), refresh)
 
 
+def done_keys(repo: str | None, refresh: bool = False):
+    """The dataset's title keys as a sources.KeySet (empty without a dataset or for a new one)."""
+    ks = playlist.sources().KeySet
+    if not repo or repo not in repo_list():
+        return ks()
+    return cached(("keys", repo), 600, lambda: ks(hub.done_keys(repo, refresh=refresh)), refresh)
+
+
 def kaggle_quota(refresh: bool = False):
     return cached("kquota", 300, kaggle_run.kaggle_quota, refresh)
 
@@ -174,12 +186,36 @@ def mmss(s) -> str:
     return f"{s // 3600}:{s % 3600 // 60:02d}:{s % 60:02d}" if s >= 3600 else f"{s // 60}:{s % 60:02d}"
 
 
+def is_archive(url) -> bool:
+    return "archive.org/" in str(url or "")
+
+
+def link_label(url, youtube: str = "▶ watch") -> str:
+    """What a link to a recording says: "Listen on archive.org" for archive.org, else `youtube`."""
+    return ARCHIVE_LABEL if is_archive(url) else youtube
+
+
 def watch_url(video_id: str, start_s=0) -> str:
     t = int(float(start_s or 0))
     return f"https://www.youtube.com/watch?v={video_id}" + (f"&t={t}s" if t else "")
 
 
-def player_html(video_id: str | None, start_s=0, end_s=None) -> str:
+def audio_html(audio_url: str, start_s=0, end_s=None) -> str:
+    """An HTML5 player for an archive.org recording, starting at start_s (media fragment `#t=`)."""
+    if not re.match(r"https://([\w-]+\.)*archive\.org/", str(audio_url or "")):
+        return "<div class='ff-empty'>No playable archive.org address for this recording.</div>"
+    t = int(float(start_s or 0))
+    frag = f"#t={t}" + (f",{int(float(end_s))}" if end_s and 0 < float(end_s) < 1e9 and float(end_s) > t else "")
+    base = audio_url.split("#", 1)[0]
+    return (f"<div class='ff-audio'><audio controls preload='metadata' src='{esc(base + frag)}'></audio>"
+            f"<p class='ff-dim'>archive.org audio from {mmss(t)} · "
+            f"<a href='{esc(base)}#t={t}' target='_blank' rel='noopener'>{ARCHIVE_LABEL} ↗</a></p></div>")
+
+
+def player_html(video_id: str | None, start_s=0, end_s=None, audio_url: str | None = None) -> str:
+    """The YouTube player (youtube-nocookie iframe), or for an archive.org recording (`audio_url`) an <audio>."""
+    if audio_url:
+        return audio_html(audio_url, start_s, end_s)
     if not video_id or not re.fullmatch(r"[\w-]{6,20}", str(video_id)):
         return "<div class='ff-empty'>Pick a fatwa to watch it here.</div>"
     q = f"start={int(float(start_s or 0))}"
@@ -263,7 +299,7 @@ def _samples_html(repo: str, run_id: str, n: int = 8) -> str:
                  (f"<span class='ff-badge v-FALSE'>{r.false} false</span>" if r.false else "")
         items.append(f"<li><span class='ff-rtl' dir='rtl'>{esc(r.title)}</span> "
                      f"<span class='ff-dim'>{r.minutes} min · {r.findings} quotes</span> {badges} "
-                     f"<a href='{esc(r.link)}' target='_blank' rel='noopener'>▶ watch</a></li>")
+                     f"<a href='{esc(r.link)}' target='_blank' rel='noopener'>{link_label(r.link)}</a></li>")
     return f"<p><b>Sample {p['unit']}s</b> (with quotes first; open the Review tab for all {p['total']})</p><ul class='ff-list'>{''.join(items)}</ul>"
 
 
@@ -355,7 +391,8 @@ def form_settings(*vals) -> dict:
     f = form(*vals)
     url = (f["url"] or "").strip()
     if not url:
-        raise gr.Error("Paste a playlist or channel URL first.")
+        raise gr.Error("Paste a playlist, channel or archive.org URL first.")
+    archive = playlist.source_kind(url) == "archive"
     if f["dataset"] == NEW_DATASET:
         name = (f["new_name"] or "").strip()
         if not re.fullmatch(r"[A-Za-z0-9][\w.-]{1,95}", name):
@@ -377,7 +414,9 @@ def form_settings(*vals) -> dict:
             re.compile(strip)
         except re.error as e:
             raise gr.Error(f"The title regex is not valid: {e}") from None
-    return {"ACTION": "farm", "PLAYLIST_URL": url, "START": _int(f["start"]), "END": _int(f["end"]),
+    groups = [str(g) for g in (f.get("groups") or []) if str(g).strip()] if archive else []
+    return {"ACTION": "farm", "SOURCE_URL": url, "INCLUDE_VIDEO": bool(f.get("include_video")) and archive,
+            "GROUPS": groups, "START": _int(f["start"]), "END": _int(f["end"]),
             "DATASET": dataset, "SCHOLAR": scholar, "MODE": f["mode"] or "auto",
             "THRESHOLD_MIN": _num(f["threshold_min"], 20), "SLICE_MIN": _num(f["slice_min"], 3),
             "OVERLAP_S": _num(f["overlap_s"], 20), "TITLE_STRIP": strip, "LIMIT": _int(f["limit"]),
@@ -386,30 +425,107 @@ def form_settings(*vals) -> dict:
             "LIVE": bool(f["live"])}
 
 
-@friendly("Fetching the playlist")
-def fetch_playlist(url, refresh=False):
-    """Generator -> (header markdown, playlist state)."""
+EMPTY_GROUPS = pd.DataFrame(columns=["group", "files", "hours", "GB"])
+
+
+def _archive_outputs(pl: dict | None, groups=None) -> tuple:
+    """(archive box, GROUPS dropdown, groups table) updates for a fetched source."""
+    if not pl or pl.get("source") != "archive":
+        return gr.update(visible=False), gr.update(choices=[], value=[]), EMPTY_GROUPS
+    names = playlist.group_names(pl)
+    keep = [g for g in (groups or []) if g in names]
+    return (gr.update(visible=True, label=f"archive.org: {len(names)} groups (ZIPs / folders), pick some or none = all"),
+            gr.update(choices=names, value=keep, interactive=len(names) > 1), playlist.archive_groups(pl))
+
+
+@friendly("Fetching the list")
+def fetch_playlist(url, refresh=False, include_video=False, groups=None):
+    """Generator -> (header markdown, playlist state, archive box, GROUPS dropdown, groups table).
+    An archive.org listing that is not cached yet runs in a thread; the header shows its progress every second."""
     url = (url or "").strip()
     if not url:
-        raise gr.Error("Paste a playlist or channel URL first.")
-    if not re.match(r"https?://(www\.|m\.)?(youtube\.com|youtu\.be)/", url):
-        raise gr.Error("That does not look like a YouTube URL.")
-    yield ("⏳ Fetching the video list with yt-dlp" + (" (fresh)" if refresh else " (a cached copy is reused)") +
-           " — a few seconds for small playlists, up to a few minutes for big channels…", None)
-    pl = playlist.fetch(url, refresh=bool(refresh))
-    yield playlist_header(pl), pl
+        raise gr.Error("Paste a playlist, channel or archive.org URL first.")
+    archive = playlist.source_kind(url) == "archive"
+    if not archive and not YOUTUBE_RE.match(url):
+        raise gr.Error("That does not look like a YouTube or archive.org URL.")
+    keep = (gr.update(), gr.update(), gr.update())
+    if not archive:
+        yield ("⏳ Fetching the video list with yt-dlp" + (" (fresh)" if refresh else " (a cached copy is reused)") +
+               " — a few seconds for small playlists, up to a few minutes for big channels…", None, *keep)
+        pl = playlist.fetch(url, refresh=bool(refresh))
+        yield (playlist_header(pl), pl, *_archive_outputs(pl))
+        return
+    include_video = bool(include_video)
+    if playlist.is_cached(url, include_video) and not refresh:
+        pl = playlist.fetch(url, include_video=include_video)
+        yield (playlist_header(pl), pl, *_archive_outputs(pl, groups))
+        return
+    msgs: queue.Queue = queue.Queue()
+    box: dict = {}
+
+    def work():
+        try:
+            box["pl"] = playlist.fetch(url, refresh=True, include_video=include_video, progress=msgs.put)
+        except Exception as e:  # noqa: BLE001  re-raised below, in the handler
+            box["err"] = e
+    t = threading.Thread(target=work, daemon=True, name="archive-listing")
+    t0 = time.time()
+    t.start()
+    step = "reading the item's file list"
+    while t.is_alive():
+        t.join(timeout=1.0)
+        while not msgs.empty():
+            step = str(msgs.get())
+        if t.is_alive():
+            yield (f"⏳ **Listing archive.org** — {time.time() - t0:.0f} s — {esc(step)}. Every ZIP's directory is "
+                   "read (1–2 small requests each) and one file per group is probed for its bitrate: about 2–3 min "
+                   "for a big item (172 ZIPs). The list is cached afterwards.", None, *keep)
+    if "err" in box:
+        raise box["err"]
+    pl = box["pl"]
+    yield (playlist_header(pl) + f" · listed in {time.time() - t0:.0f} s", pl, *_archive_outputs(pl, groups))
 
 
 def playlist_header(pl: dict | None) -> str:
     if not pl:
         return "Paste a URL and press **Fetch**."
     e = pl["entries"]
+    if pl.get("source") == "archive":
+        return archive_header(pl)
     gone = sum(1 for x in e if not x.get("title"))
     hours = sum(float(x.get("duration") or 0) for x in e if x.get("title")) / 3600
     return (f"### <span dir='rtl'>{esc(pl.get('title'))}</span>\n"
             f"**Channel:** <bdi>{esc(pl.get('uploader') or '—')}</bdi> · **{len(e):,} videos** "
             f"({gone} deleted/private) · **{hours:,.1f} hours** in total · list fetched {pl.get('fetched')} "
             f"(tick *Fetch again* to refresh it)")
+
+
+SKIP_WORDS = {"video_twin": "video twins (have an audio copy)", "derivative": "archive.org derivatives",
+              "duplicate": "duplicates (same title)", "video_only": "video only (INCLUDE_VIDEO is off)",
+              "not_media": "not audio/video"}
+
+
+def archive_header(pl: dict) -> str:
+    e = pl["entries"]
+    hours = sum(float(x.get("duration") or 0) for x in e) / 3600
+    est = sum(1 for x in e if x.get("duration_est"))
+    gb = sum(int(x.get("bytes") or 0) for x in e) / 1e9
+    kind = {"item": "item", "collection": "collection", "search": "search"}.get(pl.get("kind"), "listing")
+    fmts = ", ".join(f"{k} {v:,}" for k, v in sorted((pl.get("formats") or {}).items(), key=lambda x: -x[1])) or "—"
+    sk = ", ".join(f"{v:,} {SKIP_WORDS.get(k, k)}" for k, v in (pl.get("skipped") or {}).items() if v) or "nothing"
+    out = (f"### <span dir='rtl'>{esc(pl.get('title'))}</span>\n"
+           f"**archive.org {kind}** `{esc(pl.get('id'))}`"
+           + (f" · {pl.get('items'):,} items" if kind != "item" else "")
+           + f" · **{len(e):,} files** in {len(playlist.group_names(pl)) or 1} group(s) · **{hours:,.1f} hours**"
+           + (f" (*estimated* from file sizes for {est:,} files: one bitrate probed per group)" if est else "")
+           + f" · {gb:,.2f} GB · formats: {fmts}\n\n"
+           f"Skipped while listing: {sk}. Listed {pl.get('fetched')}"
+           + (" with video files allowed" if pl.get("include_video") else "")
+           + " (tick *Fetch again* to list it again).")
+    if pl.get("errors"):
+        out += (f"\n\n⚠ {len(pl['errors'])} part(s) could not be read (left out): "
+                + "; ".join(esc(x) for x in pl["errors"][:3]))
+    return out
 
 
 def _fits_html(a: dict, mode: str, slice_min: float) -> str:
@@ -453,25 +569,45 @@ def _counts_html(a: dict, repo: str | None, mode: str) -> str:
     c = a["counts"]
     p = a["playlist"]
     d = a["durations"]
+    archive = a.get("source") == "archive"
+    unit = "files" if archive else "videos"
+    other_src = "YouTube" if archive else "archive.org"
     cells = [("In range", f"{c['in_range']:,}", f"positions {p['start']}–{p['end']}"),
-             ("New (to download)", f"{c['new']:,}", f"{d['new_h']:,} h of audio"),
-             ("Already in this dataset", f"{c['already_here']:,}", "skipped"),
-             ("In other datasets", f"{c['in_other_datasets']:,}", "skipped"),
-             ("Deleted / private", f"{c['unavailable']:,}", "skipped"),
-             ("Rows for Daleel", f"{c['rows_to_daleel']:,}",
-              f"{c['short']:,} whole + {c['passages']:,} passages" if mode != "fatwa" else "one per video")]
+             ("New (to download)", f"{c['new']:,}", f"{d['new_h']:,} h of audio" + (" (estimated)" if c.get("estimated") else "")
+              + (f", {a['archive']['new_gb']:,} GB" if archive else "")),
+             ("Already in this dataset", f"{c['already_here']:,}", "same id: skipped"),
+             (f"Already in this dataset (same title, e.g. from {other_src})", f"{c.get('already_by_title', 0):,}",
+              "skipped by the farm"),
+             ("In other datasets", f"{c['in_other_datasets']:,}", "skipped")]
+    if not archive:
+        cells.append(("Deleted / private", f"{c['unavailable']:,}", "skipped"))
+    cells.append(("Rows for Daleel", f"{c['rows_to_daleel']:,}",
+                  f"{c['short']:,} whole + {c['passages']:,} passages" if mode != "fatwa" else f"one per {unit[:-1]}"))
     tiles = "".join(f"<div class='ff-tile'><div class='ff-tile-n'>{n}</div><div class='ff-tile-l'>{esc(l)}</div>"
                     f"<div class='ff-dim'>{esc(s)}</div></div>" for l, n, s in cells)
     out = f"<div class='ff-tiles'>{tiles}</div>"
+    if archive:
+        ar = a["archive"]
+        chosen = ar.get("chosen") or []
+        out += note((f"GROUPS: <b>{len(chosen)}</b> of {ar['groups']} chosen — positions count inside them."
+                     if chosen else f"GROUPS: all {ar['groups'] or 1} group(s).")
+                    + (f" ⚠ not in this listing: {esc(', '.join(ar['unknown_groups']))}" if ar.get("unknown_groups") else ""),
+                    "warn" if ar.get("unknown_groups") else "info")
+        if c.get("estimated"):
+            out += note(f"Durations of {c['estimated']:,} new files are <b>estimated</b> from their size (one bitrate "
+                        "probed per group); hours, slices and the estimate below are approximate.", "info")
+    if c.get("shared_titles"):
+        out += note(f"{c['shared_titles']:,} {unit} in this range share a title with another one (e.g. numbered "
+                    "parts of one lecture): those are matched by id only, never by title.", "info")
     if c["in_other_datasets"]:
-        out += note(f"⚠ {c['in_other_datasets']} videos of this range are already in other datasets "
+        out += note(f"⚠ {c['in_other_datasets']} {unit} of this range are already in other datasets "
                     f"({esc(', '.join(a['other_datasets']))}); they will be skipped so Daleel does not show them twice.",
                     "warn")
     if not repo:
         out += note("Choose a dataset to see what is already done.", "info")
     if c["new"] == 0 and c["in_range"]:
         out += note("Nothing new to download in this range.", "warn")
-    lng = (f"Short videos (≤ threshold): {c['short']:,} · long: {c['long']:,}"
+    lng = (f"Short {unit} (≤ threshold): {c['short']:,} · long: {c['long']:,}"
            + (f" (skipped in fatwa mode: {c['long_skipped']:,})" if mode == "fatwa" else f", sliced: {c['sliced']:,}")
            + f" · median length {d['median_min']} min"
            + (f" · {d['unknown']} without a known duration" if d["unknown"] else ""))
@@ -483,7 +619,10 @@ def _estimate_html(e: dict, limit: int, new: int) -> str:
     st = e["stages_min"]
     reset = q.get("refresh_at") or q.get("week_start")
     sess_why = e["sessions_reason"] or "one session is enough"
-    if "YouTube" not in sess_why:
+    archive = e.get("source") == "archive"
+    if archive:
+        sess_why += " (archive.org has no bot check: only the 12 h cap / BUDGET_H limits a session)"
+    elif "YouTube" not in sess_why:
         sess_why += " (YouTube blocks a Kaggle machine after ~1,500 downloads; a session is ≤ 12 h)"
     rows = [
         ("Wall time", f"<b>{e['wall_h']} h</b> ({e['wall_min']:,} min) — slowest stage: {e['bottleneck'] or '—'} "
@@ -493,7 +632,9 @@ def _estimate_html(e: dict, limit: int, new: int) -> str:
         ("GPU hours", f"<b>{e['gpu_h']} h</b> of <b>{q['left_h']} h</b> left this week "
                       f"({q['used_h']} of {q['weekly_gpu_h']} used; resets {esc(str(reset)[:16])}; source: {esc(q.get('source'))})"
                       + (" ✅" if e["fits_quota"] else " ⚠ not enough")),
-        ("Videos / audio", f"{e['videos']:,} videos, {e['audio_h']} h of audio"),
+        (("Files / audio", f"{e['videos']:,} files, {e['audio_h']} h of audio (estimated durations count) · "
+                            f"download {e['download_gb']:,} GB at ≈ {e['archive_mb_s']:g} MB/s (archive.org, 6 workers)")
+         if archive else ("Videos / audio", f"{e['videos']:,} videos, {e['audio_h']} h of audio")),
         ("Rows to Daleel", f"{e['rows_to_daleel']:,}"),
         ("Output size", f"≈ {e['mb']:,} MB on the dataset"),
     ]
@@ -514,7 +655,8 @@ def _limited(a: dict, limit: int) -> dict:
     c["new"] = limit
     for k in ("rows_to_daleel", "passages", "short", "long", "sliced"):
         c[k] = round(c[k] * frac)
-    return {**a, "counts": c, "durations_s": a["durations_s"][:limit], "new_ids": a["new_ids"][:limit]}
+    return {**a, "counts": c, "durations_s": a["durations_s"][:limit], "new_ids": a["new_ids"][:limit],
+            "sizes_b": (a.get("sizes_b") or [])[:limit]}
 
 
 EMPTY_HIST = pd.DataFrame({"bin": [b[2] for b in playlist.HIST_BINS], "videos": [0] * len(playlist.HIST_BINS)})
@@ -526,7 +668,7 @@ def analyze_form(pl, *vals):
     estimate state)."""
     f = form(*vals)
     if not pl:
-        msg = "Fetch a playlist first."
+        msg = "Fetch a playlist or an archive.org item first."
         return (msg, EMPTY_HIST, _cols("position", "id", "title", "minutes", "slices"), "",
                 _cols("position", "raw", "cleaned"), "", None, None)
     repo = _repo_of(f)
@@ -545,8 +687,9 @@ def analyze_form(pl, *vals):
         except re.error as e:
             strip_warn = note(f"⚠ The title regex is not valid ({esc(e)}); the preview ignores it.", "bad")
             strip = ""
+    groups = (f.get("groups") or []) if pl.get("source") == "archive" else []
     a = playlist.analyze(pl, _int(f["start"]), _int(f["end"]), repo, mode, _num(f["threshold_min"], 20), slice_min,
-                         overlap, strip, done_by_dataset=done_map())
+                         overlap, strip, done_by_dataset=done_map(), groups=groups, done_keys=done_keys(repo))
     settings = {"ASR_PER_GPU": _int(f["asr_per_gpu"], 2), "DOWNLOAD_WORKERS": _int(f["download_workers"], 8),
                 "CONSUMERS_PER_SERVER": _int(f["consumers"], 2), "BUDGET_H": _num(f["budget_h"], 10)}
     limit = _int(f["limit"])
@@ -733,13 +876,15 @@ def run_progress(sel):
 
 @friendly("Preparing to continue the run")
 def continue_run(sel):
-    """-> New run form values + switch to the New run tab. The dataset skips the videos already done."""
+    """-> New run form values (+ GROUPS and INCLUDE_VIDEO, last) + switch to the New run tab. The dataset skips
+    the videos already done (by id, and by title)."""
     kind, rec, repo, rid = _parse_sel(sel)
     if kind == "p":
         s = rec["settings"]
-        url, start, end = s.get("PLAYLIST_URL"), s.get("START") or 0, s.get("END") or 0
+        url, start, end = kaggle_run.source_url(s), s.get("START") or 0, s.get("END") or 0
         mode, thr, sl, ov = s.get("MODE") or "auto", s.get("THRESHOLD_MIN"), s.get("SLICE_MIN"), s.get("OVERLAP_S")
         strip, limit = s.get("TITLE_STRIP") or "", s.get("LIMIT") or 0
+        groups, inc = list(s.get("GROUPS") or []), bool(s.get("INCLUDE_VIDEO"))
     else:
         m = hub.dataset_meta(repo)
         x = next((r for r in m["runs"] if r["run_id"] == rid), None)
@@ -749,6 +894,7 @@ def continue_run(sel):
         lec = x.get("lecture") or m["lecture"]
         mode, thr, sl, ov = x.get("mode") or m["mode"], lec["threshold_min"], lec["slice_min"], lec["overlap_s"]
         strip, limit = x.get("title_strip") or "", 0
+        groups, inc = list(x.get("groups") or []), bool(x.get("include_video"))
     if not url:
         raise gr.Error("This run has no playlist URL recorded.")
     defaults = config.load()
@@ -756,7 +902,8 @@ def continue_run(sel):
     sl = sl if sl else defaults["slice_min"]
     ov = ov if ov is not None and ov >= 0 else defaults["overlap_s"]
     gr.Info("Settings copied to New run: press Fetch to check what is left.")
-    return (gr.Tabs(selected="newrun"), url, repo, start, end, mode, thr, f"{float(sl):g}", ov, strip, limit)
+    return (gr.Tabs(selected="newrun"), url, repo, start, end, mode, thr, f"{float(sl):g}", ov, strip, limit,
+            gr.update(choices=groups, value=groups), inc)
 
 
 @friendly("Fetching the output")
@@ -819,7 +966,7 @@ def _results_html(df: pd.DataFrame) -> str:
                      f"<div class='ff-rtl ff-title' dir='rtl'>{esc(r.title)}</div>"
                      f"<div class='ff-rtl' dir='rtl'>{esc(r.answer)}</div>"
                      + (f"<a href='{esc(r.link)}' target='_blank' rel='noopener'>"
-                        f"{'▶ watch' if 'youtu' in r.link else 'open the source'}</a>" if r.link else "")
+                        f"{'▶ watch' if 'youtu' in r.link else link_label(r.link, 'open the source')}</a>" if r.link else "")
                      + "</div>")
     return "".join(items)
 
@@ -972,7 +1119,7 @@ def fatwa_view(one: dict) -> tuple[str, str, str, pd.DataFrame]:
             + f"<p class='ff-dim'>{esc(one['video_id'])}{part} · starts at {mmss(one['start_s'])}"
             + (f" · {one['words_per_s']} words/s" if one.get("words_per_s") else "")
             + (f" · {sim}" if sim else "")
-            + f" · <a href='{esc(one['link'])}' target='_blank' rel='noopener'>open on YouTube</a></p>"
+            + f" · <a href='{esc(one['link'])}' target='_blank' rel='noopener'>{link_label(one['link'], 'open on YouTube')}</a></p>"
             + " ".join(flags))
     body, missing = highlight(one.get("answer") or "", one["findings"])
     ans = (f"<div class='ff-legend'><mark class='ff-q'>Quran</mark> <mark class='ff-h'>Hadith</mark> "
@@ -981,7 +1128,7 @@ def fatwa_view(one: dict) -> tuple[str, str, str, pd.DataFrame]:
            f"<div class='ff-rtl ff-answer' dir='rtl'>{body or '<i>empty</i>'}</div>")
     if missing:
         ans += note(f"{len(missing)} quote(s) could not be placed in the text; see the table below.", "info")
-    return head, player_html(one["video_id"], one["start_s"], one.get("end_s")), ans, _findings_df(one)
+    return head, player_html(one["video_id"], one["start_s"], one.get("end_s"), one.get("audio_url")), ans, _findings_df(one)
 
 
 @friendly("Opening the fatwa")
@@ -996,7 +1143,7 @@ def review_open(repo, run_id, keys, evt: gr.SelectData):
 def review_open_key(repo, run_id, key):
     one = review.fatwa(repo, run_id, key)
     head, player, ans, fdf = fatwa_view(one)
-    keep = {k: one[k] for k in ("key", "video_id", "link", "start_s", "end_s", "findings", "excluded")}
+    keep = {k: one.get(k) for k in ("key", "video_id", "link", "start_s", "end_s", "findings", "excluded", "audio_url")}
     return keep, head, player, ans, fdf, one.get("transcript") or "", one.get("excluded_reason") or ""
 
 
@@ -1007,7 +1154,7 @@ def review_jump(cur, evt: gr.SelectData):
     row = evt.index[0] if isinstance(evt.index, (list, tuple)) else evt.index
     f = cur["findings"][row] if row is not None and row < len(cur["findings"]) else None
     at = f.get("at_s") if f else None
-    return player_html(cur["video_id"], max(0, (at or cur["start_s"] or 0) - 3))
+    return player_html(cur["video_id"], max(0, (at or cur["start_s"] or 0) - 3), audio_url=cur.get("audio_url"))
 
 
 @friendly("Changing the exclusion")
@@ -1143,6 +1290,7 @@ mark.ff-h {background: rgba(59,130,246,.25); color: inherit; border-radius: 4px;
 .ff-legend {margin-bottom: .4em; font-size: .9em}
 .ff-player {position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 8px; overflow: hidden; background: #000}
 .ff-player iframe {position: absolute; inset: 0; width: 100%; height: 100%; border: 0}
+.ff-audio audio {width: 100%; margin-top: .3em}
 .ff-empty {aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; border-radius: 8px;
   border: 1px dashed var(--border-color-primary); opacity: .7}
 .ff-bar {height: 16px; border-radius: 8px; background: rgba(120,120,120,.2); overflow: hidden; margin: .5em 0}
@@ -1175,7 +1323,7 @@ def _cols(*names) -> pd.DataFrame:
 def build() -> gr.Blocks:
     s = config.load()
     with gr.Blocks(title="Fatwa Farm") as demo:
-        gr.Markdown("# Fatwa Farm\nYouTube playlist → Tadqeeq on Kaggle → a Daleel dataset. "
+        gr.Markdown("# Fatwa Farm\nYouTube playlist or archive.org → Tadqeeq on Kaggle → a Daleel dataset. "
                     "Everything here runs on this machine; long jobs run on Kaggle.")
         with gr.Tabs() as tabs:
             # ---------------------------------------------------------------- 1. Datasets
@@ -1188,9 +1336,10 @@ def build() -> gr.Blocks:
                                          label="Datasets (click a row to open it)", interactive=False, wrap=True)
                 ds_pick = gr.Dropdown(label="Dataset", choices=[], info="Or click a row above.")
                 ds_md = gr.Markdown()
-                ds_runs = gr.Dataframe(_cols("run_id", "playlist", "positions", "mode", "done", "left_for_next_run", "wall_min",
-                                              "note", "finished"), label="Runs of this dataset",
-                                       column_widths=["17%", "14%", "7%", "6%", "6%", "8%", "7%", "21%", "14%"], interactive=False, wrap=True)
+                ds_runs = gr.Dataframe(_cols("run_id", "source", "playlist", "positions", "mode", "done", "left_for_next_run",
+                                              "wall_min", "note", "finished"), label="Runs of this dataset",
+                                       column_widths=["17%", "7%", "14%", "7%", "6%", "6%", "8%", "6%", "16%", "13%"],
+                                       interactive=False, wrap=True)
                 with gr.Row():
                     ds_run = gr.Dropdown(label="Run", choices=[], scale=3,
                                          info="Quality numbers and samples of one run")
@@ -1236,13 +1385,24 @@ def build() -> gr.Blocks:
                 an_state = gr.State(None)
                 est_state = gr.State(None)
                 with gr.Row():
-                    nr_url = gr.Textbox(label="Playlist or channel URL", scale=5,
-                                        placeholder="https://www.youtube.com/playlist?list=…  or  "
-                                                    "https://www.youtube.com/@channel/videos")
+                    nr_url = gr.Textbox(label="Playlist, channel or archive.org URL", scale=5,
+                                        placeholder="https://www.youtube.com/playlist?list=…  ·  "
+                                                    "https://archive.org/details/<item or collection>  ·  "
+                                                    "https://archive.org/search?query=…")
                     nr_refresh = gr.Checkbox(label="Fetch again", value=False, scale=1,
                                              info="ignore the cached list")
                     nr_fetch = gr.Button("Fetch", variant="primary", scale=1)
                 nr_head = gr.Markdown("Paste a URL and press **Fetch**.")
+                with gr.Accordion("archive.org: groups (ZIPs / folders)", open=True, visible=False) as nr_arch:
+                    with gr.Row():
+                        nr_groups = gr.Dropdown([], value=[], multiselect=True, allow_custom_value=True, scale=4,
+                                                label="GROUPS (empty = all)",
+                                                info="only these ZIPs / folders; START/END then count inside them")
+                        nr_incvid = gr.Checkbox(value=False, scale=1, label="INCLUDE_VIDEO",
+                                                info="also video files that have no audio copy (lists again)")
+                    nr_groups_df = gr.Dataframe(EMPTY_GROUPS, label="Groups (durations estimated from file sizes)",
+                                                column_widths=["58%", "14%", "14%", "14%"], interactive=False,
+                                                wrap=True, max_height=260)
                 with gr.Row():
                     with gr.Column(scale=1):
                         nr_dataset = gr.Dropdown(label="Dataset", choices=[],
@@ -1272,7 +1432,8 @@ def build() -> gr.Blocks:
                                 nr_budget = gr.Number(value=10.0, label="BUDGET_H",
                                                       info="no new downloads after this")
                             with gr.Row():
-                                nr_dl = gr.Number(value=8, precision=0, label="DOWNLOAD_WORKERS")
+                                nr_dl = gr.Number(value=8, precision=0, label="DOWNLOAD_WORKERS",
+                                                  info="YouTube only (archive.org: 6)")
                                 nr_asr = gr.Number(value=2, precision=0, label="ASR_PER_GPU")
                                 nr_cons = gr.Number(value=2, precision=0, label="CONSUMERS_PER_SERVER")
                             nr_live = gr.Checkbox(value=True, label="LIVE (upload progress for the Runs tab)")
@@ -1453,13 +1614,18 @@ def build() -> gr.Blocks:
 
         # New run
         form_inputs = [nr_url, nr_dataset, nr_new_name, nr_new_scholar, nr_start, nr_end, nr_mode, nr_thr, nr_slice,
-                       nr_overlap, nr_strip, nr_limit, nr_budget, nr_dl, nr_asr, nr_cons, nr_live]
+                       nr_overlap, nr_strip, nr_limit, nr_budget, nr_dl, nr_asr, nr_cons, nr_live, nr_groups, nr_incvid]
         an_outputs = [nr_counts, nr_hist, nr_long, nr_fits, nr_titles, nr_est, an_state, est_state]
         an_kw = dict(fn=analyze_form, inputs=[pl_state, *form_inputs], outputs=an_outputs,
                      trigger_mode="always_last", concurrency_limit=1, concurrency_id="analyze",
                      show_progress="minimal")
-        nr_fetch.click(fetch_playlist, inputs=[nr_url, nr_refresh], outputs=[nr_head, pl_state]).then(**an_kw)
-        nr_url.submit(fetch_playlist, inputs=[nr_url, nr_refresh], outputs=[nr_head, pl_state]).then(**an_kw)
+        fetch_kw = dict(fn=fetch_playlist, inputs=[nr_url, nr_refresh, nr_incvid, nr_groups],
+                        outputs=[nr_head, pl_state, nr_arch, nr_groups, nr_groups_df], concurrency_limit=1,
+                        concurrency_id="fetch")
+        nr_fetch.click(**fetch_kw).then(**an_kw)
+        nr_url.submit(**fetch_kw).then(**an_kw)
+        nr_incvid.input(**fetch_kw).then(**an_kw)          # video files change the listing: list again
+        nr_groups.input(**an_kw)
         nr_dataset.input(dataset_defaults, inputs=nr_dataset,
                          outputs=[nr_new_name, nr_new_scholar, nr_mode, nr_thr, nr_slice, nr_overlap])
         nr_dataset.change(lambda c: (gr.update(visible=c == NEW_DATASET), gr.update(visible=c == NEW_DATASET)),
@@ -1485,8 +1651,8 @@ def build() -> gr.Blocks:
         timer.tick(run_progress, inputs=rn_pick, outputs=rn_live, show_progress="hidden")
         rn_continue.click(continue_run, inputs=rn_pick,
                           outputs=[tabs, nr_url, nr_dataset, nr_start, nr_end, nr_mode, nr_thr, nr_slice, nr_overlap,
-                                   nr_strip, nr_limit]
-                          ).then(fetch_playlist, inputs=[nr_url, nr_refresh], outputs=[nr_head, pl_state]).then(**an_kw)
+                                   nr_strip, nr_limit, nr_groups, nr_incvid]
+                          ).then(**fetch_kw).then(**an_kw)
         rn_output.click(fetch_output, inputs=rn_pick, outputs=rn_out)
 
         # Daleel

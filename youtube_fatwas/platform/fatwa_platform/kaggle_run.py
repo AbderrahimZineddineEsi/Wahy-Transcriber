@@ -1,7 +1,7 @@
 """Kaggle side of a run: the notebook (settings cell + runner), launching it with the Kaggle CLI, its status and
 output, the live progress the farm uploads to the dataset, and the platform's own run history.
 
-    cell = settings_cell({"PLAYLIST_URL": url, "DATASET": "albani-lectures", "MODE": "auto", ...})
+    cell = settings_cell({"SOURCE_URL": url, "DATASET": "albani-lectures", "MODE": "auto", ...})
     rec = launch(settings, estimate=est)            # kaggle kernels push --accelerator NvidiaTeslaT4
     status(rec), live(repo, rec_run_id), fetch_output(rec)
 
@@ -9,6 +9,8 @@ The settings cell and the runner cell come from `youtube_fatwas/kaggle/notebook_
 make_notebook.py) when it exists; otherwise a local fallback with the same shape is used (`KEY = value` lines).
 No token ever goes into the notebook: on Kaggle the HF token is the `HF_TOKEN` secret (SPEC section 5). Keys that look
 like secrets (`*TOKEN*`, `*KEY*`, `*SECRET*`, `*PASSWORD*`) are dropped from settings before anything is written.
+SOURCE_URL is the source (a YouTube playlist / channel or an archive.org item / collection / search); PLAYLIST_URL,
+its older name, is read as SOURCE_URL (older run records have it). GROUPS and INCLUDE_VIDEO (archive.org) pass through.
 
 Run history: `~/.config/tadqeeq-platform/runs.json`, a list of records
 {key, launched, kernel, version, url, settings, dataset, playlist_id, run_id, status, gpu_h_estimated, gpu_h_actual,
@@ -26,13 +28,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import config, hub
-from .playlist import playlist_id
+from .playlist import playlist_id, source_kind
 
 SECRET_RE = re.compile(r"TOKEN|SECRET|PASSWORD|(^|_)KEY($|_)", re.I)
 
 # The notebook's settings (SPEC section 3) with their defaults; notebook_cells.DEFAULTS wins when it exists.
 SETTINGS_DEFAULTS: dict = {
-    "ACTION": "farm", "PLAYLIST_URL": "", "START": 0, "END": 0, "DATASET": "", "SCHOLAR": "", "MODE": "",
+    "ACTION": "farm", "SOURCE_URL": "", "INCLUDE_VIDEO": False, "GROUPS": [], "START": 0, "END": 0, "DATASET": "", "SCHOLAR": "", "MODE": "",
     "THRESHOLD_MIN": 0, "SLICE_MIN": 0, "OVERLAP_S": -1, "TITLE_STRIP": "", "LIMIT": 0, "BUDGET_H": 10.0,
     "DOWNLOAD_WORKERS": 8, "ASR_PER_GPU": 2, "CONSUMERS_PER_SERVER": 2, "RESLICE_RUN": "", "LIVE": True,
     "RUN_ID": "",
@@ -45,13 +47,24 @@ def _now() -> datetime:
 
 
 def clean_settings(settings: dict) -> dict:
-    """Defaults + `settings`, with secret-looking keys dropped and only UPPER_CASE names kept."""
+    """Defaults + `settings`, with secret-looking keys dropped and only UPPER_CASE names kept. PLAYLIST_URL (the
+    older name) becomes SOURCE_URL when SOURCE_URL is not given."""
     nc = _cells_module()
     out = dict(getattr(nc, "DEFAULTS", None) or SETTINGS_DEFAULTS)
-    for k, v in (settings or {}).items():
+    given = dict(settings or {})
+    old = given.pop("PLAYLIST_URL", None)
+    if old and not given.get("SOURCE_URL"):
+        given["SOURCE_URL"] = old
+    for k, v in given.items():
         if k.isupper() and not SECRET_RE.search(k):
             out[k] = v
+    out.pop("PLAYLIST_URL", None)
     return out
+
+
+def source_url(settings: dict) -> str:
+    """The run's source URL (SOURCE_URL, or PLAYLIST_URL in an older record)."""
+    return str((settings or {}).get("SOURCE_URL") or (settings or {}).get("PLAYLIST_URL") or "").strip()
 
 
 # ---- notebook ---------------------------------------------------------------------------------------------------
@@ -190,21 +203,22 @@ def launch(settings: dict, estimate: dict | None = None, kernel: str | None = No
     """Push the notebook as a new version of `kernel` (default settings' kaggle_kernel) and run it on T4 x2 with
     internet, private. Records the launch in the run history and returns the record. `dry_run` builds the folder
     and returns the command without pushing. `dataset_sources`: e.g. a private Kaggle dataset with cookies.txt."""
+    url = source_url(settings)
     s = clean_settings(settings)
-    if not s["PLAYLIST_URL"] and s["ACTION"] == "farm":
-        raise ValueError("PLAYLIST_URL is empty")
+    if s["ACTION"] == "farm" and not url:
+        raise ValueError("SOURCE_URL is empty")
     if not s["DATASET"]:
         raise ValueError("DATASET is empty")
     if s["ACTION"] == "farm" and not s.get("RUN_ID"):
-        s["RUN_ID"] = make_run_id(s["PLAYLIST_URL"], s.get("START") or 0, s.get("END") or 0)
+        s["RUN_ID"] = make_run_id(url, s.get("START") or 0, s.get("END") or 0)
     kernel = kernel or config.get("kaggle_kernel")
     folder = build_kernel_folder(s, kernel, dataset_sources)
     cmd = ["kernels", "push", "-p", str(folder), "--accelerator", config.get("kaggle_accelerator")]
     now = _now()
-    rec = {"key": f"{now.strftime('%Y%m%d-%H%M%S')}_{playlist_id(s['PLAYLIST_URL']) if s['PLAYLIST_URL'] else s['RESLICE_RUN']}",
+    rec = {"key": f"{now.strftime('%Y%m%d-%H%M%S')}_{playlist_id(url) if url else s['RESLICE_RUN']}",
            "launched": now.isoformat(timespec="seconds"), "kernel": kernel, "version": None,
            "url": f"https://www.kaggle.com/code/{kernel}", "settings": s, "dataset": hub.repo_id(s["DATASET"]),
-           "playlist_id": playlist_id(s["PLAYLIST_URL"]) if s["PLAYLIST_URL"] else None,
+           "playlist_id": playlist_id(url) if url else None, "source": source_kind(url) if url else None,
            "run_id": s.get("RUN_ID") or s.get("RESLICE_RUN") or None, "status": "dry run" if dry_run else "pushing",
            "gpu_h_estimated": (estimate or {}).get("gpu_h"), "gpu_h_actual": None,
            "estimate": {k: (estimate or {}).get(k) for k in ("wall_h", "sessions", "videos", "rows_to_daleel")},
@@ -312,8 +326,13 @@ def relaunch(key: str, estimate: dict | None = None, **overrides) -> dict:
 
 
 def make_run_id(playlist_url: str, start: int = 0, end: int = 0, when: datetime | None = None) -> str:
-    """YYYY-MM-DD_HHMM_<playlistid>[_<start>-<end>] (UTC), the SPEC's run id, made like notebook_main.make_run_id."""
+    """YYYY-MM-DD_HHMM_<playlist id or archive.org item>[_<start>-<end>] (UTC), the SPEC's run id:
+    notebook_main.make_run_id when that file exists."""
     when = when or _now()
+    nm = config.kaggle_module("notebook_main", required=False)
+    if nm is not None:
+        return nm.make_run_id({"ACTION": "farm", "RUN_ID": "", "SOURCE_URL": playlist_url, "START": start or 0,
+                               "END": end or 0}, when)
     m = re.search(r"list=([\w-]+)", playlist_url) or re.search(r"youtube\.com/(@[\w.-]+|channel/[\w-]+)", playlist_url)
     rid = f"{when.strftime('%Y-%m-%d_%H%M')}_{re.sub(r'\W', '', m.group(1) if m else 'videos')}"
     return rid + (f"_{start or 1}-{end or 'end'}" if (start or end) else "")

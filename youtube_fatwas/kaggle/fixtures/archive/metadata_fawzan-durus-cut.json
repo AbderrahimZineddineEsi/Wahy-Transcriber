@@ -1,0 +1,75 @@
+{
+ "created": 1796129474,
+ "dir": "/1/items/fawzan-durus-cut",
+ "server": "ia600804.us.archive.org",
+ "files_count": 188,
+ "item_size": 50323542348,
+ "metadata": {
+  "identifier": "fawzan-durus-cut",
+  "mediatype": "texts",
+  "language": "ara",
+  "title": "الفوزان - فتاوى الدروس - مقطعة ومصنفة",
+  "collection": [
+   "booksbylanguage_arabic",
+   "booksbylanguage"
+  ]
+ },
+ "files": [
+  {
+   "name": "4th-dec-21.pdf",
+   "source": "original",
+   "mtime": "1639490938",
+   "size": "82824",
+   "md5": "06d313d372a337bba584c21b18e5d6d8",
+   "crc32": "349c7156",
+   "sha1": "199069c0108e0f3ab5033d9a9f93acd76138acf5",
+   "format": "Text PDF",
+   "viruscheck": "1639491006"
+  },
+  {
+   "name": "4th-dec-21_jp2.zip",
+   "source": "derivative",
+   "format": "Single Page Processed JP2 ZIP",
+   "original": "4th-dec-21.pdf",
+   "mtime": "1639497289",
+   "size": "12981",
+   "md5": "f6e7e259532b0de2bdd67ae296c1e78d",
+   "crc32": "04d4df09",
+   "sha1": "fc8dedd2c36a586021f042b7757a16a23572ea4d",
+   "filecount": "1"
+  },
+  {
+   "name": "fawzan-durus-cut_meta.xml",
+   "source": "original",
+   "mtime": "1755884056",
+   "size": "1231",
+   "md5": "bfc239fbc94f63c4145db0ffefaddb4c",
+   "crc32": "5981d95f",
+   "sha1": "d6c63677695e24f33a48a2f01ae25b93997d2c99",
+   "format": "Metadata"
+  },
+  {
+   "name": "أحكام الرضاع - صوتي.zip",
+   "source": "original",
+   "mtime": "1639422124",
+   "size": "20021946",
+   "md5": "107e26db6212e96b063e6a9b1728df16",
+   "crc32": "52b1c702",
+   "sha1": "9daf013497cd2a3f31f526f8188f7775a8e6f514",
+   "format": "ZIP",
+   "viruscheck": "1639422619",
+   "filecount": "15"
+  },
+  {
+   "name": "أحكام الرضاع - مرئي.zip",
+   "source": "original",
+   "mtime": "1639422812",
+   "size": "42763143",
+   "md5": "e4977a6a7f0a6e61d51798aa00403107",
+   "crc32": "448a07d1",
+   "sha1": "08cee36f2026c86f8fe1fc821ded455a03c1d4ac",
+   "format": "ZIP",
+   "filecount": "15"
+  }
+ ]
+}

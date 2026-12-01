@@ -124,12 +124,15 @@ def dataset_info(repo: str) -> dict:
     size = sum((s.size or 0) for s in info.siblings or [])
     files = [s.rfilename for s in info.siblings or []]
     in_meta = {r["run_id"] for r in meta["runs"]}
+    kind = config.kaggle_module("sources").kind
     runs = pd.DataFrame([{
-        "run_id": r["run_id"], "playlist": r.get("playlist_title") or r.get("playlist") or "",
+        "run_id": r["run_id"], "source": r.get("source") or kind(r.get("playlist") or ""),
+        "playlist": r.get("playlist_title") or r.get("playlist") or "",
         "positions": f"{r.get('start') or 1}–{r.get('end') or 'end'}", "mode": r.get("mode"),
         "done": r.get("done", 0), "left_for_next_run": r.get("left_for_next_run") or 0,
         "wall_min": r.get("wall_min"), "note": r.get("note", ""), "finished": r.get("finished", ""),
-    } for r in meta["runs"]])
+    } for r in meta["runs"]], columns=["run_id", "source", "playlist", "positions", "mode", "done", "left_for_next_run",
+                                     "wall_min", "note", "finished"])
     orphans = [r for r in run_ids(repo, files) if r not in in_meta]   # folders without a dataset.json entry
     return {
         "repo": repo, "url": f"https://huggingface.co/datasets/{repo}", "private": bool(info.private),
@@ -159,6 +162,40 @@ def all_done_ids(refresh: bool = False) -> dict[str, list[str]]:
         for vid in done_ids(repo, refresh=refresh):
             out[vid].append(repo)
     return dict(out)
+
+
+def done_keys(repo: str, refresh: bool = False) -> set[str]:
+    """The title keys of everything `repo` has (what dataset_hub.done_keys gives the farm, through the platform's
+    file cache): runs/<run>/done_keys.txt, or, for a run from before it existed, sources.title_key of the titles in
+    its tadqeeq/fatwas.jsonl (computed once and kept next to the cached file)."""
+    tk = config.kaggle_module("sources").title_key
+    files = list_files(repo)
+    keys: set[str] = set()
+    for r in run_ids(repo, files):
+        kf, ff = f"runs/{r}/done_keys.txt", f"runs/{r}/tadqeeq/fatwas.jsonl"
+        if kf in files:
+            p = fetch_file(repo, kf, refresh=refresh)
+            if p:
+                keys |= set(p.read_text(encoding="utf-8").split())
+        elif ff in files:
+            memo = local_dir(repo) / "runs" / r / "done_keys.from_titles.txt"
+            if memo.exists() and not refresh:
+                keys |= set(memo.read_text(encoding="utf-8").split())
+                continue
+            p = fetch_file(repo, ff, refresh=refresh)
+            if not p:
+                continue
+            got = []
+            with p.open(encoding="utf-8") as fh:
+                for line in fh:
+                    if line.strip():
+                        k = tk(json.loads(line).get("title"))
+                        if k:
+                            got.append(k)
+            memo.parent.mkdir(parents=True, exist_ok=True)
+            memo.write_text("\n".join(dict.fromkeys(got)) + "\n", encoding="utf-8")
+            keys |= set(got)
+    return keys
 
 
 def exclusions(repo: str) -> dict:

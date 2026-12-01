@@ -22,7 +22,8 @@ FAKE_TOKEN = "hf_" + "Q" * 34
 def form_vals(**kw):
     base = {"url": FAWZAN_URL, "dataset": FAWZAN_REPO, "new_name": "", "new_scholar": "", "start": 1, "end": 300,
             "mode": "auto", "threshold_min": 20, "slice_min": "3", "overlap_s": 20, "title_strip": "", "limit": 0,
-            "budget_h": 10, "download_workers": 8, "asr_per_gpu": 2, "consumers": 2, "live": True}
+            "budget_h": 10, "download_workers": 8, "asr_per_gpu": 2, "consumers": 2, "live": True,
+            "groups": [], "include_video": False}
     base.update(kw)
     return [base[k] for k in app.FORM_KEYS]
 
@@ -146,7 +147,7 @@ def test_form_settings_and_cell(stand_in_free):
     assert s["DATASET"] == "fawzan-youtube-fatwas" and s["SLICE_MIN"] == 3.5 and s["START"] == 1 and s["END"] == 300
     cell = app.make_cell(*form_vals(slice_min="3.5", title_strip=r"\s*-\s*x.*$"))
     back = kaggle_run.parse_settings_cell(cell)
-    assert back["PLAYLIST_URL"] == FAWZAN_URL and back["SLICE_MIN"] == 3.5 and back["TITLE_STRIP"] == r"\s*-\s*x.*$"
+    assert back["SOURCE_URL"] == FAWZAN_URL and back["SLICE_MIN"] == 3.5 and back["TITLE_STRIP"] == r"\s*-\s*x.*$"
     new = app.form_settings(*form_vals(dataset=app.NEW_DATASET, new_name="albani-lectures", new_scholar="الألباني"))
     assert new["DATASET"] == "albani-lectures" and new["SCHOLAR"] == "الألباني"
     for bad in (dict(url=""), dict(dataset=app.NEW_DATASET, new_name="a b", new_scholar="x"),
@@ -167,6 +168,7 @@ def stand_in_free(monkeypatch):
 def test_analyze_form(fawzan_playlist, offline_estimate, monkeypatch):
     first = fawzan_playlist["entries"][0]["id"]
     monkeypatch.setattr(app, "done_map", lambda refresh=False: {first: [FAWZAN_REPO]})
+    monkeypatch.setattr(app, "done_keys", lambda repo, refresh=False: set())    # ids only here (test_archive: keys)
     out = app.analyze_form(fawzan_playlist, *form_vals(start=1, end=300, slice_min="3"))
     counts, hist, long_df, fits, titles, est_html, a, e = out
     assert "New (to download)" in counts and a["counts"]["in_range"] == 300 and a["counts"]["already_here"] == 1
@@ -184,7 +186,7 @@ def test_analyze_form(fawzan_playlist, offline_estimate, monkeypatch):
     assert "not valid" in badre[3]
     other = app.analyze_form(fawzan_playlist, *form_vals(dataset=app.NEW_DATASET, new_name="x-y"))
     assert "other datasets" in other[0] and other[6]["counts"]["in_other_datasets"] == 1
-    assert app.analyze_form(None, *form_vals())[0] == "Fetch a playlist first."
+    assert app.analyze_form(None, *form_vals())[0].startswith("Fetch a playlist")
     with pytest.raises(gr.Error):
         app.analyze_form(fawzan_playlist, *form_vals(overlap_s=999))
 
@@ -197,7 +199,8 @@ def test_fetch_playlist_validation(monkeypatch):
     monkeypatch.setattr(app.playlist, "fetch", lambda url, refresh=False: {
         "id": "PLx", "title": "دروس", "uploader": "ch", "fetched": "2026-12-01",
         "entries": [{"id": "a", "title": "t", "duration": 3600}, {"id": "b", "title": None, "duration": None}]})
-    head, pl = drain(app.fetch_playlist("https://www.youtube.com/playlist?list=PLx"))
+    head, pl, box, groups, _ = drain(app.fetch_playlist("https://www.youtube.com/playlist?list=PLx"))
+    assert box["visible"] is False and groups["choices"] == []
     assert "2 videos" in head and "1 deleted/private" in head and "1.0 hours" in head and pl["id"] == "PLx"
 
 

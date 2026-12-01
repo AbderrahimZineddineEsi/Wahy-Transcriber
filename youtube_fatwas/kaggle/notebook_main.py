@@ -2,7 +2,7 @@
 repo and exec()s this file in the notebook's namespace, so the settings are globals; a missing one takes its default
 (notebook_cells.SETTINGS).
 
-ACTION = "farm" (a playlist → a new run):
+ACTION = "farm" (a YouTube playlist or an archive.org item / collection / search → a new run):
     token → dataset (create, or read its mode and skip list) → setup (Node, ffmpeg, uv, Daleel, Tadqeeq's venv, corpus,
     models) → fatwa_farm.py (downloads, Whisper, Tadqeeq + Laya; live snapshots) → slice_lectures.py (lecture/auto)
     → Daleel embeddings → publish runs/<run>/ → summary
@@ -58,9 +58,17 @@ LECTURE_DEFAULTS = {"threshold_min": 20, "slice_min": 3, "overlap_s": 20}   # = 
 def settings_from(g: dict) -> dict:
     """The settings from the notebook's globals, defaults filled in, checked."""
     s = {k: g.get(k, v) for k, v in cells.DEFAULTS.items()}
+    errors = []
+    old = g.get("PLAYLIST_URL")                       # the older name of SOURCE_URL
+    if old and "SOURCE_URL" not in g:
+        s["SOURCE_URL"] = old
+    elif old and g.get("SOURCE_URL") and str(old).strip() != str(g["SOURCE_URL"]).strip():
+        errors.append("SOURCE_URL and PLAYLIST_URL (its older name) differ: keep only SOURCE_URL")
+    s["SOURCE_URL"] = str(s["SOURCE_URL"] or "").strip()
+    if isinstance(s["GROUPS"], str):
+        s["GROUPS"] = [x.strip() for x in s["GROUPS"].split("|") if x.strip()]
     s["ACTION"] = str(s["ACTION"] or "farm").strip().lower()
     s["MODE"] = str(s["MODE"] or "").strip().lower()
-    errors = []
     if s["ACTION"] not in ("farm", "reslice"):
         errors.append(f'ACTION must be "farm" or "reslice", not {s["ACTION"]!r}')
     if s["MODE"] and s["MODE"] not in MODES:
@@ -69,8 +77,10 @@ def settings_from(g: dict) -> dict:
         errors.append("DATASET: letters, digits, - _ . only (optionally owner/name)")
     if s["ACTION"] == "reslice" and not s["RESLICE_RUN"]:
         errors.append('ACTION="reslice" needs RESLICE_RUN (the run id to re-cut)')
-    if s["ACTION"] == "farm" and not s["PLAYLIST_URL"]:
-        errors.append("PLAYLIST_URL is empty")
+    if s["ACTION"] == "farm" and not s["SOURCE_URL"]:
+        errors.append("SOURCE_URL is empty")
+    if not isinstance(s["GROUPS"], (list, tuple)) or not all(isinstance(x, str) for x in s["GROUPS"]):
+        errors.append('GROUPS must be a list of names, e.g. ["أحكام الصيام"] (or [] for all)')
     if s["RUN_ID"] and not re.fullmatch(r"[\w.-]+", str(s["RUN_ID"])):
         errors.append("RUN_ID: letters, digits, - _ . only")
     for k in ("START", "END", "LIMIT", "DOWNLOAD_WORKERS", "ASR_PER_GPU", "CONSUMERS_PER_SERVER"):
@@ -100,16 +110,24 @@ def hf_token(input_root: str = "/kaggle/input") -> tuple[str | None, str]:
     return None, ""
 
 
+def source_label(url: str) -> str:
+    """The id part of a run id: the playlist / channel id, the archive.org item or collection, or "archive_search"."""
+    url = str(url or "")
+    if re.search(r"^https?://([\w-]+\.)*archive\.org/", url):
+        m = re.search(r"archive\.org/(?:details|download|embed|metadata)/([^/?#]+)", url)
+        return re.sub(r"[^\w-]", "", m.group(1))[:60] if m else "archive_search"
+    m = re.search(r"list=([\w-]+)", url) or re.search(r"youtube\.com/(@[\w.-]+|channel/[\w-]+)", url)
+    return re.sub(r"\W", "", m.group(1) if m else "videos")
+
+
 def make_run_id(s: dict, when: datetime | None = None) -> str:
-    """YYYY-MM-DD_HHMM_<playlist id>[_<start>-<end>] (or RUN_ID / RESLICE_RUN when set)."""
+    """YYYY-MM-DD_HHMM_<playlist id or archive.org item>[_<start>-<end>] (or RUN_ID / RESLICE_RUN when set)."""
     if s["ACTION"] == "reslice":
         return str(s["RESLICE_RUN"])
     if s["RUN_ID"]:
         return str(s["RUN_ID"])
-    url = str(s["PLAYLIST_URL"])
-    m = re.search(r"list=([\w-]+)", url) or re.search(r"youtube\.com/(@[\w.-]+|channel/[\w-]+)", url)
     stamp = (when or datetime.now(timezone.utc)).strftime("%Y-%m-%d_%H%M")
-    return (stamp + "_" + re.sub(r"\W", "", m.group(1) if m else "videos")
+    return (stamp + "_" + source_label(s["SOURCE_URL"])
             + (f"_{s['START'] or 1}-{s['END'] or 'end'}" if s["START"] or s["END"] else ""))
 
 
@@ -126,6 +144,10 @@ def resolve(s: dict, ds: dict, run: dict | None = None) -> tuple[str, dict]:
 
 def q(x) -> str:
     return shlex.quote(str(x))
+
+
+def is_archive(url: str) -> bool:
+    return bool(re.search(r"^https?://([\w-]+\.)*archive\.org/", str(url or "").strip()))
 
 
 def lecture_flags(mode: str, lec: dict) -> str:
@@ -197,7 +219,7 @@ class Pipeline:
         if s["OVERLAP_S"] is not None and s["OVERLAP_S"] >= 0:
             extra += f" --overlap-s {s['OVERLAP_S']:g}"
         self.hub(f"prepare --dataset {q(s['DATASET'])} --scholar {q(s['SCHOLAR'])} --skip-out {q(self.work / 'skip_ids.txt')} "
-                 f"--json-out {q(self.work / 'dataset.json')}{extra}")
+                 f"--skip-keys-out {q(self.work / 'skip_keys.txt')} --json-out {q(self.work / 'dataset.json')}{extra}")
         self.ds = json.loads((self.work / "dataset.json").read_text())
         print(f"dataset {self.ds['repo']}: " + ("new" if self.ds["new"] else
               f"{self.ds['done']} videos already, in {self.ds['runs']} run(s)") +
@@ -280,14 +302,19 @@ class Pipeline:
     def farm_args(self, mode: str, lec: dict, cookies: str) -> str:
         s = self.s
         budget = s["BUDGET_H"] - (time.time() - self.t0) / 3600
-        args = (f"--work {q(self.work)} --playlist {q(s['PLAYLIST_URL'])} --start {s['START']} --end {s['END']} "
-                f"--skip-ids {q(self.work / 'skip_ids.txt')} --title-strip {q(s['TITLE_STRIP'])} "
+        args = (f"--work {q(self.work)} --source-url {q(s['SOURCE_URL'])} --start {s['START']} --end {s['END']} "
+                f"--skip-ids {q(self.work / 'skip_ids.txt')} --skip-keys {q(self.work / 'skip_keys.txt')} "
+                f"--title-strip {q(s['TITLE_STRIP'])} "
                 f"--max-minutes {lec['threshold_min'] if mode == 'fatwa' else 0:g} "
                 f"--gpus {self.gpu_ids} --asr-per-gpu {s['ASR_PER_GPU']} --asr-compute {self.asr_compute} "
                 f"--download-workers {s['DOWNLOAD_WORKERS']} --consumers-per-server {s['CONSUMERS_PER_SERVER']} "
                 f"--budget-h {budget:.2f} --node {q(self.node)} --limit {s['LIMIT']}")
         if cookies:
             args += f" --cookies {q(cookies)}"
+        if s["INCLUDE_VIDEO"]:
+            args += " --include-video"
+        if s["GROUPS"]:
+            args += f" --groups {q(json.dumps(list(s['GROUPS']), ensure_ascii=False))}"
         if s["LIVE"] and self.ds.get("repo"):
             args += f" --live-repo {q(self.ds['repo'])} --live-run {q(self.run_id)} --live-every {s['LIVE_EVERY_S']:g}"
         return args
@@ -297,7 +324,8 @@ class Pipeline:
         self.gpus()
         self.prepare()
         mode, lec = resolve(s, self.ds)
-        cookies = next(iter(sorted(glob.glob(f"{self.input_root}/**/cookies*.txt", recursive=True))), "")
+        cookies = "" if is_archive(s["SOURCE_URL"]) else \
+            next(iter(sorted(glob.glob(f"{self.input_root}/**/cookies*.txt", recursive=True))), "")
         print(f"run: {self.run_id} | mode: {mode} {lec} | ASR compute: {self.asr_compute} | cookies: {cookies or 'none'}")
         self.live("setup")
         self.setup()
@@ -327,7 +355,7 @@ class Pipeline:
             self.live("publishing", finished=True)
             self.hub(f"publish --dataset {q(s['DATASET'])} --run-id {q(self.run_id)} --farm {q(self.work)} "
                      f"--daleel {q(self.daleel_out / 'extra' / self.run_id)} --build-json {q(self.daleel_out / 'build.json')} "
-                     f"--scholar {q(self.ds['scholar'])} --playlist {q(s['PLAYLIST_URL'])} --start {s['START']} "
+                     f"--scholar {q(self.ds['scholar'])} --playlist {q(s['SOURCE_URL'])} --start {s['START']} "
                      f"--end {s['END']} {lecture_flags(mode, lec)}")
             self.live("published", finished=True, notebook_done=True)
         else:
@@ -369,9 +397,11 @@ class Pipeline:
 
 def selftest() -> None:
     """The pure parts, without Kaggle or the network."""
-    s = settings_from({"PLAYLIST_URL": "https://www.youtube.com/playlist?list=PLabc-1", "START": 5, "END": 0})
+    s = settings_from({"SOURCE_URL": "https://www.youtube.com/playlist?list=PLabc-1", "START": 5, "END": 0})
     assert s["ACTION"] == "farm" and s["MODE"] == "" and s["LIVE"] is True
     assert make_run_id(s, datetime(2026, 12, 1, 9, 5, tzinfo=timezone.utc)) == "2026-12-01_0905_PLabc1_5-end"
+    assert source_label("https://archive.org/details/fawzan-durus-cut") == "fawzan-durus-cut"
+    assert settings_from({"PLAYLIST_URL": "https://archive.org/details/x"})["SOURCE_URL"] == "https://archive.org/details/x"
     assert resolve(s, {}) == ("fatwa", {"threshold_min": 20, "slice_min": 3, "overlap_s": 20})
     assert resolve({**s, "MODE": "auto", "SLICE_MIN": 4, "OVERLAP_S": 0}, {"mode": "fatwa"}) == \
         ("auto", {"threshold_min": 20, "slice_min": 4, "overlap_s": 0})

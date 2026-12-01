@@ -1,0 +1,30 @@
+{
+ "metadata": {
+  "identifier": "textual_study_of_hanafi_jurisprudence_3_shariah",
+  "mediatype": "texts",
+  "title": "الدراسة النصية للفرقة الثالثة شريعة حنفي"
+ },
+ "files": [
+  {
+   "name": "الدراسة النصية للفرقة الثالثة شريعة حنفي.pdf",
+   "source": "original",
+   "mtime": "1585928010",
+   "size": "19854364",
+   "md5": "73f83f74528beb4f701af7c44cdb1644",
+   "crc32": "12875104",
+   "sha1": "c88e563ffe29843b024237d81c87ea812bdaa5f4",
+   "format": "Text PDF"
+  },
+  {
+   "name": "الدراسة النصية للفرقة الثالثة شريعة حنفي_djvu.txt",
+   "source": "derivative",
+   "format": "DjVuTXT",
+   "original": "الدراسة النصية للفرقة الثالثة شريعة حنفي_djvu.xml",
+   "mtime": "1747125405",
+   "size": "22300",
+   "md5": "8f31f3bb87e10fcfdb820027760dc33b",
+   "crc32": "3dadb5b4",
+   "sha1": "9e5a22ac062ecb90d6bc741cefcec7f0ae3b74a9"
+  }
+ ]
+}

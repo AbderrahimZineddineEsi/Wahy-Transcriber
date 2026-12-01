@@ -9,7 +9,7 @@ import pytest
 
 from fatwa_platform import config, kaggle_run
 
-SETTINGS = {"PLAYLIST_URL": "https://www.youtube.com/playlist?list=PLxyz", "START": 3, "END": 40,
+SETTINGS = {"SOURCE_URL": "https://www.youtube.com/playlist?list=PLxyz", "START": 3, "END": 40,
             "DATASET": "albani-lectures", "SCHOLAR": "الألباني (YouTube)", "MODE": "auto", "THRESHOLD_MIN": 20,
             "SLICE_MIN": 3.5, "OVERLAP_S": 20, "TITLE_STRIP": r"\s*-\s*سلسلة الهدى والنور.*$", "LIMIT": 0,
             "BUDGET_H": 10.5, "LIVE": True}
@@ -60,6 +60,16 @@ def test_settings_cell_roundtrip_real():
     _roundtrip()
 
 
+def test_playlist_url_is_the_old_name_of_source_url():
+    """Older run records have PLAYLIST_URL: it is read as SOURCE_URL (and never left beside it)."""
+    old = {k: v for k, v in SETTINGS.items() if k != "SOURCE_URL"} | {"PLAYLIST_URL": SETTINGS["SOURCE_URL"]}
+    s = kaggle_run.clean_settings(old)
+    assert s["SOURCE_URL"] == SETTINGS["SOURCE_URL"] and "PLAYLIST_URL" not in s
+    assert kaggle_run.source_url(old) == SETTINGS["SOURCE_URL"]
+    back = kaggle_run.parse_settings_cell(kaggle_run.settings_cell(old))
+    assert back["SOURCE_URL"] == SETTINGS["SOURCE_URL"]
+
+
 def test_full_notebook(stand_in_cells):
     nb = json.loads(kaggle_run.full_notebook(SETTINGS))
     assert [c["cell_type"] for c in nb["cells"]] == ["code", "code"]
@@ -99,7 +109,7 @@ def test_launch_mocked(stand_in_cells, monkeypatch):
     assert kaggle_run.get_run(rec["key"])["status"] == "running"
     assert "dummy" not in config.RUNS_FILE.read_text()
     again = kaggle_run.relaunch(rec["key"])                  # continue after a YouTube block: a NEW run id
-    assert again["settings"]["PLAYLIST_URL"] == SETTINGS["PLAYLIST_URL"] and again["run_id"]
+    assert again["settings"]["SOURCE_URL"] == SETTINGS["SOURCE_URL"] and again["run_id"]
     assert len(kaggle_run.history()) == 2
 
 

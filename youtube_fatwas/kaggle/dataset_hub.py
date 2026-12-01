@@ -6,6 +6,8 @@
       exclusions.json              links hidden from Daleel (written by the platform)
       live/<run_id>.json           the farm's progress snapshot while a run is going (fatwa_farm.py --live-repo)
       runs/<run_id>/done_ids.txt   the videos this run finished (the next run skips them, whatever the playlist)
+      runs/<run_id>/done_keys.txt  their title keys (sources.title_key): the same fatwa from another source is
+                                   skipped too (a YouTube video already done from archive.org, and back)
       runs/<run_id>/tadqeeq/       fatwas.jsonl (whole videos: Whisper words, transcript, findings + Laya, answer),
                                    passages.jsonl (lecture/auto runs: the slices Daleel got), summary, logs
       runs/<run_id>/daleel/        clean.csv + embeddings.pt + metadata.json + build.json (the Daleel part of this run)
@@ -16,7 +18,8 @@ Format 2 adds `mode` ("fatwa" | "lecture" | "auto": the default for new runs) an
 slice_min, overlap_s}) to dataset.json and to each run. A format-1 dataset reads as mode "fatwa" with the default
 lecture settings, and stays format 1 (runs added to it carry their own mode).
 
-    python dataset_hub.py prepare --dataset fawzan-youtube-fatwas --scholar "Saleh Al-Fawzan (YouTube)" --skip-out skip.txt
+    python dataset_hub.py prepare --dataset fawzan-youtube-fatwas --scholar "Saleh Al-Fawzan (YouTube)" --skip-out skip.txt \
+        --skip-keys-out skip_keys.txt
     python dataset_hub.py publish --dataset fawzan-youtube-fatwas --run-id R --farm W/farm --daleel W/daleel/extra/R ...
     python dataset_hub.py fetch --dataset fawzan-youtube-fatwas --run-id R --out W/farm     # for a reslice
 Needs HF_TOKEN (write) in the environment.
@@ -31,6 +34,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from huggingface_hub import CommitOperationAdd, CommitOperationDelete, HfApi, hf_hub_download
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sources  # noqa: E402  (title_key; stdlib + requests)
 
 TAG = "daleel-fatwas"
 FORMAT = 2
@@ -126,6 +132,25 @@ def push_live(repo: str, run_id: str, snap: dict) -> None:
                     commit_message=f"live {run_id}: {snap.get('stage')} {snap.get('done')}/{snap.get('total')}")
 
 
+def done_keys(api: HfApi, repo: str, files: list[str]) -> set[str]:
+    """The title keys of every run: runs/<run>/done_keys.txt, or, for a run from before it existed, the keys of the
+    titles in its tadqeeq/fatwas.jsonl (computed here; nothing is written back)."""
+    keys: set[str] = set()
+    runs = sorted({f.split("/")[1] for f in files if f.startswith("runs/") and f.count("/") >= 2})
+    for r in runs:
+        kf, ff = f"runs/{r}/done_keys.txt", f"runs/{r}/tadqeeq/fatwas.jsonl"
+        if kf in files:
+            keys |= set(Path(hf_hub_download(repo, kf, repo_type="dataset", token=api.token)).read_text(encoding="utf-8").split())
+        elif ff in files:
+            with open(hf_hub_download(repo, ff, repo_type="dataset", token=api.token), encoding="utf-8") as fh:
+                for line in fh:
+                    if line.strip():
+                        k = sources.title_key(json.loads(line).get("title"))
+                        if k:
+                            keys.add(k)
+    return keys
+
+
 def prepare(a: argparse.Namespace) -> None:
     api = HfApi()
     repo = repo_of(api, a.dataset)
@@ -143,12 +168,18 @@ def prepare(a: argparse.Namespace) -> None:
     elif a.scholar and meta.get("scholar") and a.scholar != meta["scholar"]:
         print(f"note: {repo} already holds '{meta['scholar']}'; its fatwas keep that name (not '{a.scholar}')")
     done: set[str] = set()
-    for f in api.list_repo_files(repo, repo_type="dataset"):
+    files = api.list_repo_files(repo, repo_type="dataset")
+    for f in files:
         if f.startswith("runs/") and f.endswith("/done_ids.txt"):
             done |= set(Path(hf_hub_download(repo, f, repo_type="dataset", token=api.token)).read_text().split())
     Path(a.skip_out).write_text("\n".join(sorted(done)) + "\n")
+    keys = done_keys(api, repo, files) if getattr(a, "skip_keys_out", "") else set()
+    if keys:
+        Path(a.skip_keys_out).write_text("\n".join(sorted(keys)) + "\n", encoding="utf-8")
+    elif getattr(a, "skip_keys_out", ""):
+        Path(a.skip_keys_out).write_text("", encoding="utf-8")
     out = {"repo": repo, "new": new, "scholar": meta.get("scholar") or a.scholar, "runs": len(meta.get("runs", [])),
-           "done": len(done), "format": meta.get("format", 1), "mode": mode_of(meta), "lecture": lecture_of(meta),
+           "done": len(done), "done_keys": len(keys), "format": meta.get("format", 1), "mode": mode_of(meta), "lecture": lecture_of(meta),
            "run_ids": [r["run_id"] for r in meta.get("runs", [])]}
     print(json.dumps(out, ensure_ascii=False))
     if a.json_out:
@@ -181,6 +212,19 @@ def fetch(a: argparse.Namespace) -> None:
         Path(a.json_out).write_text(json.dumps(info, ensure_ascii=False))
 
 
+def groups_of(v) -> list[str]:
+    """fatwa_farm's --groups value (a JSON list, or names separated by "|") as a list, for the run's record."""
+    if isinstance(v, (list, tuple)):
+        return [str(g) for g in v if str(g).strip()]
+    v = str(v or "").strip()
+    if v.startswith("["):
+        try:
+            return [str(g) for g in json.loads(v) if str(g).strip()]
+        except ValueError:
+            pass
+    return [g for g in v.split("|") if g.strip()]
+
+
 def count_lines(p: Path) -> int:
     return sum(1 for x in p.read_text(encoding="utf-8").splitlines() if x.strip()) if p.is_file() else 0
 
@@ -210,6 +254,7 @@ def publish(a: argparse.Namespace) -> None:
             ops.append(CommitOperationDelete(f"{base}/tadqeeq/passages.jsonl"))
     else:
         add(farm / "done_ids.txt", f"{base}/done_ids.txt")
+        add(farm / "done_keys.txt", f"{base}/done_keys.txt")
         for f in FARM_FILES:
             add(farm / f, f"{base}/tadqeeq/{f}")
         for f in sorted((farm / "logs").glob("*.log")):          # GPU samples, servers, Whisper workers
@@ -233,9 +278,12 @@ def publish(a: argparse.Namespace) -> None:
         s = json.loads((farm / "summary.json").read_text()) if (farm / "summary.json").exists() else {}
         pl = json.loads((farm / "playlist.json").read_text()) if (farm / "playlist.json").exists() else {}
         done = len((farm / "done_ids.txt").read_text().split()) if (farm / "done_ids.txt").exists() else 0
-        run = {"run_id": a.run_id, "playlist": a.playlist, "playlist_id": pl.get("id"), "playlist_title": pl.get("title"),
+        run = {"run_id": a.run_id, "playlist": a.playlist, "source": pl.get("source") or sources.kind(a.playlist),
+               "playlist_id": pl.get("id"), "playlist_title": pl.get("title"),
                "start": a.start or None, "end": a.end or None, "done": done, "mode": mode, "lecture": lecture,
                "title_strip": (s.get("settings") or {}).get("title_strip") or "",
+               "groups": groups_of((s.get("settings") or {}).get("groups")),
+               "include_video": bool((s.get("settings") or {}).get("include_video")),
                "rows": rows or done, "passages": count_lines(passages), "counts": s.get("counts"),
                "left_for_next_run": s.get("left_for_next_run"), "wall_min": s.get("wall_min"),
                "note": "stopped early: YouTube bot check" if s.get("youtube_blocked") else "", "finished": now_iso()}
@@ -263,6 +311,7 @@ def main() -> None:
     p.add_argument("--dataset", required=True)
     p.add_argument("--scholar", default="")
     p.add_argument("--skip-out", required=True)
+    p.add_argument("--skip-keys-out", default="", help="write the title keys of every run here (sources.title_key)")
     p.add_argument("--json-out", default="")
     p.add_argument("--public", action="store_true", help="a new dataset is public (default: private)")
     lecture_opts(p)

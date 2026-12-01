@@ -6,15 +6,20 @@
 
 Folders are the queues, so a crash or a time-out loses at most the items in flight, and a re-run resumes: a video
 already in fatwas.jsonl, or listed in --skip-ids (the dataset's earlier runs, see dataset_hub.py), is never redone.
-Any playlist or channel URL works; --start/--end pick a slice (1-based positions, inclusive). --max-minutes skips
-longer videos (fatwa mode); 0 keeps every video (lecture/auto runs: slice_lectures.py cuts long ones afterwards).
+Any playlist or channel URL works, and archive.org items, collections and searches (sources.py; --source picks
+by the URL); --start/--end pick a slice (1-based positions, inclusive). --max-minutes skips longer videos (fatwa
+mode); 0 keeps every video (lecture/auto runs: slice_lectures.py cuts long ones afterwards). A video is skipped when
+its id (--skip-ids) or its title key (--skip-keys, sources.title_key: the same fatwa from another source) is done.
 When YouTube starts answering "confirm you're not a bot", the farm pauses once, then stops downloading and finishes
-what it has: the videos it could not fetch are not marked done, so the next run picks them up. Stdlib + requests
-only (runs in Kaggle's Python); the servers and Whisper run in Tadqeeq's own venv. With --live-repo, a progress
-snapshot goes to live/<run_id>.json in that HF dataset every --live-every seconds (best effort, huggingface_hub).
+what it has: the videos it could not fetch are not marked done, so the next run picks them up. archive.org has no
+bot check: plain HTTP downloads (retries, resume, --archive-workers in parallel); --groups keeps only some ZIPs /
+folders, --include-video lets video files in where a recording has no audio copy. Stdlib + requests only (runs in
+Kaggle's Python); the servers and Whisper run in Tadqeeq's own venv. With --live-repo, a progress snapshot goes to
+live/<run_id>.json in that HF dataset every --live-every seconds (best effort, huggingface_hub).
 
     python youtube_fatwas/kaggle/fatwa_farm.py --work /kaggle/working/farm --gpus 0,1 \
-        --playlist https://www.youtube.com/playlist?list=PLLDw9qEkVzfY --start 1 --end 200
+        --source-url https://www.youtube.com/playlist?list=PLLDw9qEkVzfY --start 1 --end 200
+    python youtube_fatwas/kaggle/fatwa_farm.py --work W --gpus 0 --source-url https://archive.org/details/fawzan-durus-cut
 """
 from __future__ import annotations
 
@@ -45,19 +50,28 @@ _spec = importlib.util.spec_from_file_location("run_tadqeeq", REPO / "youtube_fa
 _rt = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_rt)
 _fawzan_title = _rt.clean_title        # the cleaning used for the first 500 (Fawzan's channel)
+_sspec = importlib.util.spec_from_file_location("sources", Path(__file__).with_name("sources.py"))
+SRC = sys.modules.get("sources") or importlib.util.module_from_spec(_sspec)
+if "sources" not in sys.modules:
+    _sspec.loader.exec_module(SRC)
+    sys.modules["sources"] = SRC
 BOT_CHECK = ("confirm you’re not a bot", "confirm you're not a bot", "Sign in to confirm")
 _HONORIFIC = r"(?:الشيخ|للشيخ|لشيخ|العلامة|فضيلة|سماحة|معالي|المحدث|الإمام|رحمه\s+الله|حفظه\s+الله)"
 
 
 def clean_title(raw: str | None, extra: str = "") -> str:
-    """Video title -> fatwa title. Drops a leading episode number ('[254 /641]', '[30]'), a trailing ' - الشيخ …'
-    or ' | العلامة …' credit, Fawzan's own credit, and the optional --title-strip regex."""
+    """Video title -> fatwa title. Drops a leading episode number ('[254 /641]', '[30]', '[80 84]'), a trailing ' - الشيخ …'
+    or ' | العلامة …' credit, Fawzan's own credit (also cut short: '… صالح الفوز'), and the optional --title-strip regex."""
     t = _fawzan_title(raw or "")
-    t = re.sub(r"^\s*\[\s*\d+\s*(?:[/-]\s*\d+\s*)?\]\s*[-–:.]?\s*", "", t)
+    t = re.sub(r"^\s*\[\s*\d+\s*(?:[/-]?\s*\d+\s*)?\]\s*[-–:.]?\s*", "", t)   # also archive.org's "[80 84]"
     t = re.sub(rf"\s*[-|–—]\s*[^-|–—]*{_HONORIFIC}[^-|–—]*$", "", t)
+    t = re.sub(r"\s*[-|–—]?\s*(?:الشيخ\s+)?صالح\s+(?:ال)?ف(?:و(?:ز(?:ا)?)?)?$", "", t)   # Fawzan's credit cut short (archive.org)
     if extra:
         t = re.sub(extra, "", t)
     return t.strip(" -|–—:.") or (raw or "").strip()
+
+
+SRC._clean = clean_title                 # sources.title_key cleans titles the same way
 
 
 def load_dataset_hub():
@@ -81,6 +95,7 @@ def stamp() -> str:
 class Farm:
     def __init__(self, a: argparse.Namespace):
         self.a = a
+        self.source = a.source or SRC.kind(a.playlist)
         self.w = Path(a.work)
         for d in ("audio", "audio_tmp", "words", "logs"):
             (self.w / d).mkdir(parents=True, exist_ok=True)
@@ -123,17 +138,40 @@ class Farm:
         return p
 
     # ---- the playlist -------------------------------------------------------------------------------------------
+    def fetch_list(self) -> dict:
+        """The playlist (yt-dlp) or the archive.org listing (sources.list_archive), saved once as playlist.json."""
+        if self.source == "archive":
+            self.say("listing archive.org (file lists, ZIP directories, one bitrate sample per group)")
+            d = SRC.list_archive(self.a.playlist, include_video=self.a.include_video, progress=self.say)
+            for e in d["entries"]:
+                e["source"] = "archive"
+            return {"source": "archive", "url": self.a.playlist, **d}
+        self.say("fetching the playlist")
+        raw = subprocess.run([str(VPY), "-m", "yt_dlp", "--flat-playlist", "-J", *self.cookie_args(),
+                              self.a.playlist], capture_output=True, text=True, timeout=600).stdout
+        d = json.loads(raw)
+        return {"source": "youtube", "url": self.a.playlist, "id": d.get("id"), "title": d.get("title"), "entries": [
+            {"id": e["id"], "title": e.get("title"), "duration": e.get("duration")} for e in d["entries"]]}
+
     def videos(self) -> list[dict]:
         pl = self.w / "playlist.json"
         if not pl.exists():
-            self.say("fetching the playlist")
-            raw = subprocess.run([str(VPY), "-m", "yt_dlp", "--flat-playlist", "-J", *self.cookie_args(),
-                                  self.a.playlist], capture_output=True, text=True, timeout=600).stdout
-            d = json.loads(raw)
-            pl.write_text(json.dumps({"id": d.get("id"), "title": d.get("title"), "entries": [
-                {"id": e["id"], "title": e.get("title"), "duration": e.get("duration")} for e in d["entries"]]},
-                ensure_ascii=False))
-        entries = json.loads(pl.read_text())["entries"]
+            pl.write_text(json.dumps(self.fetch_list(), ensure_ascii=False))
+        listing = json.loads(pl.read_text())
+        entries = listing["entries"]
+        if listing.get("source") == "archive":
+            for k, v in (listing.get("skipped") or {}).items():
+                if v:
+                    self.say(f"archive.org: skipped {v} {k.replace('_', ' ')}")
+            groups = json.loads(self.a.groups) if self.a.groups.strip().startswith("[") else \
+                [g for g in self.a.groups.split("|") if g.strip()]
+            if groups:
+                entries = SRC.keep_groups(entries, groups)
+                self.say(f"groups {groups}: {len(entries)} of {len(listing['entries'])} files")
+        # a title shared by several entries of this list ("[1] شرح كتاب التوحيد", "[2] شرح كتاب التوحيد") says
+        # nothing about which one is done: those are matched by id only
+        key_of = {e["id"]: SRC.title_key(clean_title(e.get("title"), self.a.title_strip)) for e in entries}
+        shared = {k for k, n in Counter(key_of.values()).items() if n > 1}
         n_all = len(entries)
         start = max(1, self.a.start or 1)
         end = min(n_all, self.a.end or n_all)
@@ -141,18 +179,41 @@ class Farm:
         skip = set()
         if self.a.skip_ids and Path(self.a.skip_ids).exists():
             skip |= {x.strip() for x in Path(self.a.skip_ids).read_text().split() if x.strip()}
+        keys = SRC.KeySet()
+        if self.a.skip_keys and Path(self.a.skip_keys).exists():
+            for k in Path(self.a.skip_keys).read_text(encoding="utf-8").split():
+                keys.add(k)
         done = set()
         for line in (self.w / "fatwas.jsonl").read_text(encoding="utf-8").splitlines():
             if line.strip():
-                done.add(json.loads(line)["video_id"])
+                row = json.loads(line)
+                done.add(row["video_id"])
+                keys.add(SRC.title_key(row.get("title")))
         only = set(self.a.only_ids.split(",")) if self.a.only_ids else None
         too_long = {e["id"] for e in entries if self.a.max_minutes and (e.get("duration") or 0) > 60 * self.a.max_minutes}
-        vids = [{"id": e["id"], "title": clean_title(e.get("title"), self.a.title_strip), "raw_title": e.get("title"),
-                 "duration": e.get("duration")} for e in entries
-                if e.get("title") and e["id"] not in done and e["id"] not in too_long
-                and (e["id"] in only if only else e["id"] not in skip)]
-        self.say(f"playlist {n_all} videos, positions {start}-{end}: {len(skip & {e['id'] for e in entries})} already in "
-                 f"the dataset, {len(done)} already in this work dir, "
+        vids, by_key = [], 0
+        for e in entries:
+            if not e.get("title") or e["id"] in done or e["id"] in too_long:
+                continue
+            if only is not None:
+                if e["id"] not in only:
+                    continue
+            elif e["id"] in skip:
+                continue
+            title = clean_title(e.get("title"), self.a.title_strip)
+            if only is None and key_of[e["id"]] not in shared and key_of[e["id"]] in keys:
+                by_key += 1
+                continue
+            v = {"id": e["id"], "title": title, "raw_title": e.get("title"), "duration": e.get("duration"),
+                 "source": self.source}
+            if self.source == "archive":
+                v.update({k: e.get(k) for k in ("item", "path", "group", "url", "download_url", "bytes", "format",
+                                                "zip", "member", "duration_est")})
+            vids.append(v)
+        self.say(f"{'archive.org' if self.source == 'archive' else 'playlist'} {n_all} "
+                 f"{'files' if self.source == 'archive' else 'videos'}, positions {start}-{end}: "
+                 f"{len(skip & {e['id'] for e in entries})} already in the dataset (by id), {by_key} by title, "
+                 f"{len(done)} already in this work dir, "
                  + (f"{len(too_long)} longer than {self.a.max_minutes:g} min (skipped), " if self.a.max_minutes else "")
                  + f"{len(vids)} to do")
         return vids[: self.a.limit] if self.a.limit else vids
@@ -225,7 +286,16 @@ class Farm:
         raise TimeoutError(f"job {job_id} on {base}")
 
     # ---- stage 1: downloads -------------------------------------------------------------------------------------
+    def fetch_archive(self, v: dict, tmpdir: Path, s: requests.Session) -> tuple[bool, str]:
+        """One archive.org file into tmpdir (sources.download: Range reads, resume, CRC check for ZIP members)."""
+        try:
+            SRC.download(v, tmpdir / v["id"], s, timeout=max(120, (v.get("bytes") or 0) / 2e5))
+            return True, ""
+        except Exception as e:  # noqa: BLE001  logged in download_failed.tsv; a later run tries again
+            return False, f"{type(e).__name__}: {e}"
+
     def downloader(self, queue: list[dict], k: int) -> None:
+        sess = SRC.session() if self.source == "archive" else None
         while not self.stop_downloads.is_set() and not self.abort.is_set():
             while now() < self.paused_until and not self.stop_downloads.is_set():   # YouTube asked us to slow down
                 time.sleep(5)
@@ -247,7 +317,7 @@ class Farm:
             tmpdir = self.w / "audio_tmp" / v["id"]
             tmpdir.mkdir(exist_ok=True)
             ok, err = False, ""
-            for attempt in range(2):
+            for attempt in range(0 if sess else 2):
                 r = subprocess.run([str(VPY), "-m", "yt_dlp", "-f", "bestaudio[ext=m4a]/bestaudio", "--no-playlist",
                                     "--retries", "3", "--socket-timeout", "30", "--no-progress", *self.cookie_args(),
                                     "-o", str(tmpdir / f"{v['id']}.%(ext)s"), f"https://www.youtube.com/watch?v={v['id']}"],
@@ -260,6 +330,10 @@ class Farm:
                 if any(b in err for b in BOT_CHECK):
                     break
                 time.sleep(3 + 5 * attempt)
+            if sess:
+                ok, err = self.fetch_archive(v, tmpdir, sess)
+                files = [p for p in tmpdir.iterdir() if p.stat().st_size > 0 and not p.name.endswith(".part")]
+                ok = ok and bool(files)
             if not ok and any(b in err for b in BOT_CHECK):
                 shutil.rmtree(tmpdir, ignore_errors=True)
                 self.on_bot_check(queue, v)
@@ -390,7 +464,9 @@ class Farm:
                        timeout=tmo).text
         self.timing(video_id=vid, stage="tadqeeq", server=base, findings=fnd["count"], **t)
         return {
-            "video_id": vid, "url": f"https://www.youtube.com/watch?v={vid}", "raw_title": meta["raw_title"],
+            "video_id": vid, "url": meta.get("url") or f"https://www.youtube.com/watch?v={vid}", "raw_title": meta["raw_title"],
+            "source": meta.get("source") or "youtube", "item": meta.get("item"), "path": meta.get("path"),
+            "group": meta.get("group"),
             "title": meta["title"], "duration_s": meta.get("duration"), "audio_s": asr.get("audio_s"),
             "asr_model": asr["model"], "asr_worker": asr["worker"], "asr_s": asr["asr_s"], "server": base,
             "lecture_id": lid, "transcript": " ".join(words), "answer_tadqeeq": answer, "timings": t,
@@ -507,7 +583,8 @@ class Farm:
         mon = threading.Thread(target=self.monitor, args=(len(vids),), daemon=True)
         mon.start()
         queue = list(vids)
-        dls = [threading.Thread(target=self.downloader, args=(queue, k)) for k in range(self.a.download_workers)]
+        n_dl = self.a.archive_workers if self.source == "archive" else self.a.download_workers
+        dls = [threading.Thread(target=self.downloader, args=(queue, k)) for k in range(max(1, n_dl))]
         claimed: set = set()
         cons = [threading.Thread(target=self.consumer, args=(base, k, claimed))
                 for base in self.servers for k in range(self.a.consumers_per_server)]
@@ -556,7 +633,7 @@ class Farm:
                     gpu[p[1]]["mem"].append(float(p[3]))
         out = {
             "videos_planned": total, "counts": dict(self.counts), "left_for_next_run": self.left_for_next_run,
-            "youtube_blocked": self.blocked, "wall_min": round((now() - self.t0) / 60, 1),
+            "source": self.source, "youtube_blocked": self.blocked, "wall_min": round((now() - self.t0) / 60, 1),
             "audio_min": round(audio_s / 60, 1), "asr_realtime_factor_per_worker": round(sum(stage["asr_s"]) / max(1, audio_s), 3),
             "stages": {k: st(v) for k, v in stage.items()},
             "gpu": {k: {"util_mean_pct": round(sum(v["util"]) / len(v["util"]), 1), "vram_peak_mb": max(v["mem"])}
@@ -565,8 +642,10 @@ class Farm:
             "finished_utc": datetime.now(timezone.utc).isoformat(),
         }
         (self.w / "summary.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
-        done = [json.loads(x)["video_id"] for x in (self.w / "fatwas.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
-        (self.w / "done_ids.txt").write_text("\n".join(done) + "\n")
+        rows = [json.loads(x) for x in (self.w / "fatwas.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+        (self.w / "done_ids.txt").write_text("".join(r["video_id"] + "\n" for r in rows))
+        keys = dict.fromkeys(k for k in (SRC.title_key(r.get("title")) for r in rows) if k)
+        (self.w / "done_keys.txt").write_text("".join(k + "\n" for k in keys), encoding="utf-8")
         self.say("summary: " + json.dumps({k: out[k] for k in ("counts", "wall_min", "audio_min")}, ensure_ascii=False))
 
     def close(self) -> None:
@@ -581,10 +660,18 @@ class Farm:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--work", required=True)
-    ap.add_argument("--playlist", required=True, help="a YouTube playlist or channel URL")
+    ap.add_argument("--source-url", "--playlist", dest="playlist", required=True,
+                    help="a YouTube playlist or channel URL, or an archive.org item / collection / search URL")
+    ap.add_argument("--source", default="", choices=("", "youtube", "archive"), help="empty: from the URL")
+    ap.add_argument("--include-video", action="store_true",
+                    help="archive.org: use video files for recordings that have no audio copy")
+    ap.add_argument("--groups", default="", help='archive.org: only these ZIPs / folders: a JSON list, or names '
+                    'separated by "|" (empty = all)')
+    ap.add_argument("--archive-workers", type=int, default=6, help="parallel archive.org downloads")
     ap.add_argument("--start", type=int, default=0, help="first playlist position to do (1-based; 0 = the first)")
     ap.add_argument("--end", type=int, default=0, help="last playlist position to do (inclusive; 0 = the last)")
     ap.add_argument("--skip-ids", default="", help="file of video ids already done (whitespace-separated)")
+    ap.add_argument("--skip-keys", default="", help="file of title keys already done (sources.title_key, one per line)")
     ap.add_argument("--title-strip", default="", help="extra regex removed from every title")
     ap.add_argument("--max-minutes", type=float, default=20, help="skip longer videos (one video = one fatwa); 0 = no cap")
     ap.add_argument("--bot-streak", type=int, default=8, help="bot checks in a row that count as a block")
@@ -595,7 +682,7 @@ def main() -> None:
     ap.add_argument("--asr-model", default="large-v3-turbo")
     ap.add_argument("--asr-compute", default="float16", help="float16 on T4/P100; int8 on small GPUs")
     ap.add_argument("--laya-device", default="cuda")
-    ap.add_argument("--download-workers", type=int, default=6)
+    ap.add_argument("--download-workers", type=int, default=6, help="parallel YouTube downloads")
     ap.add_argument("--consumers-per-server", type=int, default=2)
     ap.add_argument("--max-backlog", type=int, default=150, help="audio files waiting for Whisper before downloads pause")
     ap.add_argument("--limit", type=int, default=0, help="only the first N videos (0 = all)")

@@ -207,9 +207,21 @@ def _pick(words: list[dict], allowed: list[int], target: float, lo_k: int, hi_k:
     return min(cands, key=lambda k: abs(t(k) - target))
 
 
+def at_time(row: dict, seconds: float) -> str:
+    """The link that opens the row's recording at `seconds`: YouTube `&t=<s>s`; anything else (archive.org) a media
+    fragment `#t=<s>`."""
+    url = str(row.get("url") or "")
+    vid = row["video_id"]
+    if not url or "youtube.com/" in url or "youtu.be/" in url:
+        return f"https://www.youtube.com/watch?v={vid}&t={int(seconds)}s"
+    return f"{url.split('#', 1)[0]}#t={int(seconds)}"
+
+
 def slice_video(row: dict, slice_min: float, overlap_s: float) -> list[dict]:
     """One fatwas.jsonl row → plan(duration) passages, each a dict with video_id, url, title, raw_title,
-    answer_tadqeeq, transcript, part, parts, start_s, end_s, duration_s, findings (indices into the passage)."""
+    answer_tadqeeq, transcript, part, parts, start_s, end_s, duration_s, findings (indices into the passage), and
+    the row's source / item / path / group when it has them. The url opens the recording at the passage: YouTube
+    `&t=<s>s`, archive.org `#t=<s>`."""
     words = timed_words(row)
     findings = row.get("findings") or []
     dur = duration_of(row)
@@ -243,12 +255,13 @@ def slice_video(row: dict, slice_min: float, overlap_s: float) -> list[dict]:
               if isinstance(f.get("word_start"), int) and a <= f["word_start"] and f["word_end"] < b]
         s0, s1 = float(ws[0]["s"]), float(ws[-1]["e"])
         out.append({
-            "video_id": vid, "url": f"https://www.youtube.com/watch?v={vid}&t={int(s0)}s",
+            "video_id": vid, "url": at_time(row, s0),
             "title": f"{row['title']} · الجزء {k}/{parts} ({mmss(s0)}–{mmss(s1)})",
             "raw_title": row.get("raw_title"), "lecture_title": row["title"],
             "answer_tadqeeq": render(texts, fs), "transcript": " ".join(texts),
             "part": k, "parts": parts, "start_s": round(s0, 2), "end_s": round(s1, 2), "duration_s": round(dur, 2),
             "findings": fs,
+            **{k: row[k] for k in ("source", "item", "path", "group") if k in row},
         })
     return out
 

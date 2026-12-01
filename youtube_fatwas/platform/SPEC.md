@@ -214,3 +214,68 @@ Fallbacks if the attachment does not persist (all verified to be technically pos
 Datasets · New run (playlist inspector + lecture options + estimates + launch / copy settings cell / download
 notebook) · Runs (history, live progress, continue a blocked run, fetch output) · Daleel (what loads, sync, test
 search, open) · Review (browse, player at timestamp, exclude) · Settings.
+
+## 7. archive.org as a source (added 2026-12-01)
+
+Why: YouTube blocks Kaggle machines after ~1,500 downloads; archive.org has no bot check (see
+`youtube_fatwas/AUDIO-SOURCES.md`; e.g. item `fawzan-durus-cut`: 172 ZIPs, audio (صوتي) and video (مرئي) twins, file
+names = the YouTube titles). Aim: one general method that handles most archive.org layouts; odd cases are handled
+by hand later, so don't over-engineer.
+
+**Module `youtube_fatwas/kaggle/sources.py`** (stdlib + requests; used by the farm on Kaggle AND by the platform):
+- `kind(url) -> "youtube" | "archive"`; archive URLs: `archive.org/details/<item>`, `.../details/<collection>`
+  (mediatype collection), `archive.org/search?query=...` / advancedsearch, `archive.org/download/<item>[/<path>]`.
+- `list_archive(url, include_video=False, sample_bitrate=True) -> {"id", "title", "kind": "item|collection|search",
+  "items": n, "entries": [...], "groups": [{"name", "count", "bytes"}], "formats": {...}, "skipped": {...}}`.
+  Entries, in a stable order (item, then path): `{"id": "ia_<sha1(item/path)[:12]>", "item", "path",
+  "title", "group", "duration" (s, or None), "duration_est" (bool), "bytes", "format",
+  "download_url", "url"}`.
+  - Items via `https://archive.org/metadata/<item>`; collections/searches via the advancedsearch/scrape API (paged).
+  - ZIPs are listed member by member through archive.org's zip view (`/download/<item>/<zip>/`), and members are
+    downloaded individually (`/download/<item>/<zip>/<member>`), never the whole ZIP. Audio members only (mp3, m4a,
+    ogg, opus, wav, flac, wma, aac); video members (mp4, webm, mkv) only if `include_video` or no audio twin exists.
+  - One recording, many copies: archive.org derivatives (`source: derivative`, `original: ...`) and audio/video twin
+    ZIPs. Keep one entry per `title_key` within an item: audio over video, original audio over a derivative unless
+    the original is wav/flac (then the derivative mp3).
+  - `title` = file name without extension and folder, underscores to spaces, leading track numbers (`001 - `)
+    dropped; later cleaned by `fatwa_farm.clean_title`. `group` = the ZIP or folder name minus suffixes like
+    `- صوتي`/`- مرئي` → becomes Daleel's `categories`.
+  - `duration`: the metadata `length` when present; otherwise `bytes × 8 / bitrate`, with the bitrate from one ffprobe
+    over HTTP per group (`duration_est: true`). Without ffprobe, use the metadata bitrate or 64 kbps.
+  - `url` (the link Daleel shows): `https://archive.org/details/<item>/<path>` for a top-level file,
+    `https://archive.org/download/<item>/<zip>/<member>` for a ZIP member. Lecture slices append `#t=<seconds>`
+    (media fragment), not `&t=`.
+- `title_key(title) -> str`: a normalized key used to skip what a dataset already has across sources. Clean the
+  title, strip tashkeel/tatweel, unify alef/ya/ta-marbuta forms, drop punctuation, digits in brackets, and spaces.
+
+**Pipeline**:
+- Farm `--source youtube|archive` (auto from the URL). For archive.org it downloads over HTTP with requests:
+  retries, resume, polite concurrency (default 6), no bot logic.
+- Meta and fatwas.jsonl rows keep `source`, `item`, `path`, `group`.
+- A run's `done_keys.txt` sits next to `done_ids.txt`. `dataset_hub prepare` writes a skip list of ids and keys; for
+  older runs without `done_keys.txt` it computes the keys from `runs/*/tadqeeq/fatwas.jsonl` titles, with no write
+  needed. The farm skips an entry when its id or its `title_key` is already done.
+- Notebook setting `SOURCE_URL` (alias `PLAYLIST_URL`) accepts either kind; `INCLUDE_VIDEO = False`; `GROUPS = []`
+  (only these ZIPs/folders; empty = all).
+- Daleel `build_extra_dataset.py`: `categories` from `group`. Daleel `app.py`: archive.org links get the label
+  "استمع على archive.org ↗" / "Listen on archive.org ↗".
+
+**Platform** (done 2026-12-01; README "archive.org"): `playlist.fetch(url)` dispatches on `sources.kind()`. An
+archive.org listing is `sources.list_archive` with `source: "archive"`, cached per URL + include_video in
+`~/.cache/tadqeeq-platform/archive/`. The UI lists in a thread and shows the elapsed time and the current step
+every second; *Fetch again* lists again. `playlist.analyze(..., groups, done_keys)` filters GROUPS first, then
+START/END, the farm's order. It counts `already_here` (id) and `already_by_title`. `already_by_title` uses
+`sources.KeySet` over `hub.done_keys(repo)`: done_keys.txt, or the title keys of an older run's fatwas.jsonl,
+computed once and cached. Titles that are not unique in the listing are left out (`shared_titles`). It also counts
+`estimated` durations and returns `sizes_b` and an `archive` block (kind, items, formats, skipped, errors, groups,
+unknown group names, GB). YouTube playlists get the same title-key count. `estimate.py` adds `archive_mb_s` (5.0
+by default), `archive_s_per_file` and `archive_workers` (6); downloads are bytes-based with no YouTube block.
+`calibrate()` measures `archive_mb_s` from runs whose summary says `source: archive` (playlist.json bytes of the
+done ids / the summed download seconds / the workers), never mixed into YouTube's `download_s_per_video`.
+`kaggle_run` uses SOURCE_URL (PLAYLIST_URL is read as its alias), passes GROUPS and INCLUDE_VIDEO through, and
+makes run ids with `notebook_main.make_run_id` (`..._<item>`). `dataset_hub.publish` records `groups` and
+`include_video` per run, so Runs → Continue restores them. Datasets/Review label archive.org links "Listen on
+archive.org", and the Review player is an `<audio>` on the download URL with `#t=start[,end]`. New run UI: an
+"archive.org: groups" box (a GROUPS multiselect, an INCLUDE_VIDEO checkbox that lists again, a groups table) and
+a tile "Already in this dataset (same title, e.g. from YouTube)". Tests: `tests/test_archive.py`, offline, built on
+the pipeline's fixtures and FakeArchive.

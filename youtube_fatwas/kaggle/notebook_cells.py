@@ -3,7 +3,11 @@ the same: it clones Tadqeeq and runs notebook_main.py with the settings). make_n
 these; the platform pastes a settings cell or pushes a whole notebook.
 
     from notebook_cells import settings_cell, runner_cell, notebook
-    print(settings_cell({"PLAYLIST_URL": "https://www.youtube.com/playlist?list=...", "DATASET": "albani-fatwas"}))
+    print(settings_cell({"SOURCE_URL": "https://www.youtube.com/playlist?list=...", "DATASET": "albani-fatwas"}))
+
+PLAYLIST_URL is the older name of SOURCE_URL: settings_cell() takes it as SOURCE_URL when SOURCE_URL is not given
+(and adds a `PLAYLIST_URL = ...` line with the same value, for readers that still look for it; notebook_main stops
+if the two differ).
 """
 from __future__ import annotations
 
@@ -15,7 +19,10 @@ BRANCH = "youtube-fatwas"
 # name: (default, comment). Order = the order in the settings cell. notebook_main.py reads the same table.
 SETTINGS: dict[str, tuple[object, str]] = {
     "ACTION": ("farm", '"farm": a playlist → a new run; "reslice": re-cut and re-embed RESLICE_RUN (no download, no Whisper)'),
-    "PLAYLIST_URL": ("https://www.youtube.com/playlist?list=PLLDw9qEkVzfY", "any playlist (or channel /videos) URL"),
+    "SOURCE_URL": ("https://www.youtube.com/playlist?list=PLLDw9qEkVzfY",
+                   "a YouTube playlist / channel URL, or archive.org: /details/<item or collection>, /search?query=..."),
+    "INCLUDE_VIDEO": (False, "archive.org: also use video files, for recordings that have no audio copy"),
+    "GROUPS": ([], 'archive.org: only these ZIPs / folders (names as the platform lists them), e.g. ["أحكام الصيام"]; [] = all'),
     "START": (0, "first position in the playlist (1 = the first video); 0 = from the start"),
     "END": (0, "last position, inclusive; 0 = to the end"),
     "DATASET": ("fawzan-youtube-fatwas", "an existing name adds to it; a new name creates it (private)"),
@@ -27,7 +34,7 @@ SETTINGS: dict[str, tuple[object, str]] = {
     "TITLE_STRIP": ("", r'optional regex removed from every title, e.g. r"\s*-\s*سلسلة الهدى والنور.*$"'),
     "LIMIT": (0, "0 = every video in the range; e.g. 40 for a quick trial"),
     "BUDGET_H": (10.0, "no new downloads after this many hours (then: drain, embed, save; < 12 h in total)"),
-    "DOWNLOAD_WORKERS": (8, "parallel YouTube downloads"),
+    "DOWNLOAD_WORKERS": (8, "parallel YouTube downloads (archive.org: 6, polite)"),
     "ASR_PER_GPU": (2, "Whisper workers per GPU (one left a T4 ~43% busy)"),
     "CONSUMERS_PER_SERVER": (2, "lectures in flight per Tadqeeq server (CPU detection overlaps Laya on the GPU)"),
     "RESLICE_RUN": ("", 'ACTION="reslice": the run id to re-cut, e.g. "2026-12-01_0009_PLLDw9qEkVzfY"'),
@@ -40,7 +47,7 @@ SETTINGS: dict[str, tuple[object, str]] = {
 DEFAULTS = {k: v for k, (v, _) in SETTINGS.items()}
 
 HEADER = """\
-# YouTube playlist → Tadqeeq → a Daleel dataset, on Kaggle. Edit these, then Save Version → Save & Run All.
+# YouTube playlist or archive.org → Tadqeeq → a Daleel dataset, on Kaggle. Edit these, then Save Version → Save & Run All.
 # Before the first run: Settings → Accelerator GPU T4 ×2, Internet on; Add-ons → Secrets → HF_TOKEN (a Hugging Face
 # WRITE token). Without the secret, a private Kaggle dataset holding a file hf_token.txt, attached, works too.
 # YouTube blocks a machine after ~1,500 downloads: the run then stops cleanly and saves; run again to continue.
@@ -59,6 +66,13 @@ def settings_cell(settings: dict | None = None) -> str:
     """The settings cell: every known setting (the given value, else the default) with its comment. Unknown keys
     are added at the end, so a newer notebook_main.py can read them."""
     settings = dict(settings or {})
+    alias = settings.pop("PLAYLIST_URL", None)
+    if alias is not None:              # a caller still on the old name (its defaults may hold SOURCE_URL's default)
+        if settings.get("SOURCE_URL", DEFAULTS["SOURCE_URL"]) in (DEFAULTS["SOURCE_URL"], alias, "", None):
+            settings["SOURCE_URL"] = alias
+        else:
+            raise ValueError("SOURCE_URL and PLAYLIST_URL (its older name) differ: give only SOURCE_URL")
+    source_url = settings.get("SOURCE_URL", DEFAULTS["SOURCE_URL"])
     lines = [HEADER, ""]
     for k, (default, comment) in SETTINGS.items():
         lines.append(f"{k} = {_value(settings.pop(k, default))}   # {comment}")
@@ -66,6 +80,8 @@ def settings_cell(settings: dict | None = None) -> str:
         if not k.isidentifier() or not k.isupper():
             raise ValueError(f"not a setting name: {k!r}")
         lines.append(f"{k} = {_value(v)}")
+    if alias is not None:
+        lines.append(f"PLAYLIST_URL = {_value(source_url)}   # older name of SOURCE_URL: keep both equal, or delete this line")
     return "\n".join(lines) + "\n"
 
 
