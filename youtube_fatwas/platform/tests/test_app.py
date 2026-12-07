@@ -23,7 +23,8 @@ def form_vals(**kw):
     base = {"url": FAWZAN_URL, "dataset": FAWZAN_REPO, "new_name": "", "new_scholar": "", "start": 1, "end": 300,
             "mode": "auto", "threshold_min": 20, "slice_min": "3", "overlap_s": 20, "title_strip": "", "limit": 0,
             "budget_h": 10, "download_workers": 8, "asr_per_gpu": 2, "consumers": 2, "live": True,
-            "groups": [], "include_video": False}
+            "groups": [], "include_video": False, "min_min": 0, "max_min": 0, "title_phrases": "",
+            "preview_n": "15", "preview_filter": "All"}
     base.update(kw)
     return [base[k] for k in app.FORM_KEYS]
 
@@ -189,6 +190,46 @@ def test_analyze_form(fawzan_playlist, offline_estimate, monkeypatch):
     assert app.analyze_form(None, *form_vals())[0].startswith("Fetch a playlist")
     with pytest.raises(gr.Error):
         app.analyze_form(fawzan_playlist, *form_vals(overlap_s=999))
+
+
+def test_duration_filter_multi_strip_and_preview_count(stand_in_free, offline_estimate, monkeypatch):
+    pl = {
+        "source": "youtube", "id": "PLanazi", "title": "جميع الفتاوى", "uploader": "ch", "fetched": "2026-12-07",
+        "entries": [
+            {"id": "v1", "title": "حكم قصير؟ الشيخ عزيز فرحان العنزي", "duration": 45},          # < 1 min
+            {"id": "v2", "title": "ما معنى غيرة الله _ الشيخ عزيز فرحان العنزي", "duration": 150}, # 2.5 min
+            {"id": "v3", "title": "Is It Permissible? Sheikh Aziz Farhan Al-Anazi", "duration": 120}, # 2.0 min
+            {"id": "v4", "title": "سؤال بدون اسم شيخ", "duration": 90},                             # 1.5 min
+            {"id": "v5", "title": "درس طويل؟ الشيخ عزيز فرحان العنزي", "duration": 240},           # > 3 min
+        ] + [{"id": f"e{i}", "title": f"سؤال {i}؟ الشيخ عزيز فرحان العنزي", "duration": 100} for i in range(25)],
+    }
+    monkeypatch.setattr(app, "done_map", lambda refresh=False: {})
+    monkeypatch.setattr(app, "done_keys", lambda repo, refresh=False: set())
+    phrases = "الشيخ عزيز فرحان العنزي\nSheikh Aziz Farhan Al-Anazi"
+    # Duration 1-3 min keeps 28 videos (v2, v3, v4 + 25 e*), filtering out v1 (<1m) and v5 (>3m)
+    out = app.analyze_form(pl, *form_vals(start=0, end=0, min_min=1, max_min=3, title_phrases=phrases, preview_n="All"))
+    counts, hist, _, _, titles, _, a, _ = out
+    assert a["counts"]["filtered_short"] == 1 and a["counts"]["filtered_long"] == 1
+    assert a["counts"]["filtered_duration"] == 2 and a["counts"]["new"] == 28
+    assert "Filtered (duration)" in counts and "1–3 min" in counts
+    assert len(titles) == 28
+    by_raw = dict(zip(titles["raw"], titles["cleaned"]))
+    assert by_raw["ما معنى غيرة الله _ الشيخ عزيز فرحان العنزي"] == "ما معنى غيرة الله"
+    assert by_raw["Is It Permissible? Sheikh Aziz Farhan Al-Anazi"] == "Is It Permissible?"
+    assert by_raw["سؤال بدون اسم شيخ"] == "سؤال بدون اسم شيخ"
+    assert "28" in app.preview_info_html(a)
+    # Preview filter: Unchanged only shows only v4
+    unch = app.analyze_form(pl, *form_vals(start=0, end=0, min_min=1, max_min=3, title_phrases=phrases,
+                                           preview_n="50", preview_filter="Unchanged only"))
+    assert list(unch[4]["raw"]) == ["سؤال بدون اسم شيخ"]
+    # Settings cell roundtrip preserves MIN_MINUTES, MAX_MINUTES, TITLE_STRIP_PHRASES
+    cell = app.make_cell(*form_vals(min_min=1, max_min=3, title_phrases=phrases, title_strip=r"\s*\|\s*فتاوى$"))
+    back = kaggle_run.parse_settings_cell(cell)
+    assert back["MIN_MINUTES"] == 1 and back["MAX_MINUTES"] == 3
+    assert back["TITLE_STRIP_PHRASES"] == ["الشيخ عزيز فرحان العنزي", "Sheikh Aziz Farhan Al-Anazi"]
+    assert back["TITLE_STRIP"] == r"\s*\|\s*فتاوى$"
+    with pytest.raises(gr.Error):
+        app.form_settings(*form_vals(min_min=5, max_min=2))
 
 
 def test_fetch_playlist_validation(monkeypatch):

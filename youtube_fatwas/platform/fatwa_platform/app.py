@@ -30,10 +30,13 @@ NEW_DATASET = "__new__"
 ALL_DATASETS = "__all__"
 ANY = "Any"
 SLICE_CHOICES = ["2", "3", "4", "5"]
+PREVIEW_CHOICES = ["15", "50", "100", "250", "All"]
+PREVIEW_FILTERS = ["All", "Changed only", "Unchanged only"]
 WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 FORM_KEYS = ["url", "dataset", "new_name", "new_scholar", "start", "end", "mode", "threshold_min", "slice_min",
              "overlap_s", "title_strip", "limit", "budget_h", "download_workers", "asr_per_gpu", "consumers", "live",
-             "groups", "include_video"]
+             "groups", "include_video", "min_min", "max_min", "title_phrases", "preview_n", "preview_filter"]
+_FORM_DEFAULTS = {"min_min": 0, "max_min": 0, "title_phrases": "", "preview_n": "15", "preview_filter": "All"}
 YOUTUBE_RE = re.compile(r"https?://(www\.|m\.)?(youtube\.com|youtu\.be)/")
 ARCHIVE_LABEL = "Listen on archive.org"
 
@@ -376,7 +379,31 @@ def delete_run(repo, run_id, typed):
 # 2. New run
 # ======================================================================================================================
 def form(*vals) -> dict:
-    return dict(zip(FORM_KEYS, vals))
+    d = dict(_FORM_DEFAULTS)
+    d.update(dict(zip(FORM_KEYS, vals)))
+    return d
+
+
+def _parse_phrases(raw) -> list[str]:
+    if isinstance(raw, (list, tuple)):
+        return [str(x).strip() for x in raw if str(x).strip()]
+    return [line.strip() for line in str(raw or "").splitlines() if line.strip()]
+
+
+def _parse_preview_n(val) -> int:
+    s = str(val or "15").strip().lower()
+    if s in ("all", "0", ""):
+        return 0
+    return max(1, _int(s, 15))
+
+
+def _parse_preview_filter(val) -> str:
+    s = str(val or "All").strip().lower()
+    if "unchanged" in s:
+        return "unchanged"
+    if "changed" in s:
+        return "changed"
+    return "all"
 
 
 def _repo_of(f: dict) -> str | None:
@@ -408,6 +435,13 @@ def form_settings(*vals) -> dict:
             scholar = ""
     else:
         raise gr.Error("Choose a dataset (or “new dataset”).")
+    min_min = _num(f.get("min_min"), 0)
+    max_min = _num(f.get("max_min"), 0)
+    if min_min < 0 or max_min < 0:
+        raise gr.Error("Duration filter values must be ≥ 0.")
+    if min_min > 0 and max_min > 0 and min_min > max_min:
+        raise gr.Error("Min duration cannot be greater than max duration.")
+    phrases = _parse_phrases(f.get("title_phrases"))
     strip = f["title_strip"] or ""
     if strip:
         try:
@@ -417,12 +451,13 @@ def form_settings(*vals) -> dict:
     groups = [str(g) for g in (f.get("groups") or []) if str(g).strip()] if archive else []
     return {"ACTION": "farm", "SOURCE_URL": url, "INCLUDE_VIDEO": bool(f.get("include_video")) and archive,
             "GROUPS": groups, "START": _int(f["start"]), "END": _int(f["end"]),
+            "MIN_MINUTES": min_min, "MAX_MINUTES": max_min,
             "DATASET": dataset, "SCHOLAR": scholar, "MODE": f["mode"] or "auto",
             "THRESHOLD_MIN": _num(f["threshold_min"], 20), "SLICE_MIN": _num(f["slice_min"], 3),
-            "OVERLAP_S": _num(f["overlap_s"], 20), "TITLE_STRIP": strip, "LIMIT": _int(f["limit"]),
-            "BUDGET_H": _num(f["budget_h"], 10), "DOWNLOAD_WORKERS": _int(f["download_workers"], 8),
-            "ASR_PER_GPU": _int(f["asr_per_gpu"], 2), "CONSUMERS_PER_SERVER": _int(f["consumers"], 2),
-            "LIVE": bool(f["live"])}
+            "OVERLAP_S": _num(f["overlap_s"], 20), "TITLE_STRIP_PHRASES": phrases, "TITLE_STRIP": strip,
+            "LIMIT": _int(f["limit"]), "BUDGET_H": _num(f["budget_h"], 10),
+            "DOWNLOAD_WORKERS": _int(f["download_workers"], 8), "ASR_PER_GPU": _int(f["asr_per_gpu"], 2),
+            "CONSUMERS_PER_SERVER": _int(f["consumers"], 2), "LIVE": bool(f["live"])}
 
 
 EMPTY_GROUPS = pd.DataFrame(columns=["group", "files", "hours", "GB"])
@@ -569,23 +604,45 @@ def _counts_html(a: dict, repo: str | None, mode: str) -> str:
     c = a["counts"]
     p = a["playlist"]
     d = a["durations"]
+    st = a.get("settings") or {}
+    min_min, max_min = float(st.get("min_min") or 0), float(st.get("max_min") or 0)
     archive = a.get("source") == "archive"
     unit = "files" if archive else "videos"
     other_src = "YouTube" if archive else "archive.org"
-    cells = [("In range", f"{c['in_range']:,}", f"positions {p['start']}–{p['end']}"),
-             ("New (to download)", f"{c['new']:,}", f"{d['new_h']:,} h of audio" + (" (estimated)" if c.get("estimated") else "")
-              + (f", {a['archive']['new_gb']:,} GB" if archive else "")),
-             ("Already in this dataset", f"{c['already_here']:,}", "same id: skipped"),
-             (f"Already in this dataset (same title, e.g. from {other_src})", f"{c.get('already_by_title', 0):,}",
-              "skipped by the farm"),
-             ("In other datasets", f"{c['in_other_datasets']:,}", "skipped")]
-    if not archive:
-        cells.append(("Deleted / private", f"{c['unavailable']:,}", "skipped"))
-    cells.append(("Rows for Daleel", f"{c['rows_to_daleel']:,}",
-                  f"{c['short']:,} whole + {c['passages']:,} passages" if mode != "fatwa" else f"one per {unit[:-1]}"))
-    tiles = "".join(f"<div class='ff-tile'><div class='ff-tile-n'>{n}</div><div class='ff-tile-l'>{esc(l)}</div>"
-                    f"<div class='ff-dim'>{esc(s)}</div></div>" for l, n, s in cells)
+    cells = [
+        ("New (to download)", f"{c['new']:,}", f"{d['new_h']:,} h of audio"
+         + (" (estimated)" if c.get("estimated") else "")
+         + (f", {a['archive']['new_gb']:,} GB" if archive else ""), True),
+        ("Rows for Daleel", f"{c['rows_to_daleel']:,}",
+         f"{c['short']:,} whole + {c['passages']:,} passages" if mode != "fatwa" else f"one per {unit[:-1]}", False),
+        ("In range", f"{c['in_range']:,}", f"positions {p['start']}–{p['end']}", False),
+    ]
+    if min_min > 0 or max_min > 0:
+        parts = []
+        if min_min > 0:
+            parts.append(f"< {min_min:g}m: {c.get('filtered_short', 0):,}")
+        if max_min > 0:
+            parts.append(f"> {max_min:g}m: {c.get('filtered_long', 0):,}")
+        cells.append(("Filtered (duration)", f"{c.get('filtered_duration', 0):,}", " · ".join(parts), False))
+    cells += [
+        ("Already in this dataset", f"{c['already_here']:,}", "same id: skipped", False),
+        (f"Same title (e.g. {other_src})", f"{c.get('already_by_title', 0):,}", "same title, e.g. from " + other_src, False),
+        ("In other datasets", f"{c['in_other_datasets']:,}", "skipped", False),
+    ]
+    if not archive and c["unavailable"]:
+        cells.append(("Deleted / private", f"{c['unavailable']:,}", "skipped", False))
+    tiles = "".join(
+        f"<div class='ff-tile{' ff-tile-primary' if hi else ''}'>"
+        f"<div class='ff-tile-l'>{esc(l)}</div>"
+        f"<div class='ff-tile-n'>{n}</div>"
+        f"<div class='ff-dim'>{esc(s)}</div></div>"
+        for l, n, s, hi in cells)
     out = f"<div class='ff-tiles'>{tiles}</div>"
+    if min_min > 0 or max_min > 0:
+        rng_txt = (f"{min_min:g}–{max_min:g} min" if (min_min > 0 and max_min > 0)
+                   else (f"≥ {min_min:g} min" if min_min > 0 else f"≤ {max_min:g} min"))
+        out += note(f"Duration filter active: <b>{rng_txt}</b> — kept <b>{c['new']:,}</b> {unit}, "
+                    f"filtered out <b>{c.get('filtered_duration', 0):,}</b>.", "info")
     if archive:
         ar = a["archive"]
         chosen = ar.get("chosen") or []
@@ -606,12 +663,12 @@ def _counts_html(a: dict, repo: str | None, mode: str) -> str:
     if not repo:
         out += note("Choose a dataset to see what is already done.", "info")
     if c["new"] == 0 and c["in_range"]:
-        out += note("Nothing new to download in this range.", "warn")
+        out += note("Nothing new to download with the current range and filters.", "warn")
     lng = (f"Short {unit} (≤ threshold): {c['short']:,} · long: {c['long']:,}"
            + (f" (skipped in fatwa mode: {c['long_skipped']:,})" if mode == "fatwa" else f", sliced: {c['sliced']:,}")
            + f" · median length {d['median_min']} min"
            + (f" · {d['unknown']} without a known duration" if d["unknown"] else ""))
-    return out + f"<p class='ff-dim'>{lng}</p>"
+    return out + f"<p class='ff-dim ff-summary-line'>{lng}</p>"
 
 
 def _estimate_html(e: dict, limit: int, new: int) -> str:
@@ -662,6 +719,20 @@ def _limited(a: dict, limit: int) -> dict:
 EMPTY_HIST = pd.DataFrame({"bin": [b[2] for b in playlist.HIST_BINS], "videos": [0] * len(playlist.HIST_BINS)})
 
 
+def preview_info_html(a: dict | None) -> str:
+    if not a:
+        return "<div class='ff-dim'>Fetch a source to preview cleaned titles.</div>"
+    c = a.get("counts") or {}
+    shown = c.get("titles_shown", 0)
+    matched = c.get("titles_matched", c.get("titles_total", 0))
+    total = c.get("titles_total", 0)
+    changed = c.get("titles_changed", 0)
+    unchanged = max(0, total - changed)
+    return (f"<div class='ff-preview-meta'>Showing <b>{shown:,}</b> of <b>{matched:,}</b> matching "
+            f"(<b>{total:,}</b> new total · <span class='ff-ok-txt'>{changed:,} changed</span> · "
+            f"{unchanged:,} unchanged)</div>")
+
+
 @friendly("Analysing the run")
 def analyze_form(pl, *vals):
     """-> (counts HTML, histogram, long videos table, fits HTML, titles table, estimates HTML, analysis state,
@@ -670,7 +741,7 @@ def analyze_form(pl, *vals):
     if not pl:
         msg = "Fetch a playlist or an archive.org item first."
         return (msg, EMPTY_HIST, _cols("position", "id", "title", "minutes", "slices"), "",
-                _cols("position", "raw", "cleaned"), "", None, None)
+                _cols("position", "min", "raw", "cleaned"), "", None, None)
     repo = _repo_of(f)
     mode = f["mode"] or "auto"
     slice_min = _num(f["slice_min"], 3)
@@ -679,6 +750,13 @@ def analyze_form(pl, *vals):
     overlap = _num(f["overlap_s"], 20)
     if overlap >= 60 * slice_min:
         raise gr.Error("OVERLAP_S must be shorter than a slice.")
+    min_min = _num(f.get("min_min"), 0)
+    max_min = _num(f.get("max_min"), 0)
+    if min_min < 0 or max_min < 0:
+        raise gr.Error("Duration filter values must be ≥ 0.")
+    if min_min > 0 and max_min > 0 and min_min > max_min:
+        raise gr.Error("Min duration cannot be greater than max duration.")
+    phrases = _parse_phrases(f.get("title_phrases"))
     strip = f["title_strip"] or ""
     strip_warn = ""
     if strip:
@@ -688,8 +766,11 @@ def analyze_form(pl, *vals):
             strip_warn = note(f"⚠ The title regex is not valid ({esc(e)}); the preview ignores it.", "bad")
             strip = ""
     groups = (f.get("groups") or []) if pl.get("source") == "archive" else []
-    a = playlist.analyze(pl, _int(f["start"]), _int(f["end"]), repo, mode, _num(f["threshold_min"], 20), slice_min,
-                         overlap, strip, done_by_dataset=done_map(), groups=groups, done_keys=done_keys(repo))
+    a = playlist.analyze(
+        pl, _int(f["start"]), _int(f["end"]), repo, mode, _num(f["threshold_min"], 20), slice_min,
+        overlap, strip, done_by_dataset=done_map(), preview=_parse_preview_n(f.get("preview_n")),
+        groups=groups, done_keys=done_keys(repo), min_min=min_min, max_min=max_min,
+        title_phrases=phrases, preview_filter=_parse_preview_filter(f.get("preview_filter")))
     settings = {"ASR_PER_GPU": _int(f["asr_per_gpu"], 2), "DOWNLOAD_WORKERS": _int(f["download_workers"], 8),
                 "CONSUMERS_PER_SERVER": _int(f["consumers"], 2), "BUDGET_H": _num(f["budget_h"], 10)}
     limit = _int(f["limit"])
@@ -885,6 +966,8 @@ def continue_run(sel):
         mode, thr, sl, ov = s.get("MODE") or "auto", s.get("THRESHOLD_MIN"), s.get("SLICE_MIN"), s.get("OVERLAP_S")
         strip, limit = s.get("TITLE_STRIP") or "", s.get("LIMIT") or 0
         groups, inc = list(s.get("GROUPS") or []), bool(s.get("INCLUDE_VIDEO"))
+        min_min, max_min = _num(s.get("MIN_MINUTES"), 0), _num(s.get("MAX_MINUTES"), 0)
+        phrases_txt = "\n".join(_parse_phrases(s.get("TITLE_STRIP_PHRASES")))
     else:
         m = hub.dataset_meta(repo)
         x = next((r for r in m["runs"] if r["run_id"] == rid), None)
@@ -895,6 +978,7 @@ def continue_run(sel):
         mode, thr, sl, ov = x.get("mode") or m["mode"], lec["threshold_min"], lec["slice_min"], lec["overlap_s"]
         strip, limit = x.get("title_strip") or "", 0
         groups, inc = list(x.get("groups") or []), bool(x.get("include_video"))
+        min_min, max_min, phrases_txt = _num(x.get("min_minutes"), 0), _num(x.get("max_minutes"), 0), ""
     if not url:
         raise gr.Error("This run has no playlist URL recorded.")
     defaults = config.load()
@@ -903,7 +987,7 @@ def continue_run(sel):
     ov = ov if ov is not None and ov >= 0 else defaults["overlap_s"]
     gr.Info("Settings copied to New run: press Fetch to check what is left.")
     return (gr.Tabs(selected="newrun"), url, repo, start, end, mode, thr, f"{float(sl):g}", ov, strip, limit,
-            gr.update(choices=groups, value=groups), inc)
+            gr.update(choices=groups, value=groups), inc, min_min, max_min, phrases_txt)
 
 
 @friendly("Fetching the output")
@@ -1254,49 +1338,114 @@ def save_settings(daleel_repo, daleel_url, device, kernel, default_dataset, defa
 # ======================================================================================================================
 # Layout
 # ======================================================================================================================
+THEME = gr.themes.Soft(
+    primary_hue="emerald",
+    secondary_hue="teal",
+    neutral_hue="slate",
+    font=["Inter", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+    font_mono=["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+).set(
+    body_background_fill="*neutral_50",
+    body_background_fill_dark="*neutral_950",
+    block_background_fill="white",
+    block_background_fill_dark="*neutral_900",
+    block_border_width="1px",
+    block_radius="12px",
+    block_shadow="0 1px 2px rgba(15, 23, 42, 0.04)",
+    button_primary_background_fill="*primary_600",
+    button_primary_background_fill_hover="*primary_700",
+    button_large_radius="9px",
+    button_small_radius="8px",
+    input_radius="9px",
+)
+
 CSS = """
-.gradio-container {max-width: 1280px !important; margin: auto}
+.gradio-container {max-width: 1360px !important; margin: auto; padding-bottom: 2.5rem}
 .gradio-container .tabs, .gradio-container .tabitem {width: 100%}
+
+/* Header */
+.ff-hero {display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem;
+  padding: .9rem 1.25rem; margin-bottom: .6rem; border-radius: 14px;
+  border: 1px solid var(--border-color-primary);
+  background: linear-gradient(135deg, rgba(16, 185, 129, .09), rgba(13, 148, 136, .03));}
+.ff-hero-title {font-size: 1.45rem; font-weight: 700; letter-spacing: -.02em; margin: 0; line-height: 1.2}
+.ff-hero-sub {font-size: .9rem; opacity: .75; margin: .15rem 0 0}
+.ff-hero-pill {font-size: .8rem; font-weight: 500; padding: .3rem .75rem; border-radius: 999px;
+  border: 1px solid rgba(16, 185, 129, .35); background: rgba(16, 185, 129, .10); white-space: nowrap}
+
+/* Section cards & micro-headers */
+.ff-card-box {border: 1px solid var(--border-color-primary) !important; border-radius: 12px !important;
+  padding: .85rem 1rem !important; background: var(--block-background-fill) !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .04);}
+.ff-sec-label {font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  opacity: .62; margin: 0 0 .35rem; padding-bottom: .3rem; border-bottom: 1px solid var(--border-color-primary)}
+.ff-align-end {align-items: flex-end !important}
+.ff-align-center {align-items: center !important}
+
+/* RTL & typography */
 .ff-rtl {direction: rtl; text-align: right; unicode-bidi: plaintext;
   font-family: 'Noto Naskh Arabic', 'Amiri', 'Noto Sans Arabic', 'Segoe UI', sans-serif}
+.ff-bidi textarea, .ff-bidi input {unicode-bidi: plaintext;
+  font-family: 'Noto Naskh Arabic', 'Noto Sans Arabic', var(--font), sans-serif !important}
 .ff-title {font-size: 1.25em; font-weight: 600; margin: .2em 0}
-.ff-answer {font-size: 1.15em; line-height: 2.1; padding: .8em 1em; border-radius: 8px;
+.ff-answer {font-size: 1.15em; line-height: 2.15; padding: 1em 1.2em; border-radius: 10px;
   background: var(--block-background-fill); border: 1px solid var(--border-color-primary)}
-.ff-dim {opacity: .7; font-size: .92em}
-.ff-note {padding: .55em .8em; border-radius: 8px; margin: .35em 0; border-left: 4px solid; line-height: 1.5}
-.ff-note pre {white-space: pre-wrap; max-height: 300px; overflow: auto; font-size: .85em}
-.ff-info {border-color: #3b82f6; background: rgba(59,130,246,.10)}
-.ff-ok {border-color: #16a34a; background: rgba(22,163,74,.11)}
-.ff-warn {border-color: #d97706; background: rgba(217,119,6,.13)}
-.ff-bad {border-color: #dc2626; background: rgba(220,38,38,.12)}
-tr.ff-ok td {background: rgba(22,163,74,.10)} tr.ff-warn td {background: rgba(217,119,6,.13)}
-tr.ff-bad td {background: rgba(220,38,38,.13)}
-.ff-table {border-collapse: collapse; width: 100%; margin: .4em 0; font-size: .95em}
-.ff-table th, .ff-table td {border: 1px solid var(--border-color-primary); padding: .35em .6em; text-align: left;
-  vertical-align: top}
-.ff-kv th {width: 170px; white-space: nowrap}
-.ff-tiles {display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .5em; margin: .3em 0}
-.ff-tile {border: 1px solid var(--border-color-primary); border-radius: 8px; padding: .5em .7em}
-.ff-tile-n {font-size: 1.5em; font-weight: 700}
-.ff-tile-l {font-weight: 600}
-mark.ff-q {background: rgba(22,163,74,.25); color: inherit; border-radius: 4px; padding: 0 2px}
-mark.ff-h {background: rgba(59,130,246,.25); color: inherit; border-radius: 4px; padding: 0 2px}
-.ff-badge {display: inline-block; font-size: .72em; font-family: system-ui, sans-serif; padding: 0 .45em; margin: 0 .3em;
-  border-radius: 999px; vertical-align: middle; line-height: 1.6; white-space: nowrap; border: 1px solid}
-.v-CORRECT {background: rgba(22,163,74,.15); border-color: #16a34a}
-.v-FALSE {background: rgba(220,38,38,.15); border-color: #dc2626}
-.v-NOT_SURE {background: rgba(217,119,6,.15); border-color: #d97706}
-.v-UNCHECKED {background: rgba(120,120,120,.15); border-color: #888}
-.ff-legend {margin-bottom: .4em; font-size: .9em}
-.ff-player {position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 8px; overflow: hidden; background: #000}
+.ff-dim {opacity: .7; font-size: .86em}
+.ff-summary-line {margin-top: .5rem}
+.ff-ok-txt {color: #059669; font-weight: 600}
+.ff-preview-meta {font-size: .9rem; padding: .45rem .75rem; border-radius: 8px;
+  background: rgba(100, 116, 139, .08); border: 1px solid var(--border-color-primary)}
+
+/* Notes & status banners */
+.ff-note {padding: .65em .9em; border-radius: 10px; margin: .4em 0; border-left: 3.5px solid; line-height: 1.5;
+  font-size: .92em}
+.ff-note pre {white-space: pre-wrap; max-height: 300px; overflow: auto; font-size: .84em}
+.ff-info {border-color: #0ea5e9; background: rgba(14, 165, 233, .08)}
+.ff-ok {border-color: #10b981; background: rgba(16, 185, 129, .10)}
+.ff-warn {border-color: #f59e0b; background: rgba(245, 158, 11, .11)}
+.ff-bad {border-color: #ef4444; background: rgba(239, 68, 68, .10)}
+tr.ff-ok td {background: rgba(16, 185, 129, .09)}
+tr.ff-warn td {background: rgba(245, 158, 11, .11)}
+tr.ff-bad td {background: rgba(239, 68, 68, .10)}
+
+/* Tables */
+.ff-table {border-collapse: separate; border-spacing: 0; width: 100%; margin: .45em 0; font-size: .92em;
+  border: 1px solid var(--border-color-primary); border-radius: 10px; overflow: hidden}
+.ff-table th, .ff-table td {border-bottom: 1px solid var(--border-color-primary); padding: .5em .75em;
+  text-align: left; vertical-align: top}
+.ff-table tr:last-child th, .ff-table tr:last-child td {border-bottom: none}
+.ff-table th {background: rgba(100, 116, 139, .07); font-weight: 600}
+.ff-kv th {width: 175px; white-space: nowrap}
+
+/* KPI stat tiles */
+.ff-tiles {display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: .6rem; margin: .2rem 0 .5rem}
+.ff-tile {border: 1px solid var(--border-color-primary); border-radius: 11px; padding: .65rem .85rem;
+  background: var(--block-background-fill); transition: border-color .15s ease}
+.ff-tile-primary {border-color: rgba(16, 185, 129, .55); background: rgba(16, 185, 129, .08)}
+.ff-tile-n {font-size: 1.55em; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums; margin: .1rem 0}
+.ff-tile-primary .ff-tile-n {color: #059669}
+.ff-tile-l {font-size: .8rem; font-weight: 600; opacity: .82}
+
+/* Quotes, badges, players */
+mark.ff-q {background: rgba(16, 185, 129, .22); color: inherit; border-radius: 4px; padding: 0 3px}
+mark.ff-h {background: rgba(59, 130, 246, .22); color: inherit; border-radius: 4px; padding: 0 3px}
+.ff-badge {display: inline-block; font-size: .72em; font-family: system-ui, sans-serif; padding: .05em .5em; margin: 0 .25em;
+  border-radius: 999px; vertical-align: middle; line-height: 1.6; white-space: nowrap; border: 1px solid; font-weight: 600}
+.v-CORRECT {background: rgba(16, 185, 129, .14); border-color: #10b981}
+.v-FALSE {background: rgba(239, 68, 68, .14); border-color: #ef4444}
+.v-NOT_SURE {background: rgba(245, 158, 11, .14); border-color: #f59e0b}
+.v-UNCHECKED {background: rgba(120, 120, 120, .14); border-color: #888}
+.ff-legend {margin-bottom: .5em; font-size: .88em}
+.ff-player {position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 10px; overflow: hidden; background: #000}
 .ff-player iframe {position: absolute; inset: 0; width: 100%; height: 100%; border: 0}
 .ff-audio audio {width: 100%; margin-top: .3em}
-.ff-empty {aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; border-radius: 8px;
-  border: 1px dashed var(--border-color-primary); opacity: .7}
-.ff-bar {height: 16px; border-radius: 8px; background: rgba(120,120,120,.2); overflow: hidden; margin: .5em 0}
-.ff-bar div {height: 100%; background: #16a34a}
-.ff-card {border: 1px solid var(--border-color-primary); border-radius: 8px; padding: .5em .8em; margin: .4em 0}
-.ff-list li {margin: .25em 0}
+.ff-empty {aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; border-radius: 10px;
+  border: 1px dashed var(--border-color-primary); opacity: .65}
+.ff-bar {height: 14px; border-radius: 999px; background: rgba(100, 116, 139, .18); overflow: hidden; margin: .5em 0}
+.ff-bar div {height: 100%; background: linear-gradient(90deg, #10b981, #0d9488); border-radius: 999px}
+.ff-card {border: 1px solid var(--border-color-primary); border-radius: 10px; padding: .7em .95em; margin: .45em 0;
+  background: var(--block-background-fill)}
+.ff-list li {margin: .3em 0}
 .ff-list .ff-rtl {display: inline}
 table td, table th {unicode-bidi: plaintext}
 .gradio-container table td, .gradio-container table th, .gradio-container .cell-wrap,
@@ -1320,268 +1469,343 @@ def _cols(*names) -> pd.DataFrame:
     return pd.DataFrame(columns=list(names))
 
 
+def _sec(title: str):
+    return gr.HTML(f"<div class='ff-sec-label'>{esc(title)}</div>")
+
+
 def build() -> gr.Blocks:
     s = config.load()
     with gr.Blocks(title="Fatwa Farm") as demo:
-        gr.Markdown("# Fatwa Farm\nYouTube playlist or archive.org → Tadqeeq on Kaggle → a Daleel dataset. "
-                    "Everything here runs on this machine; long jobs run on Kaggle.")
+        gr.HTML(
+            "<div class='ff-hero'>"
+            "<div><div class='ff-hero-title'>Fatwa Farm</div>"
+            "<div class='ff-hero-sub'>Inspect sources, filter & clean titles, launch Kaggle runs, and review datasets for Daleel</div></div>"
+            "<div class='ff-hero-pill'>YouTube / archive.org → Tadqeeq (Kaggle) → Daleel</div>"
+            "</div>"
+        )
         with gr.Tabs() as tabs:
             # ---------------------------------------------------------------- 1. Datasets
             with gr.Tab("Datasets", id="datasets"):
-                gr.Markdown("Every Hugging Face dataset tagged `daleel-fatwas`: Daleel loads all of them.")
-                with gr.Row():
+                with gr.Row(elem_classes=["ff-align-center"]):
+                    gr.Markdown("Hugging Face datasets tagged `daleel-fatwas` — Daleel loads all of them.")
                     ds_refresh = gr.Button("↻ Refresh", size="sm", scale=0)
-                ds_table = gr.Dataframe(_cols("dataset", "scholar", "mode", "videos done", "runs", "playlists", "last update",
-                                                  "visibility", "size MB"),
-                                         label="Datasets (click a row to open it)", interactive=False, wrap=True)
-                ds_pick = gr.Dropdown(label="Dataset", choices=[], info="Or click a row above.")
-                ds_md = gr.Markdown()
-                ds_runs = gr.Dataframe(_cols("run_id", "source", "playlist", "positions", "mode", "done", "left_for_next_run",
-                                              "wall_min", "note", "finished"), label="Runs of this dataset",
-                                       column_widths=["17%", "7%", "14%", "7%", "6%", "6%", "8%", "6%", "16%", "13%"],
-                                       interactive=False, wrap=True)
-                with gr.Row():
-                    ds_run = gr.Dropdown(label="Run", choices=[], scale=3,
-                                         info="Quality numbers and samples of one run")
-                    ds_quality_btn = gr.Button("Show quality", scale=1)
-                ds_quality_md = gr.Markdown()
-                ds_quality = gr.Dataframe(_cols("type", "total", "CORRECT", "FALSE", "NOT_SURE", "UNCHECKED"), label="Quotes found, by type, with Laya's verdicts", interactive=False)
-                ds_samples = gr.HTML()
-                with gr.Accordion("Make private / public", open=False):
+                ds_table = gr.Dataframe(
+                    _cols("dataset", "scholar", "mode", "videos done", "runs", "playlists", "last update",
+                          "visibility", "size MB"),
+                    label="Datasets (click a row to inspect)", interactive=False, wrap=True, max_height=280)
+                with gr.Group(elem_classes=["ff-card-box"]):
+                    _sec("Selected dataset")
+                    ds_pick = gr.Dropdown(label="Dataset", choices=[], info="Or click a row above.")
+                    ds_md = gr.Markdown()
+                    ds_runs = gr.Dataframe(
+                        _cols("run_id", "source", "playlist", "positions", "mode", "done", "left_for_next_run",
+                              "wall_min", "note", "finished"),
+                        label="Runs",
+                        column_widths=["17%", "7%", "14%", "7%", "6%", "6%", "8%", "6%", "16%", "13%"],
+                        interactive=False, wrap=True, max_height=260)
+                    with gr.Row(elem_classes=["ff-align-end"]):
+                        ds_run = gr.Dropdown(label="Inspect run quality", choices=[], scale=4)
+                        ds_quality_btn = gr.Button("Show quality", variant="primary", scale=1)
+                    ds_quality_md = gr.Markdown()
+                    ds_quality = gr.Dataframe(
+                        _cols("type", "total", "CORRECT", "FALSE", "NOT_SURE", "UNCHECKED"),
+                        label="Quotes found by type (Laya verdicts)", interactive=False)
+                    ds_samples = gr.HTML()
+                with gr.Accordion("Create a new dataset", open=False):
+                    gr.Markdown("Optional: picking *➕ new dataset…* in **New run** creates one automatically too.")
                     with gr.Row():
-                        ds_vis = gr.Radio(["private", "public"], label="Visibility", scale=2)
-                        ds_vis_ok = gr.Checkbox(label="Yes, make it public (anyone can download it)", scale=2)
-                        ds_vis_btn = gr.Button("Apply", scale=1)
-                    ds_vis_msg = gr.HTML()
-                with gr.Accordion("Delete a run", open=False):
-                    gr.Markdown("Removes the run's folder and its entry in dataset.json. Daleel drops its rows at "
-                                "the next sync. **Type the run id to confirm.**")
-                    with gr.Row():
-                        ds_del_typed = gr.Textbox(label="Type the run id of the run picked above", scale=3)
-                        ds_del_btn = gr.Button("Delete run", variant="stop", scale=1)
-                    ds_del_msg = gr.HTML()
-                with gr.Accordion("Create a dataset", open=False):
-                    gr.Markdown("Optional: a run with a new dataset name creates it too.")
-                    with gr.Row():
-                        cr_name = gr.Textbox(label="Name", placeholder="albani-lectures",
+                        cr_name = gr.Textbox(label="Name", placeholder="aziz-anazi-youtube-fatwas",
                                              info="letters, digits, - _ .")
-                        cr_scholar = gr.Textbox(label="Scholar", placeholder="Muhammad Nasir al-Din al-Albani (YouTube)",
+                        cr_scholar = gr.Textbox(label="Scholar", placeholder="Aziz Farhan Al-Anazi (YouTube)",
                                                 info="Daleel shows this as the source")
                     with gr.Row():
-                        cr_mode = gr.Radio(["fatwa", "lecture", "auto"], value="auto", label="Mode",
-                                           info="fatwa: 1 video = 1 fatwa · lecture: every video sliced · "
-                                                "auto: long videos sliced")
-                        cr_thr = gr.Number(value=s["threshold_min"], label="Threshold (min)",
-                                           info="longer = lecture")
+                        cr_mode = gr.Radio(["fatwa", "lecture", "auto"], value="auto", label="Mode")
+                        cr_thr = gr.Number(value=s["threshold_min"], label="Threshold (min)")
                         cr_slice = gr.Number(value=s["slice_min"], label="Slice (min)")
                         cr_overlap = gr.Number(value=s["overlap_s"], label="Overlap (s)")
                         cr_private = gr.Checkbox(value=True, label="Private")
                     cr_btn = gr.Button("Create dataset", variant="primary")
                     cr_msg = gr.HTML()
+                with gr.Accordion("Visibility & danger zone", open=False):
+                    with gr.Row(elem_classes=["ff-align-end"]):
+                        ds_vis = gr.Radio(["private", "public"], label="Visibility", scale=2)
+                        ds_vis_ok = gr.Checkbox(label="Yes, make it public (anyone can download)", scale=2)
+                        ds_vis_btn = gr.Button("Apply visibility", scale=1)
+                    ds_vis_msg = gr.HTML()
+                    gr.Markdown("---\n**Delete a run** — removes the run folder and its `dataset.json` entry. "
+                                "Type the run id below to confirm.")
+                    with gr.Row(elem_classes=["ff-align-end"]):
+                        ds_del_typed = gr.Textbox(label="Type the exact run id selected above", scale=3)
+                        ds_del_btn = gr.Button("Delete run", variant="stop", scale=1)
+                    ds_del_msg = gr.HTML()
 
             # ---------------------------------------------------------------- 2. New run
             with gr.Tab("New run", id="newrun"):
                 pl_state = gr.State(None)
                 an_state = gr.State(None)
                 est_state = gr.State(None)
-                with gr.Row():
-                    nr_url = gr.Textbox(label="Playlist, channel or archive.org URL", scale=5,
-                                        placeholder="https://www.youtube.com/playlist?list=…  ·  "
-                                                    "https://archive.org/details/<item or collection>  ·  "
-                                                    "https://archive.org/search?query=…")
-                    nr_refresh = gr.Checkbox(label="Fetch again", value=False, scale=1,
-                                             info="ignore the cached list")
-                    nr_fetch = gr.Button("Fetch", variant="primary", scale=1)
-                nr_head = gr.Markdown("Paste a URL and press **Fetch**.")
+
+                # Step 1: Source bar
+                with gr.Group(elem_classes=["ff-card-box"]):
+                    _sec("1 · Source")
+                    with gr.Row(elem_classes=["ff-align-end"]):
+                        nr_url = gr.Textbox(
+                            label="YouTube playlist / channel or archive.org URL", scale=6,
+                            placeholder="https://www.youtube.com/playlist?list=…  ·  https://archive.org/details/<item>")
+                        nr_refresh = gr.Checkbox(label="Fetch again", value=False, scale=1)
+                        nr_fetch = gr.Button("Fetch", variant="primary", scale=1)
+                    nr_head = gr.Markdown("Paste a URL and press **Fetch**.")
                 with gr.Accordion("archive.org: groups (ZIPs / folders)", open=True, visible=False) as nr_arch:
-                    with gr.Row():
+                    with gr.Row(elem_classes=["ff-align-end"]):
                         nr_groups = gr.Dropdown([], value=[], multiselect=True, allow_custom_value=True, scale=4,
                                                 label="GROUPS (empty = all)",
-                                                info="only these ZIPs / folders; START/END then count inside them")
+                                                info="positions START/END count inside chosen groups")
                         nr_incvid = gr.Checkbox(value=False, scale=1, label="INCLUDE_VIDEO",
-                                                info="also video files that have no audio copy (lists again)")
+                                                info="include video-only files (re-lists)")
                     nr_groups_df = gr.Dataframe(EMPTY_GROUPS, label="Groups (durations estimated from file sizes)",
                                                 column_widths=["58%", "14%", "14%", "14%"], interactive=False,
-                                                wrap=True, max_height=260)
+                                                wrap=True, max_height=240)
+
+                # Step 2: Configure (left) & Live Preview (right)
                 with gr.Row():
-                    with gr.Column(scale=1):
-                        nr_dataset = gr.Dropdown(label="Dataset", choices=[],
-                                                 info="where the results go; “new dataset…” creates one")
-                        nr_new_name = gr.Textbox(label="New dataset name", visible=False, placeholder="albani-lectures")
-                        nr_new_scholar = gr.Textbox(label="Scholar (new dataset)", visible=False,
-                                                    placeholder="Muhammad Nasir al-Din al-Albani (YouTube)")
-                        with gr.Row():
-                            nr_start = gr.Number(value=0, precision=0, label="START", info="1-based; 0 = first")
-                            nr_end = gr.Number(value=0, precision=0, label="END", info="inclusive; 0 = last")
-                        nr_mode = gr.Radio(["fatwa", "lecture", "auto"], value=s["default_mode"], label="MODE",
-                                           info="fatwa: long videos skipped · lecture: all sliced · auto: long sliced")
-                        with gr.Row():
-                            nr_thr = gr.Number(value=s["threshold_min"], label="THRESHOLD_MIN",
-                                               info="longer = lecture")
-                            nr_slice = gr.Dropdown(SLICE_CHOICES, value=f"{s['slice_min']:g}", label="SLICE_MIN",
-                                                   allow_custom_value=True, info="minutes; type another value")
-                            nr_overlap = gr.Number(value=s["overlap_s"], label="OVERLAP_S",
-                                                   info="seconds shared by neighbours")
-                        nr_strip = gr.Textbox(label="TITLE_STRIP (optional regex)",
-                                              placeholder=r"\s*-\s*سلسلة الهدى والنور.*$",
-                                              info="removed from every title; see the preview")
-                        with gr.Accordion("Advanced", open=False):
+                    with gr.Column(scale=5):
+                        with gr.Group(elem_classes=["ff-card-box"]):
+                            _sec("2 · Destination")
+                            nr_dataset = gr.Dropdown(label="Dataset", choices=[],
+                                                     info="Pick an existing dataset or “➕ new dataset…”")
+                            with gr.Row():
+                                nr_new_name = gr.Textbox(label="New dataset name", visible=False,
+                                                         placeholder="aziz-anazi-youtube-fatwas")
+                                nr_new_scholar = gr.Textbox(label="Scholar (Daleel source)", visible=False,
+                                                            placeholder="Aziz Farhan Al-Anazi (YouTube)")
+
+                        with gr.Group(elem_classes=["ff-card-box"]):
+                            _sec("3 · Filter videos")
+                            with gr.Row():
+                                nr_min_min = gr.Number(value=0, label="Min duration (min)",
+                                                       info="e.g. 1 (0 = no min)")
+                                nr_max_min = gr.Number(value=0, label="Max duration (min)",
+                                                       info="e.g. 3 (0 = no max)")
+                            with gr.Row():
+                                nr_start = gr.Number(value=0, precision=0, label="Start position",
+                                                     info="1-based (0 = first)")
+                                nr_end = gr.Number(value=0, precision=0, label="End position",
+                                                   info="inclusive (0 = last)")
+
+                        with gr.Group(elem_classes=["ff-card-box"]):
+                            _sec("4 · Mode & slicing")
+                            nr_mode = gr.Radio(["fatwa", "lecture", "auto"], value=s["default_mode"], label="MODE",
+                                               info="fatwa: skip long · lecture: slice all · auto: slice long only")
+                            with gr.Row():
+                                nr_thr = gr.Number(value=s["threshold_min"], label="Threshold (min)",
+                                                   info="longer = lecture")
+                                nr_slice = gr.Dropdown(SLICE_CHOICES, value=f"{s['slice_min']:g}", label="Slice (min)",
+                                                       allow_custom_value=True, info="passage length")
+                                nr_overlap = gr.Number(value=s["overlap_s"], label="Overlap (s)",
+                                                       info="shared edge")
+
+                        with gr.Group(elem_classes=["ff-card-box"]):
+                            _sec("5 · Title cleaning")
+                            nr_phrases = gr.Textbox(
+                                label="Phrases to strip (one per line)", lines=3, elem_classes=["ff-bidi"],
+                                placeholder="الشيخ عزيز فرحان العنزي\nSheikh Aziz Farhan Al-Anazi",
+                                info="Plain text, one phrase per line — adjacent -, _, | are cleaned automatically")
+                            with gr.Row(elem_classes=["ff-align-end"]):
+                                nr_strip = gr.Textbox(
+                                    label="Extra regex (optional)", scale=4, elem_classes=["ff-bidi"],
+                                    placeholder=r"\s*-\s*سلسلة الهدى والنور.*$")
+                                nr_apply_btn = gr.Button("Update preview", size="sm", scale=1)
+
+                        with gr.Accordion("Kaggle & performance settings", open=False):
                             with gr.Row():
                                 nr_limit = gr.Number(value=0, precision=0, label="LIMIT",
                                                      info="0 = all; e.g. 40 for a trial")
                                 nr_budget = gr.Number(value=10.0, label="BUDGET_H",
-                                                      info="no new downloads after this")
+                                                      info="stop starting downloads after")
                             with gr.Row():
                                 nr_dl = gr.Number(value=8, precision=0, label="DOWNLOAD_WORKERS",
-                                                  info="YouTube only (archive.org: 6)")
+                                                  info="YouTube only (archive: 6)")
                                 nr_asr = gr.Number(value=2, precision=0, label="ASR_PER_GPU")
                                 nr_cons = gr.Number(value=2, precision=0, label="CONSUMERS_PER_SERVER")
-                            nr_live = gr.Checkbox(value=True, label="LIVE (upload progress for the Runs tab)")
-                    with gr.Column(scale=2):
-                        nr_counts = gr.HTML()
-                        nr_hist = gr.BarPlot(EMPTY_HIST, x="bin", y="videos", label="Length of the new videos",
-                                             sort=[b[2] for b in playlist.HIST_BINS], height=220)
-                        nr_fits = gr.HTML()
-                        nr_long = gr.Dataframe(_cols("position", "id", "title", "minutes", "slices"), label="Long videos (with the number of slices each)",
-                                               interactive=False, wrap=True, max_height=260)
-                        nr_titles = gr.Dataframe(_cols("position", "raw", "cleaned"), column_widths=["12%", "44%", "44%"], label="Title cleaning preview (raw → cleaned)", interactive=False,
-                                                 wrap=True, max_height=300)
-                gr.Markdown("### Estimate")
-                nr_est = gr.HTML()
-                gr.Markdown("### Start the run")
-                with gr.Row():
-                    with gr.Column():
-                        gr.Markdown("**1 · Copy settings cell** (recommended): paste it over the first cell of your "
-                                    "Kaggle notebook, then *Save Version → Save & Run All*.")
-                        nr_cell_btn = gr.Button("Copy settings cell", variant="primary")
-                    with gr.Column():
-                        gr.Markdown("**2 · Download full notebook**: import it on Kaggle (File → Import notebook).")
-                        nr_nb_btn = gr.Button("Download full notebook")
-                        nr_nb_file = gr.File(label="Notebook", interactive=False, visible=False)
-                    with gr.Column():
-                        gr.Markdown("**3 · Launch on Kaggle** directly from here.")
-                        nr_launch_ok = gr.Checkbox(label="The kernel has the HF_TOKEN secret attached (see below)")
-                        nr_launch = gr.Button("Launch on Kaggle", variant="stop", interactive=False)
-                nr_cell = gr.Code(language="python", label="Settings cell (copy button at the top right)",
-                                  interactive=False, lines=12, visible=False)
-                nr_launch_msg = gr.HTML()
-                gr.Markdown(HELP_LAUNCH.format(kernel=s["kaggle_kernel"]))
+                            nr_live = gr.Checkbox(value=True, label="LIVE (upload progress snapshots for Runs tab)")
+
+                    with gr.Column(scale=7):
+                        nr_counts = gr.HTML("<div class='ff-note ff-info'>Fetch a playlist or archive.org URL to see counts, duration distribution, title preview, and Kaggle estimate.</div>")
+                        with gr.Tabs():
+                            with gr.Tab("Overview & Estimate"):
+                                nr_est = gr.HTML()
+                                nr_hist = gr.BarPlot(EMPTY_HIST, x="bin", y="videos",
+                                                     label="Duration distribution (matching new videos)",
+                                                     sort=[b[2] for b in playlist.HIST_BINS], height=230)
+                                nr_fits = gr.HTML()
+                            with gr.Tab("Title Cleaning Preview"):
+                                with gr.Row(elem_classes=["ff-align-end"]):
+                                    nr_preview_n = gr.Dropdown(PREVIEW_CHOICES, value="15", label="Rows to show", scale=1)
+                                    nr_preview_filter = gr.Dropdown(PREVIEW_FILTERS, value="All", label="Show", scale=1)
+                                    nr_preview_info = gr.HTML(
+                                        "<div class='ff-preview-meta'>Fetch a source to preview titles.</div>")
+                                nr_titles = gr.Dataframe(
+                                    _cols("position", "min", "raw", "cleaned"),
+                                    column_widths=["8%", "8%", "42%", "42%"],
+                                    label="Raw → Cleaned titles", interactive=False, wrap=True, max_height=540)
+                            with gr.Tab("Long Videos"):
+                                nr_long = gr.Dataframe(
+                                    _cols("position", "id", "title", "minutes", "slices"),
+                                    label="Videos longer than THRESHOLD_MIN", interactive=False, wrap=True,
+                                    max_height=460)
+
+                # Step 3: Start the run
+                with gr.Group(elem_classes=["ff-card-box"]):
+                    _sec("6 · Start the run on Kaggle")
+                    with gr.Row():
+                        with gr.Column():
+                            gr.Markdown("**Option 1 · Copy settings cell** *(recommended)*\nPaste into cell 1 of your Kaggle notebook, then *Save & Run All*.")
+                            nr_cell_btn = gr.Button("Generate settings cell", variant="primary")
+                        with gr.Column():
+                            gr.Markdown("**Option 2 · Download `.ipynb`**\nImport the full 2-cell notebook directly on Kaggle.")
+                            nr_nb_btn = gr.Button("Download full notebook")
+                            nr_nb_file = gr.File(label="Notebook", interactive=False, visible=False)
+                        with gr.Column():
+                            gr.Markdown("**Option 3 · Launch via Kaggle CLI**")
+                            nr_launch_ok = gr.Checkbox(label="Kernel has HF_TOKEN secret attached")
+                            nr_launch = gr.Button("Launch on Kaggle", variant="stop", interactive=False)
+                    nr_cell = gr.Code(language="python", label="Settings cell (use copy icon at top right)",
+                                      interactive=False, lines=14, visible=False)
+                    nr_launch_msg = gr.HTML()
+                    with gr.Accordion("Help: Kaggle launch & HF_TOKEN setup", open=False):
+                        gr.Markdown(HELP_LAUNCH.format(kernel=s["kaggle_kernel"]))
 
             # ---------------------------------------------------------------- 3. Runs
             with gr.Tab("Runs", id="runs") as runs_tab:
-                with gr.Row():
+                with gr.Row(elem_classes=["ff-align-center"]):
+                    gr.Markdown("Runs launched from here and runs published in your datasets.")
                     rn_refresh = gr.Button("↻ Refresh list", size="sm", scale=0)
-                rn_table = gr.Dataframe(_cols("where", "dataset", "run id", "started", "status", "done",
-                                              "left for next run", "note"),
-                                        column_widths=["10%", "16%", "20%", "11%", "8%", "6%", "8%", "21%"], label="Run history (launched here + found in the datasets)",
-                                        interactive=False, wrap=True, max_height=320)
-                with gr.Row():
-                    rn_pick = gr.Dropdown(label="Run", choices=[], scale=4)
-                    rn_check = gr.Button("Check progress", variant="primary", scale=1)
-                    rn_auto = gr.Checkbox(label="Auto-refresh every 60 s", scale=1)
-                rn_live = gr.HTML()
-                with gr.Row():
-                    rn_continue = gr.Button("Continue this run (prefill New run)")
-                    rn_output = gr.Button("Fetch output (Kaggle logs + files)")
-                rn_out = gr.HTML()
+                rn_table = gr.Dataframe(
+                    _cols("where", "dataset", "run id", "started", "status", "done", "left for next run", "note"),
+                    column_widths=["10%", "16%", "20%", "11%", "8%", "6%", "8%", "21%"],
+                    label="Run history", interactive=False, wrap=True, max_height=300)
+                with gr.Group(elem_classes=["ff-card-box"]):
+                    _sec("Inspect or continue a run")
+                    with gr.Row(elem_classes=["ff-align-end"]):
+                        rn_pick = gr.Dropdown(label="Run", choices=[], scale=4)
+                        rn_check = gr.Button("Check progress", variant="primary", scale=1)
+                        rn_auto = gr.Checkbox(label="Auto-refresh (60 s)", scale=1)
+                    rn_live = gr.HTML()
+                    with gr.Row():
+                        rn_continue = gr.Button("Continue this run (prefill New run)")
+                        rn_output = gr.Button("Fetch output (Kaggle logs + files)")
+                    rn_out = gr.HTML()
                 timer = gr.Timer(60, active=False)
 
             # ---------------------------------------------------------------- 4. Daleel
             with gr.Tab("Daleel", id="daleel") as daleel_tab:
                 dl_status = gr.HTML()
-                gr.Markdown("**What Daleel will load**, in its order. A link already loaded is skipped, so "
-                            "`new_rows` is what each folder really adds; `excluded` = hidden by the Review tab.")
-                with gr.Row():
-                    dl_refresh = gr.Button("↻ Refresh", size="sm", scale=0)
-                    dl_sync = gr.Button("Sync now", variant="primary", scale=0)
-                dl_table = gr.Dataframe(_cols("folder", "origin", "repo", "run", "rows", "new_rows", "source",
-                                              "embeddings", "excluded"), interactive=False,
-                                        column_widths=["27%", "6%", "17%", "15%", "6%", "7%", "10%", "6%", "6%"], wrap=True, max_height=320)
-                dl_sync_msg = gr.HTML()
-                gr.Markdown("### Test search\nThe first search loads Daleel's corpus and embedder "
-                            "(~30 s–2 min, ~3 GB RAM, on the CPU). Stop it when you are done.")
-                with gr.Row():
-                    dl_q = gr.Textbox(label="Question", rtl=True, scale=4, placeholder="ما حكم العقيقة؟")
-                    dl_ds = gr.Dropdown(label="Dataset", choices=[], scale=2)
-                    dl_k = gr.Slider(1, 30, value=8, step=1, label="Results", scale=1)
-                with gr.Row():
-                    dl_go = gr.Button("Search", variant="primary")
-                    dl_stop = gr.Button("Stop search model")
-                dl_results = gr.HTML()
+                with gr.Group(elem_classes=["ff-card-box"]):
+                    _sec("Loaded datasets")
+                    with gr.Row(elem_classes=["ff-align-center"]):
+                        gr.Markdown("Order Daleel loads datasets (`new_rows` excludes duplicate links; `excluded` = hidden in Review).")
+                        dl_refresh = gr.Button("↻ Refresh", size="sm", scale=0)
+                        dl_sync = gr.Button("Sync now", variant="primary", size="sm", scale=0)
+                    dl_table = gr.Dataframe(
+                        _cols("folder", "origin", "repo", "run", "rows", "new_rows", "source", "embeddings", "excluded"),
+                        interactive=False,
+                        column_widths=["27%", "6%", "17%", "15%", "6%", "7%", "10%", "6%", "6%"],
+                        wrap=True, max_height=300)
+                    dl_sync_msg = gr.HTML()
+                with gr.Group(elem_classes=["ff-card-box"]):
+                    _sec("Test search (first stage: embeddings, ~3 GB RAM on CPU)")
+                    with gr.Row(elem_classes=["ff-align-end"]):
+                        dl_q = gr.Textbox(label="Question", rtl=True, scale=4, placeholder="ما حكم العقيقة؟")
+                        dl_ds = gr.Dropdown(label="Dataset", choices=[], scale=2)
+                        dl_k = gr.Slider(1, 30, value=8, step=1, label="Results", scale=1)
+                    with gr.Row():
+                        dl_go = gr.Button("Search", variant="primary")
+                        dl_stop = gr.Button("Stop search model")
+                    dl_results = gr.HTML()
 
             # ---------------------------------------------------------------- 5. Review
             with gr.Tab("Review", id="review"):
                 rv_keys = gr.State([])
                 rv_cur = gr.State(None)
-                with gr.Row():
-                    rv_ds = gr.Dropdown(label="Dataset", choices=[], scale=2)
-                    rv_run = gr.Dropdown(label="Run", choices=[], scale=3)
-                    rv_load = gr.Button("Load", variant="primary", scale=1)
-                with gr.Row():
-                    rv_has = gr.Checkbox(label="Only with quotes")
-                    rv_type = gr.Dropdown([ANY, "QURAN", "HADITH"], value=ANY, label="Quote type")
-                    rv_verdict = gr.Dropdown([ANY, "CORRECT", "FALSE", "NOT_SURE", "UNCHECKED"], value=ANY,
-                                             label="Laya verdict")
-                    rv_mism = gr.Checkbox(label="Only title/answer mismatch")
-                    rv_sparse = gr.Checkbox(label="Only sparse (< 1 word/s)")
-                    rv_excl = gr.Dropdown(["Show all", "Only excluded", "Hide excluded"], value="Show all",
-                                          label="Excluded")
-                    rv_text = gr.Textbox(label="Text search", rtl=True, placeholder="كلمة أو رقم فيديو")
-                with gr.Row():
+                with gr.Group(elem_classes=["ff-card-box"]):
+                    _sec("Dataset & filters")
+                    with gr.Row(elem_classes=["ff-align-end"]):
+                        rv_ds = gr.Dropdown(label="Dataset", choices=[], scale=2)
+                        rv_run = gr.Dropdown(label="Run", choices=[], scale=3)
+                        rv_load = gr.Button("Load", variant="primary", scale=1)
+                    with gr.Row():
+                        rv_text = gr.Textbox(label="Search text / video id", rtl=True, scale=3,
+                                             placeholder="كلمة أو رقم فيديو")
+                        rv_type = gr.Dropdown([ANY, "QURAN", "HADITH"], value=ANY, label="Quote type", scale=1)
+                        rv_verdict = gr.Dropdown([ANY, "CORRECT", "FALSE", "NOT_SURE", "UNCHECKED"], value=ANY,
+                                                 label="Laya verdict", scale=1)
+                        rv_excl = gr.Dropdown(["Show all", "Only excluded", "Hide excluded"], value="Show all",
+                                              label="Excluded", scale=1)
+                    with gr.Row():
+                        rv_has = gr.Checkbox(label="Only with quotes")
+                        rv_mism = gr.Checkbox(label="Only title/answer mismatch")
+                        rv_sparse = gr.Checkbox(label="Only sparse (< 1 word/s)")
+                with gr.Row(elem_classes=["ff-align-center"]):
                     rv_prev = gr.Button("◀ Previous", size="sm", scale=0)
                     rv_page = gr.Number(value=1, precision=0, label="Page", scale=0, min_width=90)
                     rv_next = gr.Button("Next ▶", size="sm", scale=0)
                     rv_info = gr.Markdown()
-                rv_table = gr.Dataframe(_cols(*REVIEW_COLS), interactive=False,
-                                        column_widths=["44%", "8%", "8%", "8%", "7%", "7%", "9%", "9%"], wrap=True, max_height=420,
-                                        label="Fatwas / passages (click a row)")
+                rv_table = gr.Dataframe(
+                    _cols(*REVIEW_COLS), interactive=False,
+                    column_widths=["44%", "8%", "8%", "8%", "7%", "7%", "9%", "9%"], wrap=True, max_height=380,
+                    label="Fatwas / passages (click a row to inspect)")
                 with gr.Row():
                     with gr.Column(scale=3):
                         rv_head = gr.HTML()
                         rv_answer = gr.HTML()
                     with gr.Column(scale=2):
                         rv_player = gr.HTML(player_html(None))
-                        rv_reason = gr.Textbox(label="Reason (for excluding)", placeholder="wrong title / music / …")
-                        with gr.Row():
-                            rv_exclude = gr.Button("Exclude from Daleel", variant="stop")
-                            rv_include = gr.Button("Include again")
-                        rv_msg = gr.HTML()
-                rv_findings = gr.Dataframe(_cols("type", "ref", "verdict", "boundary", "at", "spoken"), label="Quotes (click one to play it)", interactive=False, wrap=True)
-                with gr.Accordion("Raw transcript (Whisper)", open=False):
+                        with gr.Group(elem_classes=["ff-card-box"]):
+                            rv_reason = gr.Textbox(label="Exclusion reason", placeholder="wrong title / music / …")
+                            with gr.Row():
+                                rv_exclude = gr.Button("Exclude from Daleel", variant="stop")
+                                rv_include = gr.Button("Include again")
+                            rv_msg = gr.HTML()
+                rv_findings = gr.Dataframe(
+                    _cols("type", "ref", "verdict", "boundary", "at", "spoken"),
+                    label="Detected quotes (click a row to jump in player)", interactive=False, wrap=True)
+                with gr.Accordion("Raw Whisper transcript", open=False):
                     rv_transcript = gr.Textbox(show_label=False, lines=8, rtl=True, interactive=False)
 
             # ---------------------------------------------------------------- 6. Settings
             with gr.Tab("Settings", id="settings") as settings_tab:
-                st_hf = gr.HTML()
-                with gr.Row():
-                    st_token = gr.Textbox(label="Hugging Face write token", type="password", scale=4,
-                                          placeholder="hf_…  (saved only in ~/.config/tadqeeq-platform/settings.json, "
-                                                      "mode 600)")
-                    st_token_btn = gr.Button("Save token", variant="primary", scale=1)
-                    st_token_clear = gr.Button("Remove token", scale=1)
-                st_kaggle = gr.HTML()
-                st_check = gr.Button("↻ Check accounts", size="sm")
-                gr.Markdown("### Settings")
-                vals = settings_values()
-                with gr.Row():
-                    st_daleel = gr.Textbox(vals[0], label="Daleel repo folder")
-                    st_daleel_url = gr.Textbox(vals[1], label="Daleel URL")
-                    st_device = gr.Radio(["cpu", "cuda"], value=vals[2], label="Search model device",
-                                         info="cuda needs ~1.2 GB GPU memory")
-                with gr.Row():
-                    st_kernel = gr.Textbox(vals[3], label="Kaggle kernel (user/slug) used by Launch")
-                    st_default_ds = gr.Textbox(vals[4], label="Default dataset")
-                with gr.Row():
-                    st_mode = gr.Radio(["fatwa", "lecture", "auto"], value=vals[5], label="Default mode")
-                    st_thr = gr.Number(vals[6], label="Default THRESHOLD_MIN")
-                    st_slice = gr.Number(vals[7], label="Default SLICE_MIN")
-                    st_overlap = gr.Number(vals[8], label="Default OVERLAP_S")
-                with gr.Row():
-                    st_weekly = gr.Number(vals[9], label="Weekly GPU hours", info="Kaggle's free quota")
-                    st_reset = gr.Dropdown(WEEKDAYS, value=vals[10], label="Quota resets on",
-                                           info="used when the Kaggle CLI does not answer")
-                st_save = gr.Button("Save settings", variant="primary")
-                st_msg = gr.HTML()
+                with gr.Group(elem_classes=["ff-card-box"]):
+                    _sec("Accounts & tokens")
+                    st_hf = gr.HTML()
+                    with gr.Row(elem_classes=["ff-align-end"]):
+                        st_token = gr.Textbox(
+                            label="Hugging Face write token", type="password", scale=4,
+                            placeholder="hf_… (saved in ~/.config/tadqeeq-platform/settings.json, mode 600)")
+                        st_token_btn = gr.Button("Save token", variant="primary", scale=1)
+                        st_token_clear = gr.Button("Remove", scale=1)
+                    st_kaggle = gr.HTML()
+                    st_check = gr.Button("↻ Check accounts", size="sm")
+                with gr.Group(elem_classes=["ff-card-box"]):
+                    _sec("Paths & defaults")
+                    vals = settings_values()
+                    with gr.Row():
+                        st_daleel = gr.Textbox(vals[0], label="Daleel repo folder")
+                        st_daleel_url = gr.Textbox(vals[1], label="Daleel URL")
+                        st_device = gr.Radio(["cpu", "cuda"], value=vals[2], label="Search model device",
+                                             info="cuda needs ~1.2 GB VRAM")
+                    with gr.Row():
+                        st_kernel = gr.Textbox(vals[3], label="Kaggle kernel (user/slug)")
+                        st_default_ds = gr.Textbox(vals[4], label="Default dataset")
+                    with gr.Row():
+                        st_mode = gr.Radio(["fatwa", "lecture", "auto"], value=vals[5], label="Default mode")
+                        st_thr = gr.Number(vals[6], label="Default THRESHOLD_MIN")
+                        st_slice = gr.Number(vals[7], label="Default SLICE_MIN")
+                        st_overlap = gr.Number(vals[8], label="Default OVERLAP_S")
+                    with gr.Row():
+                        st_weekly = gr.Number(vals[9], label="Weekly GPU hours", info="Kaggle free quota")
+                        st_reset = gr.Dropdown(WEEKDAYS, value=vals[10], label="Quota resets on")
+                    st_save = gr.Button("Save settings", variant="primary")
+                    st_msg = gr.HTML()
 
         # ============================================================ events
         # Datasets
@@ -1614,28 +1838,32 @@ def build() -> gr.Blocks:
 
         # New run
         form_inputs = [nr_url, nr_dataset, nr_new_name, nr_new_scholar, nr_start, nr_end, nr_mode, nr_thr, nr_slice,
-                       nr_overlap, nr_strip, nr_limit, nr_budget, nr_dl, nr_asr, nr_cons, nr_live, nr_groups, nr_incvid]
+                       nr_overlap, nr_strip, nr_limit, nr_budget, nr_dl, nr_asr, nr_cons, nr_live, nr_groups, nr_incvid,
+                       nr_min_min, nr_max_min, nr_phrases, nr_preview_n, nr_preview_filter]
         an_outputs = [nr_counts, nr_hist, nr_long, nr_fits, nr_titles, nr_est, an_state, est_state]
         an_kw = dict(fn=analyze_form, inputs=[pl_state, *form_inputs], outputs=an_outputs,
                      trigger_mode="always_last", concurrency_limit=1, concurrency_id="analyze",
                      show_progress="minimal")
+        pv_kw = dict(fn=preview_info_html, inputs=an_state, outputs=nr_preview_info, show_progress="hidden")
         fetch_kw = dict(fn=fetch_playlist, inputs=[nr_url, nr_refresh, nr_incvid, nr_groups],
                         outputs=[nr_head, pl_state, nr_arch, nr_groups, nr_groups_df], concurrency_limit=1,
                         concurrency_id="fetch")
-        nr_fetch.click(**fetch_kw).then(**an_kw)
-        nr_url.submit(**fetch_kw).then(**an_kw)
-        nr_incvid.input(**fetch_kw).then(**an_kw)          # video files change the listing: list again
-        nr_groups.input(**an_kw)
+        nr_fetch.click(**fetch_kw).then(**an_kw).then(**pv_kw)
+        nr_url.submit(**fetch_kw).then(**an_kw).then(**pv_kw)
+        nr_incvid.input(**fetch_kw).then(**an_kw).then(**pv_kw)     # video files change the listing: list again
+        nr_groups.input(**an_kw).then(**pv_kw)
+        nr_apply_btn.click(**an_kw).then(**pv_kw)
         nr_dataset.input(dataset_defaults, inputs=nr_dataset,
                          outputs=[nr_new_name, nr_new_scholar, nr_mode, nr_thr, nr_slice, nr_overlap])
         nr_dataset.change(lambda c: (gr.update(visible=c == NEW_DATASET), gr.update(visible=c == NEW_DATASET)),
                           inputs=nr_dataset, outputs=[nr_new_name, nr_new_scholar])
-        for comp in (nr_dataset, nr_mode, nr_slice, nr_live):
-            comp.change(**an_kw)
-        for comp in (nr_start, nr_end, nr_thr, nr_overlap, nr_strip, nr_new_name, nr_limit, nr_budget, nr_dl, nr_asr,
-                     nr_cons):
-            comp.blur(**an_kw)
-            comp.submit(**an_kw)
+        for comp in (nr_dataset, nr_mode, nr_slice, nr_live, nr_preview_n, nr_preview_filter):
+            comp.change(**an_kw).then(**pv_kw)
+        for comp in (nr_start, nr_end, nr_min_min, nr_max_min, nr_thr, nr_overlap, nr_strip, nr_new_name, nr_limit,
+                     nr_budget, nr_dl, nr_asr, nr_cons):
+            comp.blur(**an_kw).then(**pv_kw)
+            comp.submit(**an_kw).then(**pv_kw)
+        nr_phrases.blur(**an_kw).then(**pv_kw)
         nr_cell_btn.click(lambda *v: gr.Code(make_cell(*v), visible=True), inputs=form_inputs, outputs=nr_cell)
         nr_nb_btn.click(lambda *v: gr.File(make_notebook_file(*v), visible=True), inputs=form_inputs,
                         outputs=nr_nb_file)
@@ -1651,8 +1879,8 @@ def build() -> gr.Blocks:
         timer.tick(run_progress, inputs=rn_pick, outputs=rn_live, show_progress="hidden")
         rn_continue.click(continue_run, inputs=rn_pick,
                           outputs=[tabs, nr_url, nr_dataset, nr_start, nr_end, nr_mode, nr_thr, nr_slice, nr_overlap,
-                                   nr_strip, nr_limit, nr_groups, nr_incvid]
-                          ).then(**fetch_kw).then(**an_kw)
+                                   nr_strip, nr_limit, nr_groups, nr_incvid, nr_min_min, nr_max_min, nr_phrases]
+                          ).then(**fetch_kw).then(**an_kw).then(**pv_kw)
         rn_output.click(fetch_output, inputs=rn_pick, outputs=rn_out)
 
         # Daleel
@@ -1701,7 +1929,8 @@ def main() -> None:
     demo.queue(default_concurrency_limit=4)
     demo.launch(server_name=os.environ.get("GRADIO_SERVER_NAME", "127.0.0.1"),
                 server_port=int(os.environ.get("GRADIO_SERVER_PORT", "7870")),
-                theme=gr.themes.Soft(), css=CSS, show_error=True, inbrowser=False)
+                theme=THEME, css=CSS, show_error=True, inbrowser=False,
+                allowed_paths=[str(config.cache_dir("notebooks"))])
 
 
 if __name__ == "__main__":

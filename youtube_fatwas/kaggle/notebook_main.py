@@ -67,6 +67,8 @@ def settings_from(g: dict) -> dict:
     s["SOURCE_URL"] = str(s["SOURCE_URL"] or "").strip()
     if isinstance(s["GROUPS"], str):
         s["GROUPS"] = [x.strip() for x in s["GROUPS"].split("|") if x.strip()]
+    if isinstance(s["TITLE_STRIP_PHRASES"], str):
+        s["TITLE_STRIP_PHRASES"] = [x.strip() for x in s["TITLE_STRIP_PHRASES"].splitlines() if x.strip()]
     s["ACTION"] = str(s["ACTION"] or "farm").strip().lower()
     s["MODE"] = str(s["MODE"] or "").strip().lower()
     if s["ACTION"] not in ("farm", "reslice"):
@@ -81,11 +83,19 @@ def settings_from(g: dict) -> dict:
         errors.append("SOURCE_URL is empty")
     if not isinstance(s["GROUPS"], (list, tuple)) or not all(isinstance(x, str) for x in s["GROUPS"]):
         errors.append('GROUPS must be a list of names, e.g. ["أحكام الصيام"] (or [] for all)')
+    if not isinstance(s["TITLE_STRIP_PHRASES"], (list, tuple)) or not all(isinstance(x, str) for x in s["TITLE_STRIP_PHRASES"]):
+        errors.append('TITLE_STRIP_PHRASES must be a list of strings (or [] for none)')
     if s["RUN_ID"] and not re.fullmatch(r"[\w.-]+", str(s["RUN_ID"])):
         errors.append("RUN_ID: letters, digits, - _ . only")
     for k in ("START", "END", "LIMIT", "DOWNLOAD_WORKERS", "ASR_PER_GPU", "CONSUMERS_PER_SERVER"):
         if not isinstance(s[k], int) or s[k] < 0:
             errors.append(f"{k} must be a whole number >= 0")
+    for k in ("MIN_MINUTES", "MAX_MINUTES"):
+        if not isinstance(s[k], (int, float)) or isinstance(s[k], bool) or s[k] < 0:
+            errors.append(f"{k} must be a number >= 0")
+    if (isinstance(s["MIN_MINUTES"], (int, float)) and isinstance(s["MAX_MINUTES"], (int, float))
+            and s["MIN_MINUTES"] > 0 and s["MAX_MINUTES"] > 0 and s["MIN_MINUTES"] > s["MAX_MINUTES"]):
+        errors.append("MIN_MINUTES cannot be greater than MAX_MINUTES")
     if errors:
         raise SystemExit("Settings: " + "; ".join(errors))
     return s
@@ -302,10 +312,16 @@ class Pipeline:
     def farm_args(self, mode: str, lec: dict, cookies: str) -> str:
         s = self.s
         budget = s["BUDGET_H"] - (time.time() - self.t0) / 3600
+        min_min = float(s.get("MIN_MINUTES") or 0)
+        max_caps = [x for x in (lec["threshold_min"] if mode == "fatwa" else 0, float(s.get("MAX_MINUTES") or 0)) if x > 0]
+        max_min = min(max_caps) if max_caps else 0
+        strip = _load("fatwa_farm").compile_title_strip(s.get("TITLE_STRIP_PHRASES"), s.get("TITLE_STRIP") or "") \
+            if s.get("TITLE_STRIP_PHRASES") else (s.get("TITLE_STRIP") or "")
         args = (f"--work {q(self.work)} --source-url {q(s['SOURCE_URL'])} --start {s['START']} --end {s['END']} "
                 f"--skip-ids {q(self.work / 'skip_ids.txt')} --skip-keys {q(self.work / 'skip_keys.txt')} "
-                f"--title-strip {q(s['TITLE_STRIP'])} "
-                f"--max-minutes {lec['threshold_min'] if mode == 'fatwa' else 0:g} "
+                f"--title-strip {q(strip)} "
+                + (f"--min-minutes {min_min:g} " if min_min > 0 else "")
+                + f"--max-minutes {max_min:g} "
                 f"--gpus {self.gpu_ids} --asr-per-gpu {s['ASR_PER_GPU']} --asr-compute {self.asr_compute} "
                 f"--download-workers {s['DOWNLOAD_WORKERS']} --consumers-per-server {s['CONSUMERS_PER_SERVER']} "
                 f"--budget-h {budget:.2f} --node {q(self.node)} --limit {s['LIMIT']}")

@@ -48,7 +48,8 @@ def form_vals(**kw):
     base = {"url": DURUS_URL, "dataset": "u/fz", "new_name": "", "new_scholar": "", "start": 0, "end": 0,
             "mode": "auto", "threshold_min": 20, "slice_min": "3", "overlap_s": 20, "title_strip": "", "limit": 0,
             "budget_h": 10, "download_workers": 8, "asr_per_gpu": 2, "consumers": 2, "live": True,
-            "groups": [], "include_video": False}
+            "groups": [], "include_video": False, "min_min": 0, "max_min": 0, "title_phrases": "",
+            "preview_n": "15", "preview_filter": "All"}
     base.update(kw)
     return [base[k] for k in app.FORM_KEYS]
 

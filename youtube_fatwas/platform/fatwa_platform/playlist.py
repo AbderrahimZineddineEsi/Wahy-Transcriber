@@ -178,10 +178,16 @@ def fits(slice_min: float) -> dict | None:
     return sl.fits(slice_min) if sl is not None else None
 
 
+def compile_title_strip(phrases: list[str] | str | None = None, regex: str = "") -> str:
+    """Compile plain strip phrases + optional regex using fatwa_farm.compile_title_strip."""
+    return config.kaggle_module("fatwa_farm").compile_title_strip(phrases, regex)
+
+
 def analyze(pl: dict, start: int = 0, end: int = 0, dataset_repo: str | None = None, mode: str = "auto",
             threshold_min: float = 20, slice_min: float = 3, overlap_s: float = 20, title_strip: str = "",
             done_by_dataset: dict[str, list[str]] | None = None, preview: int = 15, groups: list[str] | None = None,
-            done_keys=None) -> dict:
+            done_keys=None, min_min: float = 0, max_min: float = 0,
+            title_phrases: list[str] | str | None = None, preview_filter: str = "all") -> dict:
     """What a run over positions start..end would do. Returns a dict:
 
     source      "youtube" | "archive"
@@ -214,13 +220,18 @@ def analyze(pl: dict, start: int = 0, end: int = 0, dataset_repo: str | None = N
     if done_keys is None:
         done_keys = hub.done_keys(dataset_repo) if dataset_repo else ()
     keys = done_keys if isinstance(done_keys, S.KeySet) else S.KeySet(done_keys)
-    key_of = title_keys(pl, entries, title_strip)
+    eff_strip = compile_title_strip(title_phrases, title_strip) if title_phrases else (title_strip or "")
+    key_of = title_keys(pl, entries, eff_strip)
     shared = {k for k, n in Counter(key_of.values()).items() if n > 1}
     clean = config.kaggle_module("fatwa_farm").clean_title
     thr = 60.0 * threshold_min
+    min_s = 60.0 * max(0.0, float(min_min or 0))
+    max_s = 60.0 * max(0.0, float(max_min or 0))
     c = {"playlist_videos": n_all, "in_range": len(rng), "unavailable": 0, "already_here": 0, "already_by_title": 0,
-         "in_other_datasets": 0, "new": 0, "short": 0, "long": 0, "long_skipped": 0, "sliced": 0, "passages": 0,
-         "rows_to_daleel": 0, "shared_titles": 0, "estimated": 0}
+         "in_other_datasets": 0, "filtered_short": 0, "filtered_long": 0, "filtered_duration": 0,
+         "new": 0, "short": 0, "long": 0, "long_skipped": 0, "sliced": 0, "passages": 0,
+         "rows_to_daleel": 0, "shared_titles": 0, "estimated": 0,
+         "titles_total": 0, "titles_changed": 0, "titles_matched": 0, "titles_shown": 0}
     new, long_rows, other_names = [], [], set()
     for pos, x in rng:
         if not x.get("title"):
@@ -239,7 +250,15 @@ def analyze(pl: dict, start: int = 0, end: int = 0, dataset_repo: str | None = N
             c["in_other_datasets"] += 1
             other_names |= set(where)
             continue
+        d = float(x.get("duration") or 0)
+        if min_s > 0 and d < min_s:
+            c["filtered_short"] += 1
+            continue
+        if max_s > 0 and d > max_s:
+            c["filtered_long"] += 1
+            continue
         new.append((pos, x))
+    c["filtered_duration"] = c["filtered_short"] + c["filtered_long"]
     durs = []
     for pos, x in new:
         d = float(x.get("duration") or 0)
@@ -276,8 +295,21 @@ def analyze(pl: dict, start: int = 0, end: int = 0, dataset_repo: str | None = N
     run_b = [int(x.get("bytes") or 0) for _, x in run_list]
     hist = [{"bin": label, "videos": sum(1 for d in run_d if lo * 60 <= d < hi * 60)} for lo, hi, label in HIST_BINS]
     srt = sorted(run_d)
-    titles = [{"position": pos, "raw": x["title"], "cleaned": clean(x["title"], title_strip)}
-              for pos, x in run_list[:preview]]
+    all_titles = [{"position": pos, "min": round(float(x.get("duration") or 0) / 60, 2),
+                   "raw": x["title"], "cleaned": clean(x["title"], eff_strip)}
+                  for pos, x in run_list]
+    c["titles_total"] = len(all_titles)
+    c["titles_changed"] = sum(1 for r in all_titles if r["cleaned"] != r["raw"])
+    pf = (preview_filter or "all").lower()
+    if pf == "changed":
+        shown_titles = [r for r in all_titles if r["cleaned"] != r["raw"]]
+    elif pf == "unchanged":
+        shown_titles = [r for r in all_titles if r["cleaned"] == r["raw"]]
+    else:
+        shown_titles = all_titles
+    c["titles_matched"] = len(shown_titles)
+    titles = shown_titles[:preview] if (preview and preview > 0) else shown_titles
+    c["titles_shown"] = len(titles)
     arch = None
     if archive:
         names = set(group_names(pl))
@@ -290,7 +322,8 @@ def analyze(pl: dict, start: int = 0, end: int = 0, dataset_repo: str | None = N
         "playlist": {"id": pl.get("id"), "title": pl.get("title"), "uploader": pl.get("uploader"),
                      "fetched": pl.get("fetched"), "start": s, "end": e, "source": "archive" if archive else "youtube"},
         "settings": {"dataset": dataset_repo, "mode": mode, "threshold_min": threshold_min, "slice_min": slice_min,
-                     "overlap_s": overlap_s, "title_strip": title_strip, "groups": chosen},
+                     "overlap_s": overlap_s, "title_strip": title_strip, "title_phrases": title_phrases or [],
+                     "min_min": float(min_min or 0), "max_min": float(max_min or 0), "groups": chosen},
         "counts": c,
         "other_datasets": sorted(other_names),
         "durations": {"in_range_h": round(sum(all_d) / 3600, 2), "new_h": round(sum(run_d) / 3600, 2),
@@ -300,7 +333,7 @@ def analyze(pl: dict, start: int = 0, end: int = 0, dataset_repo: str | None = N
                       "unknown": sum(1 for d in run_d if d <= 0)},
         "histogram": pd.DataFrame(hist),
         "long": pd.DataFrame(long_rows, columns=["position", "id", "title", "minutes", "slices"]),
-        "titles": pd.DataFrame(titles, columns=["position", "raw", "cleaned"]),
+        "titles": pd.DataFrame(titles, columns=["position", "min", "raw", "cleaned"]),
         "fits": fits(slice_min) if mode != "fatwa" else None,
         "new_ids": [x["id"] for _, x in run_list],
         "durations_s": run_d,

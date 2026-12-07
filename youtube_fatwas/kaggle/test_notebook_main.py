@@ -162,6 +162,18 @@ def test_farm_args():
                             "GROUPS": ["أحكام الصيام", "it's"]})
     arc = shlex.split(p.farm_args("fatwa", {"threshold_min": 20, "slice_min": 3, "overlap_s": 20}, ""))
     assert "--include-video" in arc and json.loads(arc[arc.index("--groups") + 1]) == ["أحكام الصيام", "it's"]
+    # duration filter + multi-phrase title strip
+    p.s = NM.settings_from({"MIN_MINUTES": 1, "MAX_MINUTES": 3,
+                            "TITLE_STRIP_PHRASES": ["الشيخ عزيز فرحان العنزي", "Sheikh Aziz Farhan Al-Anazi"],
+                            "TITLE_STRIP": r"\s*-\s*extra$"})
+    fa_flt = shlex.split(p.farm_args("fatwa", {"threshold_min": 20, "slice_min": 3, "overlap_s": 20}, ""))
+    assert fa_flt[fa_flt.index("--min-minutes") + 1] == "1"
+    assert fa_flt[fa_flt.index("--max-minutes") + 1] == "3"
+    strip_arg = fa_flt[fa_flt.index("--title-strip") + 1]
+    ff = NM._load("fatwa_farm")
+    assert ff.clean_title("ما معنى غيرة الله _ الشيخ عزيز فرحان العنزي", strip_arg) == "ما معنى غيرة الله"
+    assert ff.clean_title("Is It Permissible? Sheikh Aziz Farhan Al-Anazi", strip_arg) == "Is It Permissible?"
+    assert ff.clean_title("عنوان - extra", strip_arg) == "عنوان"
 
 
 # ---- dataset_hub (a fake Hub) ------------------------------------------------------------------------------------

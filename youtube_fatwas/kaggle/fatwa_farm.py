@@ -59,16 +59,45 @@ BOT_CHECK = ("confirm you’re not a bot", "confirm you're not a bot", "Sign in 
 _HONORIFIC = r"(?:الشيخ|للشيخ|لشيخ|العلامة|فضيلة|سماحة|معالي|المحدث|الإمام|رحمه\s+الله|حفظه\s+الله)"
 
 
-def clean_title(raw: str | None, extra: str = "") -> str:
+def compile_title_strip(phrases: list[str] | str | None = None, regex: str = "") -> str:
+    """Turn plain phrases (list or newline-separated) plus an optional regex into one regex for `clean_title`.
+    Adjacent separators (`-`, `|`, `–`, `—`, `_`, `:`) around a phrase are stripped too; ASCII phrases match
+    case-insensitively. Raises re.error if `regex` is invalid."""
+    if isinstance(phrases, str):
+        items = [line.strip() for line in phrases.splitlines() if line.strip()]
+    else:
+        items = [str(p).strip() for p in (phrases or []) if str(p).strip()]
+    phrase_pat = ""
+    if items:
+        uniq = sorted(set(items), key=len, reverse=True)
+        parts = []
+        for p in uniq:
+            esc_p = r"\s+".join(re.escape(tok) for tok in p.split())
+            if re.search(r"[A-Za-z]", p):
+                esc_p = f"(?i:{esc_p})"
+            parts.append(esc_p)
+        phrase_pat = r"(?:\s*[-|–—_:]+\s*)?(?:" + "|".join(parts) + r")(?:\s*[-|–—_:]+\s*)?"
+    regex = (regex or "").strip()
+    if regex:
+        re.compile(regex)
+    if phrase_pat and regex:
+        return f"(?:{phrase_pat})|(?:{regex})"
+    return phrase_pat or regex
+
+
+def clean_title(raw: str | None, extra: str = "", phrases: list[str] | str | None = None) -> str:
     """Video title -> fatwa title. Drops a leading episode number ('[254 /641]', '[30]', '[80 84]'), a trailing ' - الشيخ …'
-    or ' | العلامة …' credit, Fawzan's own credit (also cut short: '… صالح الفوز'), and the optional --title-strip regex."""
+    or ' | العلامة …' credit, Fawzan's own credit (also cut short: '… صالح الفوز'), and the optional --title-strip regex
+    and/or plain phrases."""
     t = _fawzan_title(raw or "")
     t = re.sub(r"^\s*\[\s*\d+\s*(?:[/-]?\s*\d+\s*)?\]\s*[-–:.]?\s*", "", t)   # also archive.org's "[80 84]"
     t = re.sub(rf"\s*[-|–—]\s*[^-|–—]*{_HONORIFIC}[^-|–—]*$", "", t)
     t = re.sub(r"\s*[-|–—]?\s*(?:الشيخ\s+)?صالح\s+(?:ال)?ف(?:و(?:ز(?:ا)?)?)?$", "", t)   # Fawzan's credit cut short (archive.org)
-    if extra:
-        t = re.sub(extra, "", t)
-    return t.strip(" -|–—:.") or (raw or "").strip()
+    pat = compile_title_strip(phrases, extra) if phrases else extra
+    if pat:
+        t = re.sub(pat, " ", t)
+        t = re.sub(r"\s{2,}", " ", t)
+    return t.strip(" -|–—:_.") or (raw or "").strip()
 
 
 SRC._clean = clean_title                 # sources.title_key cleans titles the same way
@@ -190,10 +219,12 @@ class Farm:
                 done.add(row["video_id"])
                 keys.add(SRC.title_key(row.get("title")))
         only = set(self.a.only_ids.split(",")) if self.a.only_ids else None
+        min_min = getattr(self.a, "min_minutes", 0) or 0
+        too_short = {e["id"] for e in entries if min_min and (e.get("duration") or 0) < 60 * min_min}
         too_long = {e["id"] for e in entries if self.a.max_minutes and (e.get("duration") or 0) > 60 * self.a.max_minutes}
         vids, by_key = [], 0
         for e in entries:
-            if not e.get("title") or e["id"] in done or e["id"] in too_long:
+            if not e.get("title") or e["id"] in done or e["id"] in too_short or e["id"] in too_long:
                 continue
             if only is not None:
                 if e["id"] not in only:
@@ -214,6 +245,7 @@ class Farm:
                  f"{'files' if self.source == 'archive' else 'videos'}, positions {start}-{end}: "
                  f"{len(skip & {e['id'] for e in entries})} already in the dataset (by id), {by_key} by title, "
                  f"{len(done)} already in this work dir, "
+                 + (f"{len(too_short)} shorter than {min_min:g} min (skipped), " if min_min else "")
                  + (f"{len(too_long)} longer than {self.a.max_minutes:g} min (skipped), " if self.a.max_minutes else "")
                  + f"{len(vids)} to do")
         return vids[: self.a.limit] if self.a.limit else vids
@@ -673,6 +705,7 @@ def main() -> None:
     ap.add_argument("--skip-ids", default="", help="file of video ids already done (whitespace-separated)")
     ap.add_argument("--skip-keys", default="", help="file of title keys already done (sources.title_key, one per line)")
     ap.add_argument("--title-strip", default="", help="extra regex removed from every title")
+    ap.add_argument("--min-minutes", type=float, default=0, help="skip shorter videos (minutes); 0 = no minimum")
     ap.add_argument("--max-minutes", type=float, default=20, help="skip longer videos (one video = one fatwa); 0 = no cap")
     ap.add_argument("--bot-streak", type=int, default=8, help="bot checks in a row that count as a block")
     ap.add_argument("--bot-pause-min", type=float, default=10)

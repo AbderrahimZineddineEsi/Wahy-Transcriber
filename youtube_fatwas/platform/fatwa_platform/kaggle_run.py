@@ -34,10 +34,11 @@ SECRET_RE = re.compile(r"TOKEN|SECRET|PASSWORD|(^|_)KEY($|_)", re.I)
 
 # The notebook's settings (SPEC section 3) with their defaults; notebook_cells.DEFAULTS wins when it exists.
 SETTINGS_DEFAULTS: dict = {
-    "ACTION": "farm", "SOURCE_URL": "", "INCLUDE_VIDEO": False, "GROUPS": [], "START": 0, "END": 0, "DATASET": "", "SCHOLAR": "", "MODE": "",
-    "THRESHOLD_MIN": 0, "SLICE_MIN": 0, "OVERLAP_S": -1, "TITLE_STRIP": "", "LIMIT": 0, "BUDGET_H": 10.0,
-    "DOWNLOAD_WORKERS": 8, "ASR_PER_GPU": 2, "CONSUMERS_PER_SERVER": 2, "RESLICE_RUN": "", "LIVE": True,
-    "RUN_ID": "",
+    "ACTION": "farm", "SOURCE_URL": "", "INCLUDE_VIDEO": False, "GROUPS": [], "START": 0, "END": 0,
+    "MIN_MINUTES": 0, "MAX_MINUTES": 0, "DATASET": "", "SCHOLAR": "", "MODE": "",
+    "THRESHOLD_MIN": 0, "SLICE_MIN": 0, "OVERLAP_S": -1, "TITLE_STRIP_PHRASES": [], "TITLE_STRIP": "", "LIMIT": 0,
+    "BUDGET_H": 10.0, "DOWNLOAD_WORKERS": 8, "ASR_PER_GPU": 2, "CONSUMERS_PER_SERVER": 2, "RESLICE_RUN": "",
+    "LIVE": True, "RUN_ID": "",
 }
 STATUS_DONE = {"complete", "error", "cancelacknowledged", "cancelrequested", "cancelled"}
 
