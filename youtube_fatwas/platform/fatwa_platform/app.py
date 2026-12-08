@@ -1495,7 +1495,8 @@ def build() -> gr.Blocks:
                     label="Datasets (click a row to inspect)", interactive=False, wrap=True, max_height=280)
                 with gr.Group(elem_classes=["ff-card-box"]):
                     _sec("Selected dataset")
-                    ds_pick = gr.Dropdown(label="Dataset", choices=[], info="Or click a row above.")
+                    ds_pick = gr.Dropdown(label="Dataset", choices=[], allow_custom_value=True,
+                                          info="Or click a row above.")
                     ds_md = gr.Markdown()
                     ds_runs = gr.Dataframe(
                         _cols("run_id", "source", "playlist", "positions", "mode", "done", "left_for_next_run",
@@ -1504,7 +1505,7 @@ def build() -> gr.Blocks:
                         column_widths=["17%", "7%", "14%", "7%", "6%", "6%", "8%", "6%", "16%", "13%"],
                         interactive=False, wrap=True, max_height=260)
                     with gr.Row(elem_classes=["ff-align-end"]):
-                        ds_run = gr.Dropdown(label="Inspect run quality", choices=[], scale=4)
+                        ds_run = gr.Dropdown(label="Inspect run quality", choices=[], allow_custom_value=True, scale=4)
                         ds_quality_btn = gr.Button("Show quality", variant="primary", scale=1)
                     ds_quality_md = gr.Markdown()
                     ds_quality = gr.Dataframe(
@@ -1571,7 +1572,8 @@ def build() -> gr.Blocks:
                     with gr.Column(scale=5):
                         with gr.Group(elem_classes=["ff-card-box"]):
                             _sec("2 · Destination")
-                            nr_dataset = gr.Dropdown(label="Dataset", choices=[],
+                            nr_dataset = gr.Dropdown(label="Dataset", choices=[("➕ new dataset…", NEW_DATASET)],
+                                                     allow_custom_value=True,
                                                      info="Pick an existing dataset or “➕ new dataset…”")
                             with gr.Row():
                                 nr_new_name = gr.Textbox(label="New dataset name", visible=False,
@@ -1687,7 +1689,7 @@ def build() -> gr.Blocks:
                 with gr.Group(elem_classes=["ff-card-box"]):
                     _sec("Inspect or continue a run")
                     with gr.Row(elem_classes=["ff-align-end"]):
-                        rn_pick = gr.Dropdown(label="Run", choices=[], scale=4)
+                        rn_pick = gr.Dropdown(label="Run", choices=[], allow_custom_value=True, scale=4)
                         rn_check = gr.Button("Check progress", variant="primary", scale=1)
                         rn_auto = gr.Checkbox(label="Auto-refresh (60 s)", scale=1)
                     rn_live = gr.HTML()
@@ -1716,7 +1718,8 @@ def build() -> gr.Blocks:
                     _sec("Test search (first stage: embeddings, ~3 GB RAM on CPU)")
                     with gr.Row(elem_classes=["ff-align-end"]):
                         dl_q = gr.Textbox(label="Question", rtl=True, scale=4, placeholder="ما حكم العقيقة؟")
-                        dl_ds = gr.Dropdown(label="Dataset", choices=[], scale=2)
+                        dl_ds = gr.Dropdown(label="Dataset", choices=[("All datasets", ALL_DATASETS)],
+                                            allow_custom_value=True, scale=2)
                         dl_k = gr.Slider(1, 30, value=8, step=1, label="Results", scale=1)
                     with gr.Row():
                         dl_go = gr.Button("Search", variant="primary")
@@ -1730,8 +1733,8 @@ def build() -> gr.Blocks:
                 with gr.Group(elem_classes=["ff-card-box"]):
                     _sec("Dataset & filters")
                     with gr.Row(elem_classes=["ff-align-end"]):
-                        rv_ds = gr.Dropdown(label="Dataset", choices=[], scale=2)
-                        rv_run = gr.Dropdown(label="Run", choices=[], scale=3)
+                        rv_ds = gr.Dropdown(label="Dataset", choices=[], allow_custom_value=True, scale=2)
+                        rv_run = gr.Dropdown(label="Run", choices=[], allow_custom_value=True, scale=3)
                         rv_load = gr.Button("Load", variant="primary", scale=1)
                     with gr.Row():
                         rv_text = gr.Textbox(label="Search text / video id", rtl=True, scale=3,
