@@ -1,0 +1,71 @@
+{
+  "model": "Qwen/Qwen3-Embedding-0.6B",
+  "embed_dim": 1024,
+  "max_seq_length": 1024,
+  "n_rows": 102,
+  "n_passages": 0,
+  "n_truncated": 4,
+  "source": "Aziz Farhan Al-Anazi (YouTube)",
+  "device": "cuda",
+  "dtype": "fp32",
+  "gpu": "Tesla T4",
+  "model_load_s": 12.85,
+  "texts_encoded": 306,
+  "texts_reused": 0,
+  "encode_s": 50.4,
+  "encode_ms_per_text": 164.7,
+  "peak_vram_mb": 4530,
+  "median_tokens": 532,
+  "peak_rss_mb": 5097,
+  "mismatch_below": 0.3,
+  "n_mismatch": 1,
+  "title_answer_sim": {
+    "0.0": 0.276,
+    "0.05": 0.396,
+    "0.25": 0.491,
+    "0.5": 0.569
+  },
+  "lowest_sim": [
+    {
+      "links": "https://www.youtube.com/watch?v=_u-wv0VALpk",
+      "title": "كيفية التعامل مع رساذل فيها اقرأ ولو مره في حياتك؟",
+      "title_answer_sim": 0.2762
+    },
+    {
+      "links": "https://www.youtube.com/watch?v=8a-JBf_keww",
+      "title": "تزوجت كافر ووعدني أن يسلم ومات قبل أن يسلم؟",
+      "title_answer_sim": 0.3456
+    },
+    {
+      "links": "https://www.youtube.com/watch?v=oNocIyjLlzY",
+      "title": "هل نتصدق بالاشتراك مع الميت؟",
+      "title_answer_sim": 0.3593
+    },
+    {
+      "links": "https://www.youtube.com/watch?v=LzFq7s4g0aA",
+      "title": "هل نقول للمعتمر ياحاج؟",
+      "title_answer_sim": 0.3723
+    },
+    {
+      "links": "https://www.youtube.com/watch?v=Pj7zN0_u5XQ",
+      "title": "لدية ٢ أولاد ولا يملك إلا عقيقة واحد؟",
+      "title_answer_sim": 0.3767
+    },
+    {
+      "links": "https://www.youtube.com/watch?v=CP0aClSR_74",
+      "title": "هل نسلم على الميت من مكان بعيد أو قريب؟",
+      "title_answer_sim": 0.3953
+    },
+    {
+      "links": "https://www.youtube.com/watch?v=JthFwIgfqks",
+      "title": "حكم مناداة الأب بأسمه أو كنيته؟",
+      "title_answer_sim": 0.411
+    },
+    {
+      "links": "https://www.youtube.com/watch?v=sSnlSg9SK6A",
+      "title": "حكم من صلى ثم وجد دم في ملابسة؟",
+      "title_answer_sim": 0.4197
+    }
+  ],
+  "generated_at_utc": "2026-12-08T01:38:33.924666+00:00"
+}

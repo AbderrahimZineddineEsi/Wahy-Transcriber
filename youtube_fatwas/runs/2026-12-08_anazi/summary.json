@@ -1,0 +1,113 @@
+{
+ "videos_planned": 314,
+ "counts": {
+  "download_ok": 102,
+  "done": 102,
+  "bot_check": 18
+ },
+ "left_for_next_run": 212,
+ "source": "youtube",
+ "youtube_blocked": true,
+ "wall_min": 12.4,
+ "audio_min": 184.4,
+ "asr_realtime_factor_per_worker": 0.219,
+ "stages": {
+  "download_s": {
+   "n": 102,
+   "total_min": 15.8,
+   "median_s": 9.27,
+   "mean_s": 9.27
+  },
+  "import_s": {
+   "n": 102,
+   "total_min": 0.1,
+   "median_s": 0.059,
+   "mean_s": 0.07
+  },
+  "detect_s": {
+   "n": 102,
+   "total_min": 6.1,
+   "median_s": 1.509,
+   "mean_s": 3.61
+  },
+  "verify_s": {
+   "n": 62,
+   "total_min": 4.9,
+   "median_s": 0.47,
+   "mean_s": 4.78
+  },
+  "asr_s": {
+   "n": 102,
+   "total_min": 40.3,
+   "median_s": 20.75,
+   "mean_s": 23.73
+  }
+ },
+ "gpu": {
+  "0": {
+   "util_mean_pct": 43.5,
+   "vram_peak_mb": 6411.0
+  },
+  "1": {
+   "util_mean_pct": 42.8,
+   "vram_peak_mb": 6411.0
+  }
+ },
+ "settings": {
+  "work": "/kaggle/working/farm",
+  "playlist": "https://youtube.com/playlist?list=PLc1GC-8q6KezH3lMcxGkPTBd8ZocfWFQ5",
+  "source": "",
+  "include_video": false,
+  "groups": "",
+  "archive_workers": 6,
+  "start": 0,
+  "end": 0,
+  "skip_ids": "/kaggle/working/farm/skip_ids.txt",
+  "skip_keys": "/kaggle/working/farm/skip_keys.txt",
+  "title_strip": "(?:\\s*[-|–—_:]+\\s*)?(?:(?i:Sheikh\\s+Aziz\\s+bin\\s+Farhan\\s+Al\\-Anazi)|(?i:Sheikh\\s+Aziz\\s+bin\\s+Farhan\\s+Al\\-Anzi)|(?i:Sheikh\\s+Aziz\\s+Farhan\\s+Al\\-Enezi)|(?i:Sheikh\\s+Aziz\\s+Farhan\\s+Al\\-Anazi)|الشيخ\\s+عزيز\\s+بن\\s+فرحان\\s+العنزي|(?i:Sheikh\\s+Aziz\\s+Farhan\\s+Al\\-Anzi)|للشيخ\\s+عزيز\\s+فرحان\\s+العنزي|الشيخ\\s+عزيز\\s+فرحان\\s+العنزي|الشيخ\\s+عزيز\\s+فرحان)(?:\\s*[-|–—_:]+\\s*)?",
+  "min_minutes": 1.0,
+  "max_minutes": 3.0,
+  "bot_streak": 8,
+  "bot_pause_min": 10,
+  "bot_pauses": 1,
+  "gpus": [
+   "0",
+   "1"
+  ],
+  "asr_per_gpu": 2,
+  "asr_model": "large-v3-turbo",
+  "asr_compute": "float16",
+  "laya_device": "cuda",
+  "download_workers": 8,
+  "consumers_per_server": 2,
+  "max_backlog": 150,
+  "limit": 0,
+  "budget_h": 9.97,
+  "only_ids": "",
+  "node": "/tmp/src/node/bin/node",
+  "report_every": 60,
+  "live_repo": "ZenoAbderrahim/aziz-anazi-youtube-fatwas",
+  "live_run": "2026-12-08_0122_PLc1GC8q6KezH3lMcxGkPTBd8ZocfWFQ5",
+  "live_every": 300.0
+ },
+ "finished_utc": "2026-12-08T01:36:24.974949+00:00",
+ "notebook_minutes": {
+  "setup": 1.7,
+  "farm": 12.5,
+  "daleel": 1.9,
+  "total": 16.5
+ },
+ "gpus": [
+  "0, Tesla T4",
+  "1, Tesla T4"
+ ],
+ "run_id": "2026-12-08_0122_PLc1GC8q6KezH3lMcxGkPTBd8ZocfWFQ5",
+ "dataset": "ZenoAbderrahim/aziz-anazi-youtube-fatwas",
+ "mode": "fatwa",
+ "lecture": {
+  "threshold_min": 20.0,
+  "slice_min": 3.0,
+  "overlap_s": 20.0
+ },
+ "daleel_rows": 102
+}
