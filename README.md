@@ -97,6 +97,8 @@ scripts/test.sh    # every test: server (pytest, ruff), engine (vitest), web (vi
 
 **The developer version (studio).** The same app plus the research tools: the Training data and Request log screens, local Laya and "Save for Laya". Start it with `WAHY_EDITION=studio ./run.sh`. [docs/studio.md](docs/studio.md) covers it, along with Laya fine-tuning and running on Colab.
 
+**YouTube & Archive.org Fatwa Pipeline (`youtube_fatwas/`).** Batch-ingests scholar playlists on Kaggle T4×2 (Whisper `large-v3-turbo`, Tadqeeq quote detection, Laya verification, and Daleel embeddings) to grow Tadqeeq's verified Quran/Hadith database and publish YouTube scholar datasets to Hugging Face. See [youtube_fatwas/README.md](youtube_fatwas/README.md) and the latest platform run on Sheikh Aziz Farhan Al-Anazi ([youtube_fatwas/KAGGLE-RUN-2-ANAZI.md](youtube_fatwas/KAGGLE-RUN-2-ANAZI.md): 102 fatwas, 146 verified quotes — 132 `CORRECT` / 14 `FALSE` — in 16.5 min).
+
 ## Credits
 
 Built on [faster-whisper](https://github.com/SYSTRAN/faster-whisper), [Groq](https://groq.com), [FastAPI](https://fastapi.tiangolo.com), [React](https://react.dev) and [yt-dlp](https://github.com/yt-dlp/yt-dlp), with the corpus from the Wahy-Finder project.
