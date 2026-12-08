@@ -9,8 +9,8 @@ First test: the first **100** videos of
 [فتاوى الدروس للشيخ صالح الفوزان](https://www.youtube.com/playlist?list=PLLDw9qEkVzfY) (4,999 videos, median 37 s,
 official channel @dralfawzann). Run on 2026-11-30, on the GTX 1050 laptop (3 GB).
 
-See also: [RESULTS-500.md](RESULTS-500.md) (the 500-fatwa run), [KAGGLE-RUN-1.md](KAGGLE-RUN-1.md) (1,543 more on
-Kaggle), [ENGINE_REVIEW.md](ENGINE_REVIEW.md), [FIX-1-cue-after-honorific.md](FIX-1-cue-after-honorific.md).
+See also: [RESULTS-500.md](RESULTS-500.md) (the 500-fatwa run), [KAGGLE-RUN-1.md](KAGGLE-RUN-1.md) (1,543 more Fawzan fatwas on
+Kaggle), [KAGGLE-RUN-2-ANAZI.md](KAGGLE-RUN-2-ANAZI.md) (102 Sheikh Aziz Farhan Al-Anazi fatwas on the upgraded platform — 146 verified quotes in 16.5 min, metadata snapshot in [runs/2026-12-08_anazi/](runs/2026-12-08_anazi/)), [ENGINE_REVIEW.md](ENGINE_REVIEW.md), [FIX-1-cue-after-honorific.md](FIX-1-cue-after-honorific.md).
 
 ## Any playlist, on Kaggle (one click)
 
