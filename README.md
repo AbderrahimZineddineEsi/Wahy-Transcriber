@@ -29,6 +29,18 @@ Everything stays on your computer. The app runs in your browser, in Arabic or En
   </tr>
 </table>
 
+## Grave ASR mistakes caught and restored
+
+Speech-to-text (`Whisper`) on Arabic Islamic lectures doesn't just make minor spelling typos — it routinely inverts theology, corrupts Allah's Names, or hallucinates random words inside Quranic verses and hadiths. Tadqeeq matches every quote against canonical sources and verifies it with **Laya**, rescuing transcripts verbatim (real outputs from [`youtube_fatwas/`](youtube_fatwas/README.md)):
+
+| Recording | Raw Whisper ASR output | Restored by Tadqeeq + Laya | What Whisper broke |
+|---|---|---|---|
+| **Al-Fawzan**<br>[`4OeO5QlGgAo`](https://www.youtube.com/watch?v=4OeO5QlGgAo) | وهو الذي في السماء **إلى أم** وفي الأرض | ﴿وَهُوَ الَّذِي فِي السَّمَاءِ **إِلَٰهٌ** وَفِي الْأَرْضِ﴾ [الزخرف: 84] | Turned *"Deity / God"* (`إِلَٰهٌ`) into ***"to a mother"*** (`إلى أم`) inside a creed fatwa |
+| **Al-Fawzan**<br>[`KPNh39sDEKk`](https://www.youtube.com/watch?v=KPNh39sDEKk) | ويبقى وجه ربك **بالجلال والإكره** | ﴿وَيَبْقَىٰ وَجْهُ رَبِّكَ **ذُو الْجَلَالِ وَالْإِكْرَامِ**﴾ [الرحمن: 27] | Turned Allah's Name *"Majesty & Honor"* (`الإكرام`) into ***"hatred / coercion"*** (`الإكره`) |
+| **Al-Fawzan**<br>[`7AuOOjzHSS4`](https://www.youtube.com/watch?v=7AuOOjzHSS4) | آمنتم من في السماء أن **يخصف** بكم الأرض **فإذا تموت** | ﴿أَأَمِنتُم مَّن فِي السَّمَاءِ أَن **يَخْسِفَ** بِكُمُ الْأَرْضَ **فَإِذَا هِيَ تَمُورُ**﴾ [الملك: 16] | Turned *"swallow you… and suddenly it sways"* into ***"then she dies"*** (`فإذا تموت`) |
+| **Al-Fawzan**<br>[`65y7A_Y1D1k`](https://www.youtube.com/watch?v=65y7A_Y1D1k) | **لا تشجد الرحام** إلا إلى ثلاثة المسجد الحرام **ومسجد الزيانة** والمسجد الأقصى | «**لاَ تُشَدُّ الرِّحَالُ** إِلاَّ إِلَى ثَلاَثَةِ مَسَاجِدَ الْمَسْجِدِ الْحَرَامِ **وَمَسْجِدِ الرَّسُولِ صلى الله عليه وسلم** وَمَسْجِدِ الأَقْصَى» [صحيح البخاري (1189)] | Mangled `تُشَدُّ الرِّحَالُ` into gibberish and corrupted *"Mosque of the Messenger"* into `مسجد الزيانة` |
+| **Al-Anazi**<br>[`_rKE_E-TA1I`](https://www.youtube.com/watch?v=_rKE_E-TA1I) | صلاة الليل مثنى مثنى فإذا خشي أحدكم **مصطفى فلوتر** بركعة | «صَلاَةُ اللَّيْلِ مَثْنَى مَثْنَى فَإِذَا خَشِيَ أَحَدُكُمُ **الصُّبْحَ صَلَّى** رَكْعَةً» [صحيح البخاري (990)] | Hallucinated the proper name ***"Mustafa"*** instead of *"dawn \[approaching\], he prays"* |
+
 ## Start it
 
 You need three free tools. Install them once:
@@ -110,18 +122,6 @@ flowchart LR
 - **Tadqeeq + Laya output (`answer_tadqeeq` → Daleel `answer`):**
   > …﴿لَا يُؤَاخِذُكُمُ اللَّهُ بِاللَّغْوِ فِي أَيْمَانِكُمْ وَلَٰكِن يُؤَاخِذُكُم بِمَا عَقَّدتُّمُ الْأَيْمَانَ فَكَفَّارَتُهُ إِطْعَامُ عَشَرَةِ مَسَاكِينَ مِنْ أَوْسَطِ مَا تُطْعِمُونَ أَهْلِيكُمْ أَوْ كِسْوَتُهُمْ أَوْ تَحْرِيرُ رَقَبَةٍ فَمَن لَّمْ يَجِدْ فَصِيَامُ ثَلَاثَةِ أَيَّامٍ﴾ [المائدة: 89]…
 - **What happened:** Engine v5 matched the verse despite ASR errors (`يؤخذكم` → `يُؤَاخِذُكُمُ`, `كسوته` → `كِسْوَتُهُمْ`, `رقبه` → `رَقَبَةٍ`, `في الصيام` → `فَصِيَامُ`), restored the Uthmani script + `[المائدة: 89]`, and Laya confirmed `CORRECT` (`COMPLETE`) while rejecting a redundant overlapping sub-span (`إطعام عشرة مساكين`) as `FALSE`.
-
-### Grave ASR mistakes caught and restored
-
-Without verification, `Whisper` doesn't just make minor typos — it routinely inverts theology, corrupts Allah's Names, or hallucinates random words inside Quranic verses and hadiths. Every row below comes verbatim from our saved runs (`fatwas.jsonl` → Daleel `clean.csv`):
-
-| Recording | Raw Whisper ASR output | Restored by Tadqeeq + Laya | What Whisper broke |
-|---|---|---|---|
-| **Al-Fawzan**<br>[`4OeO5QlGgAo`](https://www.youtube.com/watch?v=4OeO5QlGgAo) | وهو الذي في السماء **إلى أم** وفي الأرض | ﴿وَهُوَ الَّذِي فِي السَّمَاءِ **إِلَٰهٌ** وَفِي الْأَرْضِ﴾ [الزخرف: 84] | Turned *"Deity / God"* (`إِلَٰهٌ`) into ***"to a mother"*** (`إلى أم`) inside a creed fatwa |
-| **Al-Fawzan**<br>[`KPNh39sDEKk`](https://www.youtube.com/watch?v=KPNh39sDEKk) | ويبقى وجه ربك **بالجلال والإكره** | ﴿وَيَبْقَىٰ وَجْهُ رَبِّكَ **ذُو الْجَلَالِ وَالْإِكْرَامِ**﴾ [الرحمن: 27] | Turned Allah's Name *"Majesty & Honor"* (`الإكرام`) into ***"hatred / coercion"*** (`الإكره`) |
-| **Al-Fawzan**<br>[`7AuOOjzHSS4`](https://www.youtube.com/watch?v=7AuOOjzHSS4) | آمنتم من في السماء أن **يخصف** بكم الأرض **فإذا تموت** | ﴿أَأَمِنتُم مَّن فِي السَّمَاءِ أَن **يَخْسِفَ** بِكُمُ الْأَرْضَ **فَإِذَا هِيَ تَمُورُ**﴾ [الملك: 16] | Turned *"swallow you… and suddenly it sways"* into ***"then she dies"*** (`فإذا تموت`) |
-| **Al-Fawzan**<br>[`65y7A_Y1D1k`](https://www.youtube.com/watch?v=65y7A_Y1D1k) | **لا تشجد الرحام** إلا إلى ثلاثة المسجد الحرام **ومسجد الزيانة** والمسجد الأقصى | «**لاَ تُشَدُّ الرِّحَالُ** إِلاَّ إِلَى ثَلاَثَةِ مَسَاجِدَ الْمَسْجِدِ الْحَرَامِ **وَمَسْجِدِ الرَّسُولِ صلى الله عليه وسلم** وَمَسْجِدِ الأَقْصَى» [صحيح البخاري (1189)] | Mangled `تُشَدُّ الرِّحَالُ` into gibberish and corrupted *"Mosque of the Messenger"* into `مسجد الزيانة` |
-| **Al-Anazi**<br>[`_rKE_E-TA1I`](https://www.youtube.com/watch?v=_rKE_E-TA1I) | صلاة الليل مثنى مثنى فإذا خشي أحدكم **مصطفى فلوتر** بركعة | «صَلاَةُ اللَّيْلِ مَثْنَى مَثْنَى فَإِذَا خَشِيَ أَحَدُكُمُ **الصُّبْحَ صَلَّى** رَكْعَةً» [صحيح البخاري (990)] | Hallucinated the proper name ***"Mustafa"*** instead of *"dawn \[approaching\], he prays"* |
 
 <details>
 <summary><b>Two more samples: Hadith + false-positive rejection in commentary, and phonetic ASR recovery</b></summary>
