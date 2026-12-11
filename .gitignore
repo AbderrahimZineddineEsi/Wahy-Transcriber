@@ -18,6 +18,7 @@ data/media_cache/
 
 # secrets and generated datasets
 .env
+hf_token.txt
 data/laya_datagen/
 
 # rewrite: node and python tooling, experiment output (moved to data/tafrigh_runs/)
@@ -33,4 +34,5 @@ web/playwright-report/
 
 # youtube_fatwas: the isolated Tadqeeq data dir (DB, media) and raw run state
 youtube_fatwas/work/
+youtube_fatwas/data/state.lock
 tadqeeq_studio_wahy_transcriber_ai_summary.md

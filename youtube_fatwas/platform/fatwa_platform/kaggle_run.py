@@ -113,9 +113,9 @@ def runner_cell() -> str:
 
 def full_notebook(settings: dict) -> bytes:
     """The whole 2-cell notebook (.ipynb JSON bytes) for these settings."""
-    def code(src: str) -> dict:
-        return {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": src}
-    nb = {"cells": [code(settings_cell(settings)), code(runner_cell())],
+    def code(cid: str, src: str) -> dict:
+        return {"id": cid, "cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": src}
+    nb = {"cells": [code("settings", settings_cell(settings)), code("runner", runner_cell())],
           "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
                        "language_info": {"name": "python"},
                        "kaggle": {"accelerator": "nvidiaTeslaT4", "isInternetEnabled": True, "isGpuEnabled": True}},
@@ -178,6 +178,23 @@ def _redact(text: str) -> str:
     return re.sub(r"(hf_[A-Za-z0-9]{10,}|KGAT_[A-Za-z0-9]{10,}|[A-Fa-f0-9]{32,})", "<redacted>", text or "")
 
 
+def parse_dataset_sources(raw=None) -> list[str]:
+    """Parse comma/newline-separated Kaggle dataset refs into deduplicated `<user>/<slug>` strings."""
+    if raw is None:
+        raw = config.get("kaggle_dataset_sources")
+    items = [raw] if isinstance(raw, str) else list(raw or ())
+    parts = [x.strip() for item in items for x in re.split(r"[,\n]+", str(item or "")) if x.strip()]
+    user = config.get("kaggle_user")
+    out: list[str] = []
+    for p in parts:
+        slug = p if "/" in p else (f"{user}/{p}" if user else p)
+        if not re.fullmatch(r"[\w.-]+/[\w.-]+", slug):
+            raise ValueError(f"Kaggle dataset ref must be <user>/<slug> or <slug>, not {p!r}")
+        if slug not in out:
+            out.append(slug)
+    return out
+
+
 def kernel_title(slug: str) -> str:
     """Kaggle requires the title to slugify to the kernel id: 'tadqeeq-fatwa-farm' -> 'Tadqeeq Fatwa Farm'."""
     return " ".join(w.capitalize() for w in slug.split("/")[-1].split("-"))
@@ -200,10 +217,10 @@ def build_kernel_folder(settings: dict, kernel: str | None = None, dataset_sourc
 
 
 def launch(settings: dict, estimate: dict | None = None, kernel: str | None = None,
-           dataset_sources: list[str] | None = None, dry_run: bool = False) -> dict:
+           dataset_sources: list[str] | str | None = None, dry_run: bool = False) -> dict:
     """Push the notebook as a new version of `kernel` (default settings' kaggle_kernel) and run it on T4 x2 with
     internet, private. Records the launch in the run history and returns the record. `dry_run` builds the folder
-    and returns the command without pushing. `dataset_sources`: e.g. a private Kaggle dataset with cookies.txt."""
+    and returns the command without pushing. `dataset_sources`: private Kaggle datasets (e.g. hf_token.txt, cookies.txt)."""
     url = source_url(settings)
     s = clean_settings(settings)
     if s["ACTION"] == "farm" and not url:
@@ -213,12 +230,14 @@ def launch(settings: dict, estimate: dict | None = None, kernel: str | None = No
     if s["ACTION"] == "farm" and not s.get("RUN_ID"):
         s["RUN_ID"] = make_run_id(url, s.get("START") or 0, s.get("END") or 0)
     kernel = kernel or config.get("kaggle_kernel")
-    folder = build_kernel_folder(s, kernel, dataset_sources)
+    ds_sources = parse_dataset_sources(dataset_sources)
+    folder = build_kernel_folder(s, kernel, ds_sources)
     cmd = ["kernels", "push", "-p", str(folder), "--accelerator", config.get("kaggle_accelerator")]
     now = _now()
     rec = {"key": f"{now.strftime('%Y%m%d-%H%M%S')}_{playlist_id(url) if url else s['RESLICE_RUN']}",
            "launched": now.isoformat(timespec="seconds"), "kernel": kernel, "version": None,
            "url": f"https://www.kaggle.com/code/{kernel}", "settings": s, "dataset": hub.repo_id(s["DATASET"]),
+           "dataset_sources": ds_sources,
            "playlist_id": playlist_id(url) if url else None, "source": source_kind(url) if url else None,
            "run_id": s.get("RUN_ID") or s.get("RESLICE_RUN") or None, "status": "dry run" if dry_run else "pushing",
            "gpu_h_estimated": (estimate or {}).get("gpu_h"), "gpu_h_actual": None,
@@ -323,7 +342,8 @@ def relaunch(key: str, estimate: dict | None = None, **overrides) -> dict:
     """Continue a run stopped by YouTube's bot check: the same settings again on a new machine (the dataset skips
     the videos already done). A new RUN_ID is made: reusing the old one would overwrite that run's folder."""
     rec = _ref(key)
-    return launch({**rec["settings"], "RUN_ID": "", **overrides}, estimate=estimate, kernel=rec["kernel"])
+    return launch({**rec["settings"], "RUN_ID": "", **overrides}, estimate=estimate, kernel=rec["kernel"],
+                  dataset_sources=rec.get("dataset_sources") or None)
 
 
 def make_run_id(playlist_url: str, start: int = 0, end: int = 0, when: datetime | None = None) -> str:

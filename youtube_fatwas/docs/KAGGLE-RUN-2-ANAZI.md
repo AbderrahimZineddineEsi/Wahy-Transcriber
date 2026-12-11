@@ -1,9 +1,9 @@
 # Kaggle Run 2: Sheikh Aziz Farhan Al-Anazi Playlist (2026-12-08)
 
-Notebook: `kaggle/fatwa_farm_kaggle.ipynb` (Kaggle T4 ×2, launched via the upgraded `youtube_fatwas/platform` workflow).  
+Notebook: `../kaggle/fatwa_farm_kaggle.ipynb` (Kaggle T4 ×2, launched via the upgraded `youtube_fatwas/platform` workflow).  
 Playlist: `https://youtube.com/playlist?list=PLc1GC-8q6KezH3lMcxGkPTBd8ZocfWFQ5` (`314` videos planned, filtered to `1–3 min`).  
 Hugging Face dataset: `ZenoAbderrahim/aziz-anazi-youtube-fatwas`, run `2026-12-08_0122_PLc1GC8q6KezH3lMcxGkPTBd8ZocfWFQ5`.  
-Run metadata snapshot in this repo: [`runs/2026-12-08_anazi/`](runs/2026-12-08_anazi/) (full local outputs under gitignored `work/kaggle_out_2_anazi/`).
+Run metadata snapshot in this repo: [`../runs/2026-12-08_anazi/`](../runs/2026-12-08_anazi/) (full local outputs under gitignored `../work/kaggle_out_2_anazi/`).
 
 ---
 

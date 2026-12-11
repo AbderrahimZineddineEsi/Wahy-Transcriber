@@ -1,167 +1,123 @@
-# YouTube fatwas → Tadqeeq → Daleel
+# YouTube & Archive.org → Tadqeeq → Daleel (`youtube_fatwas`)
 
-Turn a YouTube playlist of short fatwas into a Daleel dataset: each video's **title** becomes the fatwa's title and
-question, and its **transcript**, checked by Tadqeeq, becomes the answer. Verses and hadiths Laya confirms are
-replaced by their canonical text, e.g. `﴿وَالَّذِينَ جَاهَدُوا فِينَا …﴾ [العنكبوت: 69]` where Whisper heard
-"سبولنا … لماع المحسنين".
+Turn any YouTube playlist/channel or Archive.org collection of Islamic lectures and short fatwas into a verified, searchable **[Daleel](https://github.com/AbderrahimZineddineEsi/daleel)** dataset — while growing **Tadqeeq**'s aligned audio-to-canonical-quote database.
 
-First test: the first **100** videos of
-[فتاوى الدروس للشيخ صالح الفوزان](https://www.youtube.com/playlist?list=PLLDw9qEkVzfY) (4,999 videos, median 37 s,
-official channel @dralfawzann). Run on 2026-11-30, on the GTX 1050 laptop (3 GB).
+This pipeline is one of the practical use cases built on top of Tadqeeq: rather than using Tadqeeq interactively on one lecture at a time, **Fatwa Farm** runs Tadqeeq's transcription, quotation detection, and Laya verification over entire scholar archives on Kaggle (`T4 × 2`), packages clean answers and passage slices with timestamp links, computes embeddings, and publishes datasets to Hugging Face (`daleel-fatwas`) that Daleel loads automatically.
 
-See also: [RESULTS-500.md](RESULTS-500.md) (the 500-fatwa run), [KAGGLE-RUN-1.md](KAGGLE-RUN-1.md) (1,543 more Fawzan fatwas on
-Kaggle), [KAGGLE-RUN-2-ANAZI.md](KAGGLE-RUN-2-ANAZI.md) (102 Sheikh Aziz Farhan Al-Anazi fatwas on the upgraded platform — 146 verified quotes in 16.5 min, metadata snapshot in [runs/2026-12-08_anazi/](runs/2026-12-08_anazi/)), [ENGINE_REVIEW.md](ENGINE_REVIEW.md), [FIX-1-cue-after-honorific.md](FIX-1-cue-after-honorific.md).
+---
 
-## Any playlist, on Kaggle (one click)
+## How Tadqeeq and Daleel merge into one pipeline
 
-Import [kaggle/fatwa_farm_kaggle.ipynb](kaggle/fatwa_farm_kaggle.ipynb) into Kaggle. Set GPU T4 ×2, turn Internet on,
-and add the secret `HF_TOKEN` (a write token). In the first cell, set:
+Raw speech-to-text (`faster-whisper`) on Arabic Islamic recordings frequently misspells Quranic recitation and hadiths, misses citations, strips episode context, and produces transcripts too long for embedding models (`1,024` tokens) when videos are full lectures. Merging Tadqeeq and Daleel fixes both sides:
 
-| | |
-|---|---|
-| `PLAYLIST_URL` | any playlist (or channel `/videos`) URL |
-| `START`, `END` | playlist positions, 1-based and inclusive; `0` = from the start / to the end |
-| `DATASET` | an existing name **adds** this run to it (videos it already has are skipped, from any playlist); a new name creates a private HF dataset |
-| `SCHOLAR` | for a new dataset only: the scholar's name as Daleel shows it, e.g. `Al-Albani (YouTube)` |
-| `MODE`, `THRESHOLD_MIN`, `SLICE_MIN`, `OVERLAP_S` | `fatwa` (one video = one fatwa, longer videos skipped), `lecture` (every video cut into ~3-min passages, `kaggle/slice_lectures.py`) or `auto` (videos over the threshold cut); empty / 0 = the dataset's own |
-| `TITLE_STRIP` | optional title regex to remove |
-| `ACTION`, `RESLICE_RUN` | `"reslice"` re-cuts and re-embeds an existing run with new slice settings (no download, no Whisper) |
-| `LIVE` | upload a progress snapshot to `live/<run>.json` in the dataset every few minutes |
-
-The notebook is two cells: these settings, and a runner that clones this branch and runs `kaggle/notebook_main.py`,
-so a code change never needs a new import: paste a new settings cell into the same notebook. No `HF_TOKEN` secret?
-An attached private Kaggle dataset holding `hf_token.txt` works too.
-
-Then Save & Run All. Each dataset is an HF dataset repo (`kaggle/dataset_hub.py`): `dataset.json` plus one
-`runs/<run>/` per run, holding `done_ids.txt`, `tadqeeq/` (raw Whisper words, findings, Laya verdicts, timings) and
-`daleel/` (`clean.csv` + `embeddings.pt`). It is tagged `daleel-fatwas`, and **Daleel downloads every dataset with
-that tag when it starts**: each one appears as its own scholar, and each fatwa's button opens its video. YouTube
-blocks a Kaggle machine after roughly 1,500 downloads. The run then stops cleanly, and the next run continues.
-`make_notebook.py` writes the notebook.
-
-## Run it
-
-```bash
-# 0. playlist metadata (already in data/playlist.json: id, title, duration of all 4,999 videos)
-# 1. an isolated Tadqeeq server: its own DB and media in youtube_fatwas/work/ (git-ignored), the main corpora shared
-mkdir -p youtube_fatwas/work && ln -sfn ../../data/corpora youtube_fatwas/work/corpora
-cd server && WAHY_EDITION=studio WAHY_DATA_DIR=../youtube_fatwas/work WAHY_CORPUS_PATH=../data/corpus.json \
-  uv run --extra local-asr --extra laya uvicorn wahy.main:app --port 8130
-# 2. the pipeline (resumable; re-run to retry failures)
-.venv/bin/python youtube_fatwas/scripts/run_tadqeeq.py --n 100
-# 3. review packets -> reviewer agents write review/out/*.json (rubric: review/RUBRIC.md) -> metrics
-.venv/bin/python youtube_fatwas/scripts/review_tools.py packets --batches 4
-.venv/bin/python youtube_fatwas/scripts/review_tools.py report          # -> data/report.json
-# 4. Daleel (repo daleel, branch youtube-fatwas)
-python scripts/build_extra_dataset.py --input <this>/data/fatwas.jsonl --name fawzan_youtube \
-  --source "Saleh Al-Fawzan (YouTube)" --batch-size 1
-python scripts/check_extra_retrieval.py --questions data/youtube_fawzan_test_questions.csv
+```
+  1. Source (YouTube / Archive.org)
+         │
+         ▼  Fatwa Farm Platform (local Gradio UI: inspect, filter durations, clean titles, estimate)
+  2. Kaggle T4 × 2 Worker (`kaggle/fatwa_farm.py` + `asr_worker.py`)
+         ├── Download audio (bot-check safe on YouTube; polite HTTP Range on Archive.org)
+         ├── Whisper large-v3-turbo (2 workers/GPU, word-level timestamps)
+         └── Tadqeeq API servers (Engine v5 + Open Hadith Data + Laya `r6-v3_mixed`)
+                ├── Restores verified Quran / Hadith / Adhkar to canonical script + [ref]
+                └── Rejects false detector matches (`FALSE`) so normal speech stays untouched
+         │
+         ▼  Post-processing (`kaggle/slice_lectures.py` + Daleel `build_extra_dataset.py`)
+  3. Passage slicing & embedding
+         ├── Short fatwas → 1 row/video (title = cleaned question, answer = Tadqeeq export)
+         ├── Long lectures → ~3 min pause-aligned slices with `&t=` / `#t=` source links
+         └── Qwen3-Embedding-0.6B (`1024`-dim) + title/answer cosine mismatch check (`< 0.30`)
+         │
+         ▼  Hugging Face Hub (`kaggle/dataset_hub.py`, tag: `daleel-fatwas`)
+  4. Shared outputs for BOTH projects
+         ├── Daleel app: auto-syncs `clean.csv` + `embeddings.pt` + `exclusions.json` per scholar
+         └── Tadqeeq research: word timings, canonical alignments, `FALSE` hard negatives & boundary cases
 ```
 
-Pipeline settings: ASR = faster-whisper **large-v3-turbo int8** (local), detection = engine **v5**, hadiths =
-**Open Hadith Data**, Qira'at auto, adhkar on; Laya = **r6 v3_mixed** on every finding (scope ALL).
+---
 
-## Files
+## Real before / after examples (directly observed)
 
-| | |
+Every sample below comes verbatim from the published pipeline outputs (`fatwas.jsonl` and Daleel's `clean.csv`):
+
+### 1. Fixing severe ASR errors on Quranic verses + filtering nested false fragments
+**Sheikh Aziz Farhan Al-Anazi** — [`cM5jNb-SQtg`](https://www.youtube.com/watch?v=cM5jNb-SQtg)
+
+- **Raw YouTube title:** `كيف تكون الكسوة في كفارة اليمين؟ الشيخ عزيز فرحان العنزي`
+- **Cleaned Daleel question:** `كيف تكون الكسوة في كفارة اليمين؟`
+- **Raw Whisper transcript:**
+  > …يقول الله جل وعلا لا يؤخذكم الله باللغو في أيمانكم ولكن يؤخذكم بما عقدتم الأيمان فكفارته إطعام عشرة مساكين من أوسط ما تطعمون أهلكم أو كسوته أو تحرير رقبه فمن لم يجد في الصيام ثلاثة أيام…
+- **Tadqeeq + Laya output (`answer_tadqeeq` → Daleel `answer`):**
+  > …يقول الله جل وعلا ﴿لَا يُؤَاخِذُكُمُ اللَّهُ بِاللَّغْوِ فِي أَيْمَانِكُمْ وَلَٰكِن يُؤَاخِذُكُم بِمَا عَقَّدتُّمُ الْأَيْمَانَ فَكَفَّارَتُهُ إِطْعَامُ عَشَرَةِ مَسَاكِينَ مِنْ أَوْسَطِ مَا تُطْعِمُونَ أَهْلِيكُمْ أَوْ كِسْوَتُهُمْ أَوْ تَحْرِيرُ رَقَبَةٍ فَمَن لَّمْ يَجِدْ فَصِيَامُ ثَلَاثَةِ أَيَّامٍ﴾ [المائدة: 89]…
+
+Whisper misheard `يُؤَاخِذُكُمُ` (`يؤخذكم`), `كِسْوَتُهُمْ` (`كسوته`), `رَقَبَةٍ` (`رقبه`), and `فَصِيَامُ` (`في الصيام`). Engine v5 matched the ayah and Laya confirmed `CORRECT` (`COMPLETE`), while rejecting a redundant overlapping sub-span (`إطعام عشرة مساكين`) as `FALSE`.
+
+### 2. Restoring a Hadith + rejecting a false Quran match in the speaker's prose
+**Sheikh Aziz Farhan Al-Anazi** — [`74LDdMviVt4`](https://www.youtube.com/watch?v=74LDdMviVt4) (*هل الإكثار من الصدقة يكون تبذير؟*)
+
+- **Raw Whisper transcript:**
+  > …لأن النبي عليه الصلاة والسلام قال كل، واشرب، ولبس، وتصدق من غير إسراف ولا مخيل، قال العلماء هو الذي ينفق ماله كله…
+- **Tadqeeq + Laya output:**
+  > …لأن النبي عليه الصلاة والسلام قال «كُلْ وَاشْرَبْ وَالْبَسْ وَتَصَدَّقْ فِي غَيْرِ سَرَفٍ وَلَا مَخِيلَةٍ» [بلوغ المرام (1453)] قال العلماء هو الذي ينفق ماله كله…
+- **Why Laya matters:** Engine v5 proposed two candidates: the hadith (`ولبس ... ولا مخيل` → `بلوغ المرام (1453)`) and the sheikh's ordinary phrase `الذي ينفق ماله` → `[البقرة: 264]`. Laya marked the hadith `CORRECT` (fixing the ASR corruption) and the commentary phrase `FALSE`, keeping the explanation clean.
+
+### 3. Restoring heavily corrupted Quranic words
+**Sheikh Saleh Al-Fawzan** — [`drtyckyEGqI`](https://www.youtube.com/watch?v=drtyckyEGqI)
+
+- **Raw YouTube title:** `[332 /641] الجهاد في سبيل الله هل هو بمعناه الخاص قتال الكفار..؟ الشيخ صالح الفوزان`
+- **Cleaned Daleel question:** `الجهاد في سبيل الله هل هو بمعناه الخاص قتال الكفار..؟`
+- **Raw Whisper transcript:** `…والذين جاهدوا فينا لنهدينهم سبولنا، وإن الله لماع المحسنين، وجاهدوا في الله حق جهاده…`
+- **Tadqeeq + Laya output:** `…﴿وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا وَإِنَّ اللَّهَ لَمَعَ الْمُحْسِنِينَ﴾ [العنكبوت: 69] ﴿وَجَاهِدُوا فِي اللَّهِ حَقَّ جِهَادِهِ﴾ [الحج: 78]…`
+
+---
+
+## Measured results across runs
+
+| Run | Hardware & Setup | Volume | Quote Quality / Verification | Daleel / Downstream Impact | Report |
+|---|---|---|---|---|---|
+| **Fawzan 500** (reviewed) | Local GTX 1050 (3 GB), `turbo int8`, engine v5 + Fix 1, OHD | 500 fatwas (370.8 min audio) | 151 fatwas w/ quotes (228 GT); **96.2% end-to-end precision**, Laya hadith recall **98.2%** | 55-question check over 40,146 fatwas: **89.1% hit@1** (**100% hit@5**) w/ Daleel reranker | [docs/RESULTS-500.md](docs/RESULTS-500.md) |
+| **Kaggle Run 1** (Fawzan) | Kaggle T4 ×2 (`1` ASR worker/GPU) | 1,543 fatwas (1,003 min audio) in 138 min | 342 fatwas w/ quotes (395 `CORRECT` / 88 `FALSE`) | Total **2,043** Fawzan fatwas in `ZenoAbderrahim/fawzan-youtube-fatwas` | [docs/KAGGLE-RUN-1.md](docs/KAGGLE-RUN-1.md) |
+| **Kaggle Run 2** (Al-Anazi) | Upgraded Fatwa Farm platform, Kaggle T4 ×2 (`2` ASR workers/GPU) | **102** fatwas (`184.4` min, `26,572` words) in **16.5 min**, 0 failures | **62 / 102 (60.8%)** w/ quotes; **146 quotes**: **132 `CORRECT` (90.4%)**, **14 `FALSE` (9.6%)**, **130 `COMPLETE` (89.0%)** | `ZenoAbderrahim/aziz-anazi-youtube-fatwas`; only **1** mismatch flag; fueled Daleel's 300-pair OOD judge benchmark (`95.7%` acc) | [docs/KAGGLE-RUN-2-ANAZI.md](docs/KAGGLE-RUN-2-ANAZI.md) |
+
+---
+
+## Quick start
+
+### Option A: Fatwa Farm local web platform (recommended)
+
+```bash
+youtube_fatwas/platform/run.sh          # opens http://127.0.0.1:7870
+```
+
+From the 6-tab Gradio UI (`Datasets`, `New run`, `Runs`, `Daleel`, `Review`, `Settings`) you can:
+1. Inspect any YouTube playlist/channel or Archive.org item/collection, check duplicates against existing Hugging Face datasets (by ID and normalized title key), filter durations (`MIN_MINUTES` / `MAX_MINUTES`), and test multi-phrase title cleaning live.
+2. Check slice fit against embedder/reranker/Laya token limits (`slice_lectures.py`) and view calibrated Kaggle session/GPU estimates.
+3. Either **Copy settings cell** into an existing Kaggle notebook, **Download full notebook** (`.ipynb`), or **Launch on Kaggle** directly via the Kaggle CLI (attach a private Kaggle dataset containing `hf_token.txt` in **Settings → Kaggle dataset sources** for CLI pushes, or use *Add-ons → Secrets → `HF_TOKEN`* when running manually via *Save & Run All*).
+4. Monitor live progress snapshots (`live/<run_id>.json`), continue runs stopped by YouTube's bot check without redoing finished videos, browse highlighted transcripts alongside the timestamped video/audio player, exclude bad clips (`exclusions.json`), and run Daleel sync + first-stage test search.
+
+See [platform/README.md](platform/README.md) and [platform/SPEC.md](platform/SPEC.md) for full details.
+
+### Option B: Standalone 2-cell Kaggle notebook
+
+Import [kaggle/fatwa_farm_kaggle.ipynb](kaggle/fatwa_farm_kaggle.ipynb) into Kaggle (`GPU T4 ×2`, Internet **On**, Kaggle secret `HF_TOKEN` set to a Hugging Face write token), edit Cell 1 (`SOURCE_URL`, `DATASET`, `SCHOLAR`, `MODE`, `MIN_MINUTES`/`MAX_MINUTES`, `TITLE_STRIP_PHRASES`), and click **Save & Run All**. Cell 2 clones this branch and runs [`kaggle/notebook_main.py`](kaggle/notebook_main.py).
+
+---
+
+## Directory layout
+
+| Path | Purpose |
 |---|---|
-| `data/playlist.json` | the whole playlist: id, title, duration |
-| `data/selection.json` | the 100 videos, with the cleaned title (`[254 /641]` and `الشيخ صالح الفوزان` stripped) |
-| `data/fatwas.jsonl` | per video: title, raw transcript, `answer_tadqeeq`, findings with Laya verdicts |
-| `data/state.json` | per video: status and timings of every stage |
-| `data/metrics/` | `gpu.csv` (nvidia-smi every 500 ms) and `events.jsonl` (stage start/end) |
-| `data/report.json` | every number below |
-| `review/` | the rubric, the packets the reviewers read, and their verdicts (`out/`) |
+| [`platform/`](platform/README.md) | Fatwa Farm Gradio app (`fatwa_platform/`), `run.sh`, `SPEC.md`, and pytest suite (`63` tests) |
+| [`kaggle/`](kaggle/) | Kaggle 2-cell notebook (`fatwa_farm_kaggle.ipynb`, `make_notebook.py`), orchestrator (`notebook_main.py`, `fatwa_farm.py`), Whisper workers (`asr_worker.py`), Archive.org/YouTube source adapters (`sources.py`), pause-aware lecture slicer (`slice_lectures.py`), HF dataset publisher (`dataset_hub.py`), and tests (`40` tests) |
+| [`docs/`](docs/) | Benchmark & technical reports: [RESULTS-500.md](docs/RESULTS-500.md), [KAGGLE-RUN-1.md](docs/KAGGLE-RUN-1.md), [KAGGLE-RUN-2-ANAZI.md](docs/KAGGLE-RUN-2-ANAZI.md), [AUDIO-SOURCES.md](docs/AUDIO-SOURCES.md), [ENGINE_REVIEW.md](docs/ENGINE_REVIEW.md), [FIX-1-cue-after-honorific.md](docs/FIX-1-cue-after-honorific.md) |
+| [`runs/`](runs/2026-12-08_anazi/) | Tracked metadata snapshots of Kaggle runs (`summary.json`, `dataset.json`, `daleel_build.json`, `daleel_metadata.json`) |
+| [`scripts/`](scripts/) | Local single-GPU laptop pipeline (`run_tadqeeq.py`, `pipeline.sh`), reviewer packet generator/scorer (`review_tools.py`), and engine diagnostics (`engine_diag.mjs`, `engine_sweep.mjs`) |
+| [`review/`](review/RUBRIC.md) | Review rubric (`RUBRIC.md`), 500-fatwa review packets (`packets/`), and agent ground-truth verdicts (`out/`) |
+| [`data/`](data/) | Local 500-fatwa benchmark outputs (`playlist.json`, `selection.json`, `report.json`, `reports/`, `daleel_checks/`) |
 
-## Resources (100 videos, 69.0 min of audio)
+## Tests
 
-| Stage | Total | Per fatwa (median / mean / max) | GPU util (mean) | VRAM peak |
-|---|---|---|---|---|
-| YouTube download | 13.6 min | 7.2 / 8.2 / 16.5 s | (idle) | – |
-| ffmpeg audio | 40 s | 0.5 / 0.4 / 0.8 s | – | – |
-| Whisper turbo int8 | 10.1 min | 5.1 / 6.1 / 26.1 s | 37 %* | 1.6 GB |
-| Detection (v5 + OHD) | 49 s | 0.29 / 0.49 / 10.2 s** | 0 % (CPU) | – |
-| Laya (30 fatwas, 41 findings) | 76 s | 1.3 / 2.5 / 32.4 s** | 54 % | 1.6 GB |
-| Daleel embedding (Qwen3-0.6B fp32, bs 1) | 20 s + 12 s load | 0.20 s | – | 2.4 GB |
-
-- **ASR real-time factor 0.147**: 1 h of audio takes about 9 min on the GTX 1050.
-- **End to end: about 26.6 min for 100 fatwas (~16 s each)**, more than half of it the YouTube download. The full
-  4,999 would take about **22 h** on this laptop at this rate, or less if downloads overlap with ASR.
-- \* The transcription window includes the download, when the GPU is idle. \** The max is the first call, which
-  loads the corpus or the model.
-- Laya cost $0 (local), about 1 s per finding once loaded. Envelope building took 95 ms in total.
-- One video downloaded empty on the first try (`zQfusCyHuaY`, a YouTube hiccup). The retry worked.
-- Power draw is not reported by this laptop GPU.
-
-## Quality (100 fatwas reviewed by 4 Sonnet agents against `review/RUBRIC.md`)
-
-36 of the 100 fatwas quote something: **51 quotes** in total (32 Quran, 18 hadith, 1 du'a). ASR was rated
-good for 89 and fair for 11. No video was poor; the main slip is Whisper's hallucinated tail
-"ترجمة نانسي قنقر" on silence, which the Daleel builder strips.
-
-**Engine** (a finding is TP if it is a real quote):
-
-| | TP | FP | FN | Precision | Recall | F1 |
-|---|---|---|---|---|---|---|
-| All | 36 | 5 | 15 | 0.88 | 0.71 | 0.78 |
-| Quran | 27 | 2 | 5 | 0.93 | 0.84 | 0.89 |
-| Hadith | 9 | 3 | 9 | 0.75 | 0.50 | 0.60 |
-| Dhikr | 0 | 0 | 1 | – | 0 | – |
-
-Every real finding pointed to the right verse or hadith (36/36).
-
-**Laya** over the engine's 41 findings (positive = CORRECT):
-
-| | TP | FP | FN | TN | Precision | Recall | F1 |
-|---|---|---|---|---|---|---|---|
-| All | 31 | 3 | 5 | 2 | 0.91 | 0.86 | 0.89 |
-| Quran | 22 | 0 | 5 | 2 | 1.00 | 0.81 | 0.90 |
-| Hadith | 9 | 3 | 0 | 0 | 0.75 | 1.00 | 0.86 |
-
-Accuracy 80.5 %, no NOT_SURE. **End to end** (what reaches the Daleel answer): precision 0.91, recall 0.61 (31
-TP, 3 FP, 20 FN). Laya filtered out 2 of the engine's 5 false findings and kept all 9 real hadiths.
-
-Boundaries of real quotes (reviewer vs Laya): 29 spans right and Laya agreed; 2 cut off and Laya flagged them; 3
-right but Laya said cut (it flags a deliberately partial quote); 2 wrong and Laya said COMPLETE.
-
-### What goes wrong
-
-- **Engine misses hadiths** (recall 0.50): "لا يحافظ على الوضوء إلا مؤمن", "لأن أملأ بطني قيحا…",
-  "غيروا هذا الشيب" (Whisper wrote الشيخ), "لا اعتكاف إلا في المساجد الثلاثة", "يد الله مع الجماعة",
-  "ولئن سألني لأعطينه", "أسألك بأنك أنت الله المنان". Quran misses: short phrases such as "ويحذركم الله نفسه" and "فبعزتك لأغوينهم".
-- **Engine false positives** come from everyday phrases that happen to match a text: "بعد صلاة العشاء" → النور 58
-  (twice; Laya rejected both), a list of the sacred month names → a Bukhari hadith, and a description of Ibn Umar's
-  tayammum.
-- **Laya's FALSE on real Quran** (all 5 of its misses) happens when a verse phrase is quoted as a name or a word
-  under discussion: "بديع السماوات والأرض", "فاطر السماوات والأرض", "ما ننسخ من آية", "نار الله الموقدة". These
-  are typical of 'aqidah Q&A about the names and attributes of Allah, which this playlist is full of.
-- **Laya's wrong CORRECTs are all hadith** (3): spans that only look like a hadith (a description, or a verse plus
-  the sheikh's comment).
-
-Caveat: the reviewers worked from the transcript, not the audio, and FN relies on Sonnet recognising a hadith
-from memory. Counts are small (51 quotes), so treat ±0.1 as noise.
-
-## Daleel
-
-Daleel loads every `data/extra/<name>/` (`clean.csv` + `embeddings.pt`, same schema and Qwen3-Embedding-0.6B
-recipe as the main corpus) after the main corpus, as its own scholar, **Saleh Al-Fawzan (YouTube)**, next to the
-1,714 text fatwas of **Saleh Al-Fawzan**. The answer's link opens the video. The 100 fatwas are 121–992 characters
-(median 352), median 165 tokens, none truncated.
-
-Retrieval check (`data/youtube_fawzan_test_questions.csv`, 15 paraphrased questions, dense retrieval only):
-**within the source hit@1 80 %, hit@3 93 %, hit@5 100 %**. Over all 39,746 fatwas the expected one ranks #1 for 8
-of 15; where it doesn't, a fatwa by Ibn Baz or Ibn Uthaymeen on the same question ranks above it.
-
-## How it was made
-
-1. Fetched the playlist with yt-dlp, `--flat-playlist -J`.
-2. Rather than call the engine directly, `run_tadqeeq.py` drives the product's own HTTP API: `/api/transcriptions/youtube`,
-   `/detect`, `/verification` with `{"scope":"ALL"}` and provider laya, then `/export/txt?script=standard&show=CORRECT` for the
-   answer. That way the numbers are those of the real app. It runs in three phases (all ASR, then all detection,
-   then all Laya), so only one model is in the 3 GB at a time and each GPU sample belongs to one stage.
-3. I smoke-tested on 2 videos, then ran 100, then re-ran to retry the one failed download (the run is resumable).
-4. Reviewing: `review_tools.py packets` split the output into 4 × 25. Four Sonnet agents (medium effort) applied the rubric
-   and wrote per-finding verdicts plus every quote they found. `review_tools.py report` turned that into
-   TP/FP/FN.
-5. Daleel: `build_extra_dataset.py` (out-of-memory at batch 8 in fp32 on 3 GB, so batch 1; the app also runs the
-   embedder in fp32), `check_extra_retrieval.py` for the 15 test questions.
+```bash
+cd youtube_fatwas/platform && uv run pytest -q             # 62 tests (passages, archive, hub, estimates, UI handlers)
+RUN_HEAVY=1 uv run pytest -q -k search_worker              # +1 real Daleel search worker test (~3 GB RAM)
+cd ../kaggle && ../platform/.venv/bin/python -m pytest -q  # 40 tests (notebook, slicer, engine parity, sources)
+```

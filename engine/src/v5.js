@@ -84,7 +84,7 @@ const WV5_DEFAULTS = {
   multiHomeBonus: 3.0,       // the same exact run of >= 4 words in several ayat is a Quranic phrase: quote it, reference ambiguous
   guard: { quranMatched: 3, quranContent: 2, shortContent: 2, hadithMatched: 4, hadithContent: 3, hadithRun: 3 },
   fix: { variants: true, qul: true, free: true, muq: true, fused: true, cues: true, short: true, seed2: true, ref: true, chain: true, merge: true, multi: true,
-         cueAfterFree: true }   // hadith / dhikr cue looked for before the span's first non-free word (ENGINE_REVIEW.md bug 1)
+         cueAfterFree: true }   // hadith / dhikr cue looked for before the span's first non-free word (docs/ENGINE_REVIEW.md bug 1)
 };
 
 /* Profiles (deliverable 2 of docs/plans/engine-v5-handoff.md).  "normal" = the defaults above (the app's default).
@@ -907,7 +907,7 @@ class WahyEngineV5 {
       if (!placed) groups.push({ top: r, members: [r], losers: [], mask: r.tokenSet });
     }
 
-    // v5 (YouTube fatwas review, youtube_fatwas/ENGINE_REVIEW.md bug 1): where a hadith / dhikr cue is looked for.
+    // v5 (YouTube fatwas review, youtube_fatwas/docs/ENGINE_REVIEW.md bug 1): where a hadith / dhikr cue is looked for.
     // A hadith candidate's span can start inside the honorific that ends its cue («بقول النبي صلى | الله عليه وسلم
     // لا يحافظ…», 37klxebd1qI): the 8-word window before tStart then never holds the whole cue.
     // _trimParenthetical drops those words from the finding, but only at output, after the cue decided acceptance;

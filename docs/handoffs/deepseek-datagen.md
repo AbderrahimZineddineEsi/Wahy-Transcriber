@@ -119,7 +119,7 @@ Pass marks below are proposals. Show the owner the numbers and let them decide.
 - **Scoring:** same video, normalised Arabic, a match when at least half the words of the shorter excerpt overlap.
   Report recall per type and precision. Read the unmatched predictions: some may be quotes the reviewers missed.
   Reject excerpts that are not in the transcript.
-- **Compare:** engine recall on this set is 0.90 Quran and 0.61 hadith + dhikr (`youtube_fatwas/RESULTS-500.md`).
+- **Compare:** engine recall on this set is 0.90 Quran and 0.61 hadith + dhikr (`youtube_fatwas/docs/RESULTS-500.md`).
 - **Proposed pass:** recall at least 0.90 on both. Then list the quotes DeepSeek finds that the engine misses.
 
 ### Job 2: relevance labels

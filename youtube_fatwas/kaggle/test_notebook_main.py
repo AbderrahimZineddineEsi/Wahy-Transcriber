@@ -384,7 +384,11 @@ def reslice(real: bool):
     s = NM.settings_from({"ACTION": "reslice", "RESLICE_RUN": "R1", "MODE": "auto", "THRESHOLD_MIN": 5, "SLICE_MIN": 3, "OVERLAP_S": 20,
                           "LIVE": False, "DATASET": "test-lectures"})
     hub = FakeHub(run_dir, real)
-    p = NM.Pipeline(s, working=d / "working", input_root=str(d / "input"), daleel=DALEEL_REPO, device="cpu", sh=hub)
+    daleel_path = DALEEL_REPO
+    if not real:
+        daleel_path = d / "daleel"
+        daleel_path.mkdir()
+    p = NM.Pipeline(s, working=d / "working", input_root=str(d / "input"), daleel=daleel_path, device="cpu", sh=hub)
     (d / "input" / "ds").mkdir(parents=True)
     (d / "input" / "ds" / "hf_token.txt").write_text(FAKE_TOKEN)      # token() takes the attached-file fallback
     old = os.environ.get("HF_TOKEN")

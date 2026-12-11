@@ -93,7 +93,7 @@ Cut near the target length at the longest pause (gap between words) within ±20 
   range, deleted/private, new, in this dataset, in other datasets), durations (total h, histogram), short/long split,
   slices per long video and total rows, title preview pairs (raw → cleaned via `fatwa_farm.clean_title`).
 - `estimate.py`: calibrated from every run's `summary.json` (download s/video, ASR real-time factor, Tadqeeq
-  s/video, embed s/row) with sane defaults from KAGGLE-RUN-1.md; `estimate(analysis, settings)` → wall time,
+  s/video, embed s/row) with sane defaults from `docs/KAGGLE-RUN-1.md`; `estimate(analysis, settings)` → wall time,
   Kaggle sessions (YouTube blocks a machine after ~1,500 downloads; 12 h cap; BUDGET_H), GPU hours, rows to Daleel,
   MB; weekly quota: 30 GPU h minus this week's runs (from the platform's own run history).
 - `kaggle_run.py`: `settings_cell(settings)`, `full_notebook(settings)` (ipynb bytes), `launch(settings)` (kaggle
@@ -178,18 +178,13 @@ free accounts), TpuV5E8, TpuV6E8. Free accounts: use `NvidiaTeslaT4`.
   `ConnectionError("Connection error trying to communicate with service.")` (not a "not found" error), identically in a
   script and in a notebook kernel, with internet on. So a fresh API kernel has **no working secrets service**; the code must
   catch the exception and fall back (print only True/False, never the value).
-- **Not verified (needs a one-time manual step)**: whether a secret attached once in the UI stays attached to the kernel
-  after later `kaggle kernels push` versions. Documentation is silent. One third-party project (HF Space `cuilabs/bee`,
-  `scripts/bootstrap_kaggle_secrets.py`) states in comments that CLI/API pushes drop the UI-attached secret binding and
-  works around it with a private dataset; that is a single unverified claim, so treat persistence as **unknown**.
-  Pushing a new version rewrites the kernel's code/metadata, and the secret attachment is stored per kernel (the
-  "Attached" toggle in Add-ons -> Secrets), so it may well persist, but nobody here has proof.
-- **One-time check the user can do (2 minutes, no tokens leave the machine)**: (1) in the platform, run
-  `kaggle kernels push` for the platform-owned kernel `<user>/tadqeeq-platform-run` (any tiny probe, CPU, no GPU needed);
-  (2) on kaggle.com open that kernel -> Edit -> Add-ons -> Secrets -> add label `HF_TOKEN` (a **write-scoped** HF token, or
-  a token scoped to the dataset repos only), toggle it **Attached** -> Save Version (this run should print True);
-  (3) push again from the platform with a different code body and read the log: `HF_TOKEN available: True/False`.
-  True = persists, use the plan below. False = secrets are lost on every API push, use fallback B/C.
+- **Verified (2026-12-10)**: UI-attached Secrets (`Add-ons → Secrets`) do **not** survive later `kaggle kernels push`
+  versions (`ApiSaveKernelRequest` has no secrets field; pushing version 3 of `abderrahimzineddine/tadqeeq-fatwa-farm`
+  dropped the UI secret binding).
+- **Recommended automation path (Fallback B)**: attach one **private** Kaggle dataset holding `hf_token.txt`
+  (fine-grained HF write token) via `"dataset_sources": ["<user>/<slug>"]` in **Settings → Kaggle dataset sources**
+  (configured in `config.py`'s `kaggle_dataset_sources`, normalized by `kaggle_run.parse_dataset_sources`, and attached on
+  every `launch`/`relaunch`). `notebook_main.py` already reads `/kaggle/input/**/hf_token.txt` automatically.
 
 ### 5.5 Recommended way to give the run an HF token
 Plan A (try first, costs nothing): **one platform-owned kernel with a UI-attached `HF_TOKEN` secret, re-pushed by the API**.
@@ -218,7 +213,7 @@ search, open) · Review (browse, player at timestamp, exclude) · Settings.
 ## 7. archive.org as a source (added 2026-12-01)
 
 Why: YouTube blocks Kaggle machines after ~1,500 downloads; archive.org has no bot check (see
-`youtube_fatwas/AUDIO-SOURCES.md`; e.g. item `fawzan-durus-cut`: 172 ZIPs, audio (صوتي) and video (مرئي) twins, file
+`youtube_fatwas/docs/AUDIO-SOURCES.md`; e.g. item `fawzan-durus-cut`: 172 ZIPs, audio (صوتي) and video (مرئي) twins, file
 names = the YouTube titles). Aim: one general method that handles most archive.org layouts; odd cases are handled
 by hand later, so don't over-engineer.
 

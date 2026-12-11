@@ -314,6 +314,7 @@ def test_runs_tab_mocked(monkeypatch):
 
 # ---- 4. Daleel -----------------------------------------------------------------------------------------------------
 def test_daleel_tab_mocked(monkeypatch):
+    monkeypatch.setattr(hub, "list_datasets", lambda: pd.DataFrame(columns=["repo", "private", "last_modified", "url"]))
     monkeypatch.setattr(daleel, "app_status", lambda: {"url": "http://127.0.0.1:7860", "up": False, "error": "x"})
     df, status = app.daleel_overview()
     assert isinstance(df, pd.DataFrame) and "not running" in status
@@ -368,7 +369,7 @@ def test_review_tab_real_reads_mocked_writes(monkeypatch):
 
 
 # ---- 6. Settings ---------------------------------------------------------------------------------------------------
-def test_settings_token_and_values(monkeypatch, capsys):
+def test_settings_token_and_values(monkeypatch, capsys, tmp_path):
     monkeypatch.setattr(hub, "api", lambda: SimpleNamespace(whoami=lambda: {
         "name": "Someone", "auth": {"accessToken": {"role": "write"}}}))
     with pytest.raises(gr.Error):
@@ -381,18 +382,25 @@ def test_settings_token_and_values(monkeypatch, capsys):
     box, status = app.clear_token()
     assert config.hf_token() is None and "cache login" in status
     vals = app.settings_values()
+    vals[0] = str(tmp_path)
     vals[3] = "user/my-kernel"
     vals[9] = 25
     vals[10] = "Friday"
+    vals[11] = "personal-hf-token"
     with pytest.raises(gr.Error):
         app.save_settings(*vals[:3], "no slash", *vals[4:])
+    with pytest.raises(gr.Error):
+        app.save_settings(str(tmp_path / "missing-daleel"), *vals[1:])
+    with pytest.raises(gr.Error):
+        app.save_settings(*vals[:11], "bad/dataset/ref")
     assert "Saved" in app.save_settings(*vals)
     s = config.load()
     assert s["kaggle_kernel"] == "user/my-kernel" and s["weekly_gpu_h"] == 25 and s["quota_reset_weekday"] == 4
+    assert s["kaggle_dataset_sources"] == "abderrahimzineddine/personal-hf-token"
     monkeypatch.setattr(kaggle_run, "account", lambda: {"ok": True, "username": "kuser", "auth_method": "ACCESS_TOKEN",
                                                         "message": ""})
     monkeypatch.setattr(app, "kaggle_quota", lambda refresh=False: None)
-    assert "kuser" in app.kaggle_status_html()
+    assert "kuser" in app.kaggle_status_html() and "personal-hf-token" in app.kaggle_status_html()
 
 
 def test_ui_builds_and_no_lambda_hides_a_generator():

@@ -1,6 +1,6 @@
 # Engine v5 on short fatwas: why hadith recall is low, and how to raise it
 
-Measured on the 100 reviewed Fawzan fatwas (`review/out/`), engine v5 normal profile with Open Hadith Data (OHD, 46,891
+Measured on the 100 reviewed Fawzan fatwas (`../review/out/`), engine v5 normal profile with Open Hadith Data (OHD, 46,891
 hadiths). Reproduce:
 
 ```bash

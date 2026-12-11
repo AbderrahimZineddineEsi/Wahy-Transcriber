@@ -40,10 +40,10 @@ Accounts:
 2. **Download full notebook**: the same two cells as an `.ipynb` file, to import on Kaggle (*File → Import notebook*).
 3. **Launch on Kaggle**: pushes the notebook as a new version of the kernel set in Settings
    (`kaggle kernels push --accelerator NvidiaTeslaT4`, internet on, private) and records it in the run history
-   (`~/.config/tadqeeq-platform/runs.json`). The button stays disabled until you tick that the kernel has the
-   `HF_TOKEN` secret. Kaggle attaches secrets per notebook, by hand, once: open the kernel → *Edit* →
-   *Add-ons → Secrets*. If the kernel does not exist yet, the first launch creates it and that run stops without the
-   token; attach the secret and launch again. Pointing Settings → kernel at the notebook you already use avoids this.
+   (`~/.config/tadqeeq-platform/runs.json`). Because Kaggle's API push does not retain UI-attached *Add-ons → Secrets*,
+   create one **private** Kaggle dataset holding `hf_token.txt` (your fine-grained HF write token) and enter its slug
+   in **Settings → Kaggle dataset sources** (e.g. `personal-hf-token`). Every Launch/Continue attaches it via
+   `dataset_sources`, and `notebook_main.py` reads `/kaggle/input/**/hf_token.txt` cleanly without logging it.
 
 YouTube blocks a Kaggle machine after about 1,500 downloads. The run then stops cleanly and saves. Use **Continue
 this run** (Runs tab) and start again: the dataset skips every video already done.
@@ -118,8 +118,7 @@ creating, visibility, deleting, excluding, the Kaggle push, and Daleel sync/sear
 
 ## Limitations
 
-- **Kaggle launch is not proven end to end.** Whether the `HF_TOKEN` secret stays attached to an API-pushed kernel is
-  still open (SPEC section 5). Copy settings cell is the safe path.
+- Kaggle launch authentication uses a private Kaggle dataset containing `hf_token.txt` (set in **Settings → Kaggle dataset sources**) because `kaggle kernels push` does not retain UI *Add-ons → Secrets*. For manual Kaggle UI runs without that dataset, **Copy settings cell** + *Save & Run All* uses `HF_TOKEN` from Secrets cleanly.
 - Kaggle status is coarse (queued / running / complete / error). Detailed progress comes from the `live/<run>.json`
   snapshots the farm uploads every ~5 minutes, so the first one appears a few minutes after the start.
 - "Continue this run" for a dataset run reuses its playlist, range and lecture settings, but not its TITLE_STRIP,

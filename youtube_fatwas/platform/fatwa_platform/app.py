@@ -802,7 +802,7 @@ def make_notebook_file(*vals) -> str:
 def launch_run(est, confirmed, *vals):
     """Generator -> launch result HTML."""
     if not confirmed:
-        raise gr.Error("Tick the box first: the kernel needs the HF_TOKEN secret attached once (see the note).")
+        raise gr.Error("Tick the box first: confirm HF_TOKEN dataset is set in Settings (or secret attached on Kaggle).")
     s = form_settings(*vals)
     yield note("⏳ Pushing the notebook to Kaggle (kaggle kernels push; ~10–30 s)…", "info")
     rec = kaggle_run.launch(s, estimate=est or None)
@@ -1284,8 +1284,11 @@ def kaggle_status_html() -> str:
     q = kaggle_quota(refresh=True)
     qs = (f"GPU quota: <b>{q['left_h']} h left</b> of {q['total_h']} h this week ({q['used_h']} used), "
           f"resets {esc(q['refresh_at'][:16].replace('T', ' '))} UTC" if q else "GPU quota: unknown")
+    ds_refs = kaggle_run.parse_dataset_sources()
+    ds_txt = ", ".join(f"<code>{esc(x)}</code>" for x in ds_refs) if ds_refs else "none"
     return note(f"Kaggle: logged in as <b>{esc(a['username'])}</b> ({esc(a['auth_method'])}). {qs}. "
-                f"Kernel used by Launch: <code>{esc(config.get('kaggle_kernel'))}</code>.", "ok")
+                f"Kernel used by Launch: <code>{esc(config.get('kaggle_kernel'))}</code> · "
+                f"Attached datasets: {ds_txt}.", "ok")
 
 
 @friendly("Checking the accounts")
@@ -1317,17 +1320,23 @@ def settings_values() -> list:
     s = config.load()
     return [s["daleel_repo"], s["daleel_url"], s["embedder_device"], s["kaggle_kernel"], s["default_dataset"],
             s["default_mode"], s["threshold_min"], s["slice_min"], s["overlap_s"], s["weekly_gpu_h"],
-            WEEKDAYS[int(s["quota_reset_weekday"]) % 7]]
+            WEEKDAYS[int(s["quota_reset_weekday"]) % 7], s.get("kaggle_dataset_sources", "")]
 
 
 @friendly("Saving the settings")
-def save_settings(daleel_repo, daleel_url, device, kernel, default_dataset, default_mode, thr, sl, ov, weekly, reset_day):
+def save_settings(daleel_repo, daleel_url, device, kernel, default_dataset, default_mode, thr, sl, ov, weekly,
+                  reset_day, dataset_sources=""):
     if not re.fullmatch(r"[\w.-]+/[\w.-]+", (kernel or "").strip()):
         raise gr.Error("Kernel slug: <kaggle user>/<kernel-name>, e.g. abderrahimzineddine/tadqeeq-fatwa-farm")
     if not os.path.isdir(daleel_repo or ""):
         raise gr.Error(f"Daleel repo folder not found: {daleel_repo}")
+    try:
+        ds_sources = kaggle_run.parse_dataset_sources(dataset_sources or "")
+    except ValueError as e:
+        raise gr.Error(str(e)) from e
     config.save({"daleel_repo": daleel_repo.strip(), "daleel_url": (daleel_url or "").strip() or "http://127.0.0.1:7860",
                  "embedder_device": device, "kaggle_kernel": kernel.strip(),
+                 "kaggle_dataset_sources": ", ".join(ds_sources),
                  "default_dataset": (default_dataset or "").strip(), "default_mode": default_mode,
                  "threshold_min": _num(thr, 20), "slice_min": _num(sl, 3), "overlap_s": _num(ov, 20),
                  "weekly_gpu_h": _num(weekly, 30), "quota_reset_weekday": WEEKDAYS.index(reset_day)})
@@ -1453,16 +1462,14 @@ table td, table th {unicode-bidi: plaintext}
   font-family: var(--font), 'Noto Naskh Arabic', sans-serif !important}
 """
 
-HELP_LAUNCH = """**One-time step before “Launch on Kaggle”.** Launch pushes the notebook as a new version of the kernel
-named in Settings (`{kernel}`) and runs it on GPU T4 ×2 with internet, private. The run needs your Hugging Face
-**write** token as the Kaggle secret `HF_TOKEN`, and Kaggle attaches secrets per notebook, by hand: open
-[the kernel on Kaggle](https://www.kaggle.com/code/{kernel}) → *Edit* → *Add-ons → Secrets* → tick `HF_TOKEN`
-(create it there once if needed) → *Save Version*. If the kernel does not exist yet, the first launch creates it and
-that run stops without the token: attach the secret, then launch again. Kaggle's API cannot attach secrets, and
-whether a secret attached in the UI stays attached after the next API push is **not verified yet** (tested
-2026-12-01): if a launched run says the token is missing, attach it again. **A GPU run can sit in `QUEUED` for a
-long time** (≈50 min in the test) before it starts; that is normal. Alternatives: an attached private Kaggle dataset holding `hf_token.txt`, or set the kernel in
-Settings to the notebook you already use (it already has the secret). Simplest: **Copy settings cell**."""
+HELP_LAUNCH = """**Before “Launch on Kaggle”.** Launch pushes the notebook as a new version of `{kernel}` on GPU T4 ×2 with
+internet, private (`kaggle kernels push`). Note: Kaggle's API push **does not retain** UI-attached *Add-ons → Secrets*,
+so for one-click CLI launches create one **private** Kaggle dataset holding `hf_token.txt` (your fine-grained HF
+write token) and enter its slug in **Settings → Kaggle dataset sources** (e.g. `personal-hf-token`). The runner reads
+`/kaggle/input/**/hf_token.txt` automatically without printing it. If you prefer *Add-ons → Secrets → `HF_TOKEN`*
+without a private dataset, use **Option 1 (Copy settings cell)** or **Option 2 (Download `.ipynb`)** and click
+*Save & Run All* on [the kernel on Kaggle](https://www.kaggle.com/code/{kernel}). **A GPU run can sit in `QUEUED`
+before starting**; that is normal."""
 
 
 def _cols(*names) -> pd.DataFrame:
@@ -1669,7 +1676,7 @@ def build() -> gr.Blocks:
                             nr_nb_file = gr.File(label="Notebook", interactive=False, visible=False)
                         with gr.Column():
                             gr.Markdown("**Option 3 · Launch via Kaggle CLI**")
-                            nr_launch_ok = gr.Checkbox(label="Kernel has HF_TOKEN secret attached")
+                            nr_launch_ok = gr.Checkbox(label="HF_TOKEN dataset is set in Settings (or running via UI)")
                             nr_launch = gr.Button("Launch on Kaggle", variant="stop", interactive=False)
                     nr_cell = gr.Code(language="python", label="Settings cell (use copy icon at top right)",
                                       interactive=False, lines=14, visible=False)
@@ -1798,6 +1805,9 @@ def build() -> gr.Blocks:
                                              info="cuda needs ~1.2 GB VRAM")
                     with gr.Row():
                         st_kernel = gr.Textbox(vals[3], label="Kaggle kernel (user/slug)")
+                        st_ds_sources = gr.Textbox(vals[11], label="Kaggle dataset sources (optional)",
+                                                   placeholder="personal-hf-token, cookies-dataset",
+                                                   info="Private Kaggle datasets attached on Launch (e.g. hf_token.txt / cookies.txt)")
                         st_default_ds = gr.Textbox(vals[4], label="Default dataset")
                     with gr.Row():
                         st_mode = gr.Radio(["fatwa", "lecture", "auto"], value=vals[5], label="Default mode")
@@ -1923,7 +1933,8 @@ def build() -> gr.Blocks:
         st_token.submit(save_token, inputs=st_token, outputs=[st_token, st_hf])
         st_token_clear.click(clear_token, outputs=[st_token, st_hf])
         st_save.click(save_settings, inputs=[st_daleel, st_daleel_url, st_device, st_kernel, st_default_ds, st_mode,
-                                             st_thr, st_slice, st_overlap, st_weekly, st_reset], outputs=st_msg)
+                                             st_thr, st_slice, st_overlap, st_weekly, st_reset, st_ds_sources],
+                      outputs=st_msg)
     return demo
 
 

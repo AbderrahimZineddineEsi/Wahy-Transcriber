@@ -1,8 +1,8 @@
 # 500 Fawzan fatwas: engine, Laya and Daleel
 
 The first 500 videos of the playlist, run on 2026-11-30 with **engine v5 + fix 1** (`FIX-1-cue-after-honorific.md`),
-Open Hadith Data and Laya r6 v3_mixed, then reviewed by Sonnet agents (13 batches, `review/out/`). Snapshots after
-each chunk are in `data/reports/report_at_{300..500}.json`; the Daleel retrieval checks in `data/daleel_checks/`.
+Open Hadith Data and Laya r6 v3_mixed, then reviewed by Sonnet agents (13 batches, `../review/out/`). Snapshots after
+each chunk are in `../data/reports/report_at_{300..500}.json`; the Daleel retrieval checks in `../data/daleel_checks/`.
 
 ## Ground truth
 
@@ -26,7 +26,7 @@ the verse («إن الله سميع بصير» → الحج 75, «من قاتل 
 Measured against your principle (the engine should favour recall, Laya removes false positives), the engine is
 the wrong way round: precision 0.89, recall 0.61. 37 hadiths never reach Laya.
 
-What the 37 misses look like (full list: `data/report.json` → `engine_missed`):
+What the 37 misses look like (full list: `../data/report.json` → `engine_missed`):
 - **Short, famous, said word for word, and in the corpus.** «من مس ذكره فليتوضأ», «إن الله طيب لا يقبل إلا طيبا»,
   «إنما هو بضعة منك» (missed twice), «خلق آدم على صورة الرحمن» (twice), «يد الله مع الجماعة», «العظمة إزاري
   والكبرياء ردائي», «أفضل الصلاة بعد المكتوبة قيام الليل», «لا شخص أغير من الله». This is the bulk. They are made of
@@ -70,7 +70,7 @@ misses and 21 are Laya rejections.
 GPU: Whisper and Laya peak at 1.6 GB VRAM, the Daleel embedder at 2.5 GB. **RAM is the real limit**: twice,
 `systemd-oomd` killed the editor's whole scope (server, jobs and session together) when the server and a second
 model ran at once. With zram the laptop has about 4 GB to spare. Since then everything has run through
-`scripts/pipeline.sh`, one heavy job at a time, each in its own capped systemd unit.
+`../scripts/pipeline.sh`, one heavy job at a time, each in its own capped systemd unit.
 
 ## Daleel
 
@@ -111,7 +111,7 @@ model ran at once. With zram the laptop has about 4 GB to spare. Since then ever
 1. **Fix 1 first:** traced the miss with `engine_diag.mjs`, fixed it in `v5.js` behind `fix.cueAfterFree`, pinned it
    with `engine/src/v5-fatwas.test.ts`, and checked golden + engine suite + `tsc`. Then traced the root cause by dumping
    the candidate's alignment («الله» ≈ «الصلاه»).
-2. **Videos 101–500 in 50-video chunks** with `scripts/pipeline.sh 0:300 300:350 … 450:500`, a systemd unit:
+2. **Videos 101–500 in 50-video chunks** with `../scripts/pipeline.sh 0:300 300:350 … 450:500`, a systemd unit:
    server unit (transcribe → detect → Laya → collect), then the server is stopped and the Daleel embed and retrieval
    checks run in capped units. `run_tadqeeq.py` merges `state.json` per key under a lock, so phases can overlap safely.
 3. **Reviews in the cloud, overlapping the local work:** after each chunk, `review_tools.py packets --first N` then a

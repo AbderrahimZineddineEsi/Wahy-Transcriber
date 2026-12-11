@@ -217,7 +217,7 @@ def read_jsonl(path: Path | None) -> list[dict]:
 
 
 def run_stats(repo: str, run_id: str, refresh: bool = False) -> dict:
-    """Quality numbers of one run (KAGGLE-RUN-1.md's table): fatwas, audio minutes, fatwas with a finding, findings
+    """Quality numbers of one run (docs/KAGGLE-RUN-1.md's table): fatwas, audio minutes, fatwas with a finding, findings
     and Laya verdicts by type, words per second (p5 / median), very sparse transcripts, title/answer mismatch flags,
     passages (lecture runs), the farm's counts and wall time. Downloads and caches the run's files."""
     rows = read_jsonl(run_file(repo, run_id, "tadqeeq/fatwas.jsonl", refresh))

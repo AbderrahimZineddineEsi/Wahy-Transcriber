@@ -43,6 +43,7 @@ DEFAULTS: dict = {
     "embedder_device": "cpu",                        # search worker: cpu (default) or cuda
     "kaggle_user": "abderrahimzineddine",
     "kaggle_kernel": "abderrahimzineddine/tadqeeq-fatwa-farm",
+    "kaggle_dataset_sources": "",                    # private Kaggle datasets attached on Launch (e.g. personal-hf-token)
     "kaggle_accelerator": "NvidiaTeslaT4",           # T4 x2
     "weekly_gpu_h": 30.0,                            # Kaggle's free GPU quota per week
     "quota_reset_weekday": 5,                        # 0=Monday ... 5=Saturday (Kaggle resets the quota weekly)

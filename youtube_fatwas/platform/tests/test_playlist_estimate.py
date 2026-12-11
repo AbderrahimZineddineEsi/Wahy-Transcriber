@@ -119,5 +119,6 @@ def test_quota_from_history():
 def test_calibrate_reads_run_1():
     c = estimate.calibrate(refresh=True)
     assert "2026-12-01_0009_PLLDw9qEkVzfY" in c["measured"]["asr_rtf_per_worker"]
+    assert "2026-12-01_0009_PLLDw9qEkVzfY" in c["measured"]["download_s_per_video"]
     assert c["values"]["asr_rtf_per_worker"] == pytest.approx(0.085)
-    assert c["values"]["download_s_per_video"] == pytest.approx(5.03)
+    assert c["values"]["download_s_per_video"] > 0

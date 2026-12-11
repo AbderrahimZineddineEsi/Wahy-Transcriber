@@ -112,9 +112,9 @@ exec(compile(open(_main, encoding="utf-8").read(), _main, "exec"), globals())
 
 def notebook(settings: dict | None = None) -> dict:
     """The whole .ipynb (as a dict): the settings cell and the runner, for a T4 ×2 with internet."""
-    def code(src: str) -> dict:
-        return {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": src}
-    return {"cells": [code(settings_cell(settings)), code(runner_cell())],
+    def code(cid: str, src: str) -> dict:
+        return {"id": cid, "cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": src}
+    return {"cells": [code("settings", settings_cell(settings)), code("runner", runner_cell())],
             "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
                          "language_info": {"name": "python"},
                          "kaggle": {"accelerator": "nvidiaTeslaT4", "isInternetEnabled": True, "isGpuEnabled": True}},

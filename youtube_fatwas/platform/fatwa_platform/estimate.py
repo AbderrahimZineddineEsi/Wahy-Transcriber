@@ -13,7 +13,7 @@ it), so a big playlist needs several sessions; each blocked session also loses t
 archive.org has no bot check: an archive.org run needs more sessions only for the 12 h cap / BUDGET_H.
 
 `calibrate()` reads every run's summary.json / build.json on the Hub and replaces the defaults (measured on Kaggle
-run 1, KAGGLE-RUN-1.md) with what was measured; values that no run measured keep their default. A run whose summary
+run 1, docs/KAGGLE-RUN-1.md) with what was measured; values that no run measured keep their default. A run whose summary
 says `source: archive` calibrates the archive.org download speed (bytes of its done files from its playlist.json /
 the summed per-file download seconds over its download workers), never the YouTube one.
 Weekly quota: Kaggle gives 30 GPU hours a week; the hours used this week come from the platform's run history.
@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import json
 import math
+import statistics
 import time
 from datetime import datetime, timedelta, timezone
 
@@ -55,8 +56,8 @@ _CAL_TTL_S = 6 * 3600
 
 
 def _median(xs: list[float]) -> float | None:
-    xs = sorted(x for x in xs if x is not None)
-    return xs[len(xs) // 2] if xs else None
+    vals = [x for x in xs if x is not None]
+    return statistics.median(vals) if vals else None
 
 
 def _archive_mb_s(repo: str, rid: str, summary: dict) -> float | None:

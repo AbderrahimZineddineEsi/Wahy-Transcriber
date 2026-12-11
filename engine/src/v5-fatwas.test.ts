@@ -1,4 +1,4 @@
-// Engine v5 regressions from the YouTube fatwa review (youtube_fatwas/ENGINE_REVIEW.md). They need the real corpus and
+// Engine v5 regressions from the YouTube fatwa review (youtube_fatwas/docs/ENGINE_REVIEW.md). They need the real corpus and
 // the Open Hadith Data source (git-ignored; ./run.sh fetches the corpus, the Corpora screen prepares OHD), because a
 // near miss depends on the whole corpus's word weights. Without them the test is skipped and says so.
 import fs from "node:fs";
