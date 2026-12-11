@@ -1,0 +1,115 @@
+{
+ "metadata": {
+  "identifier": "Silsilat_Al-Huda_Wan-Noor",
+  "mediatype": "audio",
+  "collection": [
+   "audio_islamic",
+   "audio_religion"
+  ],
+  "creator": "الشيخ محمد ناصر الدين الألباني رحمه الله",
+  "title": "(PDF + MP3) سلسلة الهدى والنور"
+ },
+ "files": [
+  {
+   "name": "H0001.mp3",
+   "source": "original",
+   "format": "VBR MP3",
+   "length": "5232.46",
+   "height": "0",
+   "width": "0",
+   "mtime": "1409651679",
+   "size": "20929831",
+   "md5": "97ceca127d2f67dba52459d3cad3b6cb",
+   "crc32": "57d2a869",
+   "sha1": "490fe01f1d4b9d2e322053832e0fd34a30b0c95c",
+   "artist": "ãÍãÏ äÇÕÑ ÇáÏíä ÇáÃáÈÇäí"
+  },
+  {
+   "name": "H0001.ogg",
+   "source": "derivative",
+   "format": "Ogg Vorbis",
+   "original": "H0001.mp3",
+   "mtime": "1514402270",
+   "size": "22200138",
+   "md5": "4fcfea429877ab05ea9d1ea83b5c077f",
+   "crc32": "9d6b4f6b",
+   "sha1": "fbed41fea62258fa2a56abe9ddf0b2ec830ce74d",
+   "length": "5232.17",
+   "height": "0",
+   "width": "0"
+  },
+  {
+   "name": "H0001.pdf",
+   "source": "original",
+   "format": "Text PDF",
+   "mtime": "1409758055",
+   "size": "263117",
+   "md5": "b4943648bc62ae65b41ee150530283ae",
+   "crc32": "9cb3f723",
+   "sha1": "41f144604b5f0ad6020679e0d085d9d1eb677350"
+  },
+  {
+   "name": "H0001.png",
+   "source": "derivative",
+   "format": "PNG",
+   "original": "H0001.mp3",
+   "mtime": "1514402543",
+   "size": "6968",
+   "md5": "72591fe392f5bfea6044af11100c9ee8",
+   "crc32": "35edb0c9",
+   "sha1": "58509c6f6b1df4edb7a0189cb60ab6946dc14856"
+  },
+  {
+   "name": "H0001_djvu.txt",
+   "source": "derivative",
+   "format": "DjVuTXT",
+   "original": "H0001_djvu.xml",
+   "mtime": "1514472419",
+   "size": "22726",
+   "md5": "76d28f4deca0cdd204ccf28ce028919e",
+   "crc32": "0912d18b",
+   "sha1": "ed6efef7b62ae88ee664a9a901fff8c6ad5124ca"
+  },
+  {
+   "name": "H0002.mp3",
+   "source": "original",
+   "format": "VBR MP3",
+   "length": "3509.19",
+   "height": "0",
+   "width": "0",
+   "mtime": "1409681181",
+   "size": "14036744",
+   "md5": "0ebb909179c27efe84cd45b1d6577a70",
+   "crc32": "cac1f4f8",
+   "sha1": "d50dcb6e2e05b9f29cae6cbbf51ab082b74570f3",
+   "artist": "ãÍãÏ äÇÕÑ ÇáÏíä ÇáÃáÈÇäí"
+  },
+  {
+   "name": "H0002.ogg",
+   "source": "derivative",
+   "format": "Ogg Vorbis",
+   "original": "H0002.mp3",
+   "mtime": "1514402008",
+   "size": "15355461",
+   "md5": "ebfa41ccc15b65582e65d809062efad1",
+   "crc32": "5430b010",
+   "sha1": "4d0e222b530b73f8c785a31937489602ba34ccfd",
+   "length": "3508.9",
+   "height": "0",
+   "width": "0"
+  },
+  {
+   "name": "__ia_thumb.jpg",
+   "source": "original",
+   "mtime": "1546594222",
+   "size": "2137",
+   "md5": "57148fae79a8b9f8d6b479180181a7f9",
+   "crc32": "35fa5f9a",
+   "sha1": "30993876321e1e4881d6cd015e10a14e26841f0d",
+   "format": "Item Tile",
+   "rotation": "0"
+  }
+ ],
+ "dir": "/35/items/Silsilat_Al-Huda_Wan-Noor",
+ "server": "ia600604.us.archive.org"
+}

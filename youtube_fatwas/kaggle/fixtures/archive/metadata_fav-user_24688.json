@@ -1,0 +1,27 @@
+{
+ "metadata": {
+  "mediatype": "collection",
+  "identifier": "fav-user_24688",
+  "title": "محاضرات الفرقة الثالثة شعبة الشريعة الإسلامية "
+ },
+ "files": [
+  {
+   "name": "fav-user_24688_archive.torrent",
+   "source": "metadata",
+   "btih": "21ba71c53e18da3a951acf56e03bc012b3581df7",
+   "mtime": "1587296468",
+   "size": "1467",
+   "md5": "236b9315549701a2b185da1255074d9f",
+   "crc32": "108a92a2",
+   "sha1": "b466974e6b5d45f6b3e089da448f75fa7a11c362",
+   "format": "Archive BitTorrent"
+  },
+  {
+   "name": "fav-user_24688_files.xml",
+   "source": "original",
+   "format": "Metadata",
+   "md5": "61983607c7cb91449c925d1852438bd9",
+   "summation": "md5"
+  }
+ ]
+}

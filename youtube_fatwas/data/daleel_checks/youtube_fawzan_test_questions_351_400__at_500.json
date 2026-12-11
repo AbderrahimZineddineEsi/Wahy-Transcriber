@@ -1,0 +1,49 @@
+{
+ "questions": 5,
+ "corpus": 40146,
+ "device": "cuda",
+ "dtype": "fp32",
+ "within_source": {
+  "hit@1": 0.6,
+  "hit@3": 0.8,
+  "hit@5": 0.8
+ },
+ "overall": {
+  "hit@1": 0.2,
+  "hit@5": 0.2,
+  "hit@20": 0.8,
+  "median_rank": 13.0
+ },
+ "rows": [
+  {
+   "question": "أعمل في الدهان وبقي على يدي أثر طلاء جاف هل وضوئي صحيح؟",
+   "rank_overall": 17,
+   "rank_in_source": 3,
+   "top1_overall": "Ibn Baz: حكم طلاء الأظافر بالمناكير والحناء"
+  },
+  {
+   "question": "لو بدأت بمسح كفي قبل وجهي في التيمم هل يجزئ؟",
+   "rank_overall": 6,
+   "rank_in_source": 1,
+   "top1_overall": "Ibn Baz: كيف يتيمم من بيده جِبْس؟ وما حد الوجه؟"
+  },
+  {
+   "question": "هل الدهر اسم من أسماء الله وما معنى حديث أنا الدهر؟",
+   "rank_overall": 1,
+   "rank_in_source": 1,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): هل يجوز تسمية الله سبحانه وتعالى بالدهر، وما هو الدهر؟"
+  },
+  {
+   "question": "هل نقول خمس رجال أم خمسة رجال؟",
+   "rank_overall": 244,
+   "rank_in_source": 9,
+   "top1_overall": "Ibn Baz: معنى \"يكون لخمسين امرأة قَيِّم\" في الحديث"
+  },
+  {
+   "question": "متى ينتهي التيمم هل بخروج الوقت أم بنواقض الوضوء؟",
+   "rank_overall": 13,
+   "rank_in_source": 1,
+   "top1_overall": "Al-Lajnah Ad-Daimah: مبطلات التيمم"
+  }
+ ]
+}

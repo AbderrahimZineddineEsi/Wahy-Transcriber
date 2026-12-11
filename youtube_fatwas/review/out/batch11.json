@@ -1,0 +1,940 @@
+[
+ {
+  "video_id": "xgfO1VQyXB0",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "إن ربكم ليس بأعور",
+    "excerpt": "وإن ربكم ليس بأعور",
+    "finding_id": null
+   },
+   {
+    "type": "QURAN",
+    "ref": "طه 39",
+    "excerpt": "ولتصنع على عيني",
+    "finding_id": 195
+   }
+  ],
+  "findings": [
+   {
+    "id": 195,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "XElg-_Gj1uw",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "حديث اللمعة: أمره أن يحسن وضوءه",
+    "excerpt": "رأى رجلاً في قدمه لمع قدر الدرهم",
+    "finding_id": 196
+   }
+  ],
+  "findings": [
+   {
+    "id": 196,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "PDrzNd7B6Ew",
+  "asr_quality": "poor",
+  "asr_note": "garbled opening, partly unintelligible",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "qIFeDCsKjH8",
+  "asr_quality": "fair",
+  "asr_note": "\"الأرش\" for العرش",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "البقرة 29",
+    "excerpt": "ثم استوى إلى السماء",
+    "finding_id": 197
+   }
+  ],
+  "findings": [
+   {
+    "id": 197,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": "Laya said FALSE but it is a real verse quote"
+   }
+  ]
+ },
+ {
+  "video_id": "gBrHWnOHkzM",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "54aekEJJFUs",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "u-Uk6vdgMdo",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "قلوب العباد بين أصبعين من أصابع الرحمن",
+    "excerpt": "إن قلوب العباد بين أصبعين من أصابع الله",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "TCWMdU4P95U",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "fkKmyV9oMSU",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": [
+   {
+    "id": 198,
+    "real_quote": false,
+    "ref_ok": null,
+    "laya_ok": null,
+    "boundary_ok": null,
+    "note": "descriptive term (العلماء الراسخون), not a quote"
+   }
+  ]
+ },
+ {
+  "video_id": "A0_OSF_I8ec",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "DHIKR",
+    "ref": "اللهم يا مقلب القلوب",
+    "excerpt": "اللهم يا مقلب القلوب",
+    "finding_id": null
+   },
+   {
+    "type": "HADITH",
+    "ref": "القلوب بين أصبعين من أصابع الرحمن",
+    "excerpt": "وأن القلوب بين أصبعين من أصابع الرحمن",
+    "finding_id": 199
+   },
+   {
+    "type": "QURAN",
+    "ref": "النساء 58",
+    "excerpt": "إن الله كان سميعاً بصيراً",
+    "finding_id": 200
+   }
+  ],
+  "findings": [
+   {
+    "id": 199,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 200,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "y2b0js5aOJg",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "N_KDBQ4lhss",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الأعراف 54",
+    "excerpt": "ثم استوى على العرش",
+    "finding_id": 201
+   }
+  ],
+  "findings": [
+   {
+    "id": 201,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "dJYSvga1G2c",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "tuq94tXlYy4",
+  "asr_quality": "fair",
+  "asr_note": "a few garbled words (القيط)",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "النحل 60 / الروم 27",
+    "excerpt": "ولله المثل الأعلى",
+    "finding_id": 202
+   },
+   {
+    "type": "QURAN",
+    "ref": "الروم 27",
+    "excerpt": "ولله المثل الأعلى للسماوات والأرض، وهو العزيز الحكيم",
+    "finding_id": 203
+   }
+  ],
+  "findings": [
+   {
+    "id": 202,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": "first mention of the phrase; the full verse is Rum 27"
+   },
+   {
+    "id": 203,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "aS7bTrHeWmI",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "سبعة يظلهم الله في ظله",
+    "excerpt": "سبعة يضلهم الله في ظله، يوم لا ظل إلا ظله",
+    "finding_id": 204
+   }
+  ],
+  "findings": [
+   {
+    "id": 204,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "Aem78VwF4nw",
+  "asr_quality": "fair",
+  "asr_note": "hallucinated tail \"ترجمة نانسي قنقر\"; some garbling",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "القلم 42",
+    "excerpt": "في قوله سبحانه وتعالى يوم يُكشف عن ساقٍ",
+    "finding_id": 205
+   },
+   {
+    "type": "QURAN",
+    "ref": "القلم 42",
+    "excerpt": "قال يوم يُكشف عن ساقٍ",
+    "finding_id": 206
+   }
+  ],
+  "findings": [
+   {
+    "id": 205,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 206,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "9fVIUODLY1c",
+  "asr_quality": "fair",
+  "asr_note": "hallucinated tail \"ترجمة نانسي قنقر\"",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "4mUTYraZsWY",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "sV3Yz0GI77k",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "LEJJS_MsIAk",
+  "asr_quality": "fair",
+  "asr_note": "garbled repeated tail",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "ljdwQdjPHq4",
+  "asr_quality": "fair",
+  "asr_note": "النار for النهار",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "وأنا الدهر أقلب الليل والنهار",
+    "excerpt": "وأنا الدهر أقلب الليل والنار",
+    "finding_id": 207
+   },
+   {
+    "type": "HADITH",
+    "ref": "بيدي الأمر أقلب الليل والنهار",
+    "excerpt": "وأن الدهر بيدي الأمر",
+    "finding_id": null
+   }
+  ],
+  "findings": [
+   {
+    "id": 207,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": false,
+    "note": "misses وأنا at start and overruns into the sheikh's explanation"
+   }
+  ]
+ },
+ {
+  "video_id": "yPiS-rgHJQQ",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "X513a-1Vfhc",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "BrXYbau9z6s",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": [
+   {
+    "id": 208,
+    "real_quote": false,
+    "ref_ok": null,
+    "laya_ok": null,
+    "boundary_ok": null,
+    "note": "paraphrase of أرسل إلينا رسولا"
+   }
+  ]
+ },
+ {
+  "video_id": "IVDQpEa0xK0",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "يبسط يده بالليل ليتوب مسيء النهار",
+    "excerpt": "يبسط كفيه ليتوب مسيء النهار",
+    "finding_id": 209
+   }
+  ],
+  "findings": [
+   {
+    "id": 209,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "I4iY7CN3Tvs",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "من مس ذكره فليتوضأ",
+    "excerpt": "من مس ذكره فليتوضى",
+    "finding_id": null
+   },
+   {
+    "type": "HADITH",
+    "ref": "إنما هو بضعة منك",
+    "excerpt": "إنما هو بضعة منك",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "wpxg4QgDKIo",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "UbfkooN2Wnw",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "إذا قام أحدكم إلى الصلاة فإن الله قبل وجهه",
+    "excerpt": "إذا قام أحدكم إلى الصلاة فإن الله قبل وجهه",
+    "finding_id": null
+   },
+   {
+    "type": "HADITH",
+    "ref": "أقرب ما يكون العبد من ربه وهو ساجد",
+    "excerpt": "أقرب ما يكون العبد من ربه وهو ساجد",
+    "finding_id": 210
+   },
+   {
+    "type": "HADITH",
+    "ref": "أقرب ما يكون العبد من ربه وهو ساجد",
+    "excerpt": "أقرب ما يكون العبد من ربه وهو ساجد",
+    "finding_id": 211
+   }
+  ],
+  "findings": [
+   {
+    "id": 210,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 211,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 212,
+    "real_quote": false,
+    "ref_ok": null,
+    "laya_ok": null,
+    "boundary_ok": null,
+    "note": "sheikh's own creed wording, not a quoted hadith"
+   }
+  ]
+ },
+ {
+  "video_id": "oeUQX9LfP_U",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الأنعام 18",
+    "excerpt": "وهو القاهر فوق عباده",
+    "finding_id": 213
+   }
+  ],
+  "findings": [
+   {
+    "id": 213,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "KBy-6GDHs-0",
+  "asr_quality": "fair",
+  "asr_note": "garbled words (استنبول/القصاب)",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الزخرف 12",
+    "excerpt": "وجعل لكم من الفلك والأنعام ما تركبون",
+    "finding_id": 214
+   },
+   {
+    "type": "QURAN",
+    "ref": "الزخرف 13",
+    "excerpt": "وتذكروا نعمة رب إذا استويتم عليه",
+    "finding_id": null
+   },
+   {
+    "type": "QURAN",
+    "ref": "الزخرف 13",
+    "excerpt": "لتستووا على ظهوره، ثم تذكروا نعمة ربكم إذا استويتم عليه",
+    "finding_id": 215
+   },
+   {
+    "type": "QURAN",
+    "ref": "الفتح 29",
+    "excerpt": "استوى على سوقه",
+    "finding_id": 216
+   }
+  ],
+  "findings": [
+   {
+    "id": 214,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 215,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 216,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "b903RVLZob8",
+  "asr_quality": "fair",
+  "asr_note": "minor slips",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "P1W-uMF1m9M",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الشورى 11",
+    "excerpt": "ليس كمثله شيء",
+    "finding_id": 217
+   },
+   {
+    "type": "QURAN",
+    "ref": "النحل 74",
+    "excerpt": "لا تضربوا لله الأمثال",
+    "finding_id": 218
+   },
+   {
+    "type": "QURAN",
+    "ref": "الشورى 11",
+    "excerpt": "وهو السميع البصير",
+    "finding_id": 217
+   }
+  ],
+  "findings": [
+   {
+    "id": 217,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": false,
+    "note": "overruns into sheikh commentary after ليس كمثله شيء"
+   },
+   {
+    "id": 218,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "rbMhuGPGxoM",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "إن الله قبل وجهه",
+    "excerpt": "فإن الله قبل وجهه",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "D_7z5LFHrFE",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "e4rcqHQDre0",
+  "asr_quality": "fair",
+  "asr_note": "some garbling",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "6zACydR5_gA",
+  "asr_quality": "fair",
+  "asr_note": "garbled ending",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "المائدة 116",
+    "excerpt": "تعلم ما في نفسي ولا أعلم ما في نفسك",
+    "finding_id": 219
+   },
+   {
+    "type": "QURAN",
+    "ref": "آل عمران 30",
+    "excerpt": "ويحذركم الله نفسه",
+    "finding_id": 220
+   }
+  ],
+  "findings": [
+   {
+    "id": 219,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": "Laya said FALSE but it is a real verse quote"
+   },
+   {
+    "id": 220,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "rbg6Yw1sWHw",
+  "asr_quality": "fair",
+  "asr_note": "minor slips",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الفتح 10",
+    "excerpt": "يد الله فوق أيديهم",
+    "finding_id": 221
+   }
+  ],
+  "findings": [
+   {
+    "id": 221,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": "Laya said FALSE but it is a real verse quote"
+   },
+   {
+    "id": 222,
+    "real_quote": false,
+    "ref_ok": null,
+    "laya_ok": null,
+    "boundary_ok": null,
+    "note": "sheikh's own comment, not a quote"
+   }
+  ]
+ },
+ {
+  "video_id": "rPoZnlfhVU8",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "M6jnrNOdydo",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "S2TWxO17lKE",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "nqptNaQPz-E",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الإخلاص 3-4",
+    "excerpt": "لم يلد ولم يولد ولم يكن له",
+    "finding_id": 223
+   }
+  ],
+  "findings": [
+   {
+    "id": 223,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": false,
+    "note": "stops before ولم يكن له"
+   }
+  ]
+ },
+ {
+  "video_id": "jDXWCtTMhek",
+  "asr_quality": "fair",
+  "asr_note": "minor slips",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "خلق آدم على صورة الرحمن",
+    "excerpt": "حديث خلق آدم على صورة الرحمن",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "i89V5SUOj6s",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "pHuqr24WpAk",
+  "asr_quality": "fair",
+  "asr_note": "colloquial garbling",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "فاطر 41",
+    "excerpt": "إن الله يمسك السماوات والأرض أن تزوله",
+    "finding_id": 224
+   }
+  ],
+  "findings": [
+   {
+    "id": 224,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "OULmoafLGaA",
+  "asr_quality": "fair",
+  "asr_note": "garbled repeat",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "lD6Xwouxgzg",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "المائدة 6",
+    "excerpt": "وامسحوا بوجوهكم وأيديكم منه",
+    "finding_id": 225
+   },
+   {
+    "type": "QURAN",
+    "ref": "البقرة 158",
+    "excerpt": "إن الصفا والمروة من شعائر الله",
+    "finding_id": 226
+   },
+   {
+    "type": "HADITH",
+    "ref": "ابدؤوا بما بدأ الله به",
+    "excerpt": "أبدأ بما بدأ الله به، فبدأ بالصفا",
+    "finding_id": 227
+   }
+  ],
+  "findings": [
+   {
+    "id": 225,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 226,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 227,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": false,
+    "note": "misses أبدأ at start"
+   }
+  ]
+ },
+ {
+  "video_id": "NrW4CR4EA7M",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "البقرة 255",
+    "excerpt": "لا تأخذه سنة ولا نوم",
+    "finding_id": 228
+   }
+  ],
+  "findings": [
+   {
+    "id": 228,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "RfkT3mKLpFw",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "__-tu4sRcr0",
+  "asr_quality": "fair",
+  "asr_note": "minor slips",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "إن الله خلق آدم على صورة الرحمن",
+    "excerpt": "إن الله خلق آدم على سورة الرحمن",
+    "finding_id": null
+   }
+  ],
+  "findings": [
+   {
+    "id": 229,
+    "real_quote": false,
+    "ref_ok": null,
+    "laya_ok": null,
+    "boundary_ok": null,
+    "note": "term in discussion, not a quote"
+   },
+   {
+    "id": 230,
+    "real_quote": false,
+    "ref_ok": null,
+    "laya_ok": null,
+    "boundary_ok": null,
+    "note": "term in discussion, not a quote"
+   }
+  ]
+ },
+ {
+  "video_id": "Ll4yePv-DKQ",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ }
+]

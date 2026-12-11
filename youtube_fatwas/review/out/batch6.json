@@ -1,0 +1,375 @@
+[
+ {
+  "video_id": "pLetZiIrt0s",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "dGF3eZ_9fr0",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "KR_Dv-SXoRs",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "FSRBwt_WD6A",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "NkLzMB-s268",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الأنعام 17 / يونس 107",
+    "excerpt": "يريدن الله بضر فلا كاسف له",
+    "finding_id": 98
+   }
+  ],
+  "findings": [
+   {
+    "id": 98,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": false,
+    "note": "misses the start (يمسسك)"
+   }
+  ]
+ },
+ {
+  "video_id": "VeGcm6XZKzI",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "البقرة 255",
+    "excerpt": "الله لا إله إلا هو الحي القيوم",
+    "finding_id": 100
+   }
+  ],
+  "findings": [
+   {
+    "id": 99,
+    "real_quote": false,
+    "ref_ok": null,
+    "laya_ok": null,
+    "boundary_ok": null,
+    "note": "question wording describing the topic, not a quote"
+   },
+   {
+    "id": 100,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 101,
+    "real_quote": false,
+    "ref_ok": null,
+    "laya_ok": null,
+    "boundary_ok": null,
+    "note": "same words as the verse, not the hadith"
+   }
+  ]
+ },
+ {
+  "video_id": "LkX2IufVKQs",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "9-eV3AeKgj8",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "Jk3jpC63fhY",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "bSqHqdplo90",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "xHDomCHtm5k",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "k4Nu35Jgww4",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "ZmPjp94FPJE",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "Bgl1Ia_wpc0",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "LLyE6wYbSMY",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "z6zLS6ixK-8",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "العظمة إزاري والكبرياء ردائي",
+    "excerpt": "العظمة إزاري والكبرياء ردائي",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "MInJYeDdQS8",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "qfWcFbjpCAc",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "6a_CqbjWKh4",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "ebPQjFPrumk",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "MbAlmoANS_o",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "r1yYh9vW8f4",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "KbpICYfboC4",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "صلاة الليل مثنى مثنى",
+    "excerpt": "يصلي صلاة الليل مثنى مثنى",
+    "finding_id": 102
+   },
+   {
+    "type": "HADITH",
+    "ref": "أفضل الصلاة بعد المكتوبة قيام الليل",
+    "excerpt": "أفضل الصلاة بعد المكتوبة قيام الليل",
+    "finding_id": null
+   },
+   {
+    "type": "HADITH",
+    "ref": "إذا أم أحدكم الناس فليخفف",
+    "excerpt": "أيكم أم الناس فليخفف فإن فيهم الكبير والمريض",
+    "finding_id": 103
+   }
+  ],
+  "findings": [
+   {
+    "id": 102,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 103,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "5O5qCRZferk",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "UOijUKtFmsQ",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [
+   {
+    "type": "DHIKR",
+    "ref": "اللهم اشف أنت الشافي",
+    "excerpt": "اللهم شفي أنت الشافي",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "qqq2_ErNBvk",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "oEtl5spkz5A",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "مريم 40",
+    "excerpt": "إننا نحن نرث الأرض",
+    "finding_id": 104
+   }
+  ],
+  "findings": [
+   {
+    "id": 104,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "R8kt-dLv9Ng",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "oWKPCxGQv_o",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "d-7uy_iLY9o",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "lX_vU8pwWO4",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "hAhM2iZIsqs",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "b90qEZxhvjY",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "YzhclP42ptI",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "erZcvBXAocc",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "VREbSYmbys0",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "eWV-WHEs0eY",
+  "asr_quality": "fair",
+  "asr_note": "spelling slips, readable",
+  "gt_quotes": [],
+  "findings": []
+ }
+]

@@ -1,0 +1,23 @@
+{
+ "response": {
+  "numFound": 3,
+  "start": 0,
+  "docs": [
+   {
+    "identifier": "1_20200404_20200404_2008",
+    "mediatype": "audio",
+    "title": "المحاضرة الأولى شرح حديث الجماع في نهار رمضان 1"
+   },
+   {
+    "identifier": "20200402_20200402_1801",
+    "mediatype": "audio",
+    "title": "المحاضرة الأولى في الفقه الحنفي دراسة نصية من كتاب الهداية"
+   },
+   {
+    "identifier": "textual_study_of_hanafi_jurisprudence_3_shariah",
+    "mediatype": "texts",
+    "title": "الدراسة النصية للفرقة الثالثة شريعة حنفي"
+   }
+  ]
+ }
+}

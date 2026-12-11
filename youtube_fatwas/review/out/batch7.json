@@ -1,0 +1,474 @@
+[
+ {
+  "video_id": "BN7hdz4UmBw",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "S2a43ycag3I",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "NihbGId022g",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "اللهم لا تجعل قبري وثنا يعبد",
+    "excerpt": "اللهم لا تجعل قبري وثنًا، يُعبد",
+    "finding_id": 105
+   }
+  ],
+  "findings": [
+   {
+    "id": 105,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "mTp_andHKy4",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "طه 5",
+    "excerpt": "الرحمن على العرش استوى",
+    "finding_id": 106
+   }
+  ],
+  "findings": [
+   {
+    "id": 106,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "DBTH_TVDT64",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "qy04RpfpUPA",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "bG921ATV87A",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "Hthu5nDKQKo",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "p-x2cMvtVlY",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "إن الله هو الطبيب",
+    "excerpt": "إن الله هو الطبيب",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "mzXgmWRNid0",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الأعراف 44 / هود 18",
+    "excerpt": "لعنة الله على الظالمين",
+    "finding_id": 107
+   }
+  ],
+  "findings": [
+   {
+    "id": 107,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "93rZelQqa8A",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "QjUI3BTKfiY",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الأعراف 180",
+    "excerpt": "وذروا الذين يلحدون في أسمائه",
+    "finding_id": 108
+   }
+  ],
+  "findings": [
+   {
+    "id": 108,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "9Tn54bIC_rQ",
+  "asr_quality": "fair",
+  "asr_note": "garbled tail",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "العنكبوت 64",
+    "excerpt": "وإن الدار الآخرة لهي الحيوان",
+    "finding_id": 109
+   }
+  ],
+  "findings": [
+   {
+    "id": 109,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "B6wBZQ_Nwp8",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "EgS9dDvtp9M",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "9eDw3mA_xag",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "uBRuS9fkfjE",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "9yxP_jX0QAs",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "tuMX0gdqASE",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "النحل 43",
+    "excerpt": "أسألوا أهل الذكر إن كنتم لا تعلمون",
+    "finding_id": 110
+   }
+  ],
+  "findings": [
+   {
+    "id": 110,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "P7_X9drlPQk",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "8Hn61CCJHoU",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "المائدة 116",
+    "excerpt": "تعلم ما في نفسي ولا أعلم ما في نفسك",
+    "finding_id": 111
+   }
+  ],
+  "findings": [
+   {
+    "id": 111,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "KqIuhJ2xB60",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "qpMusMUABx8",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "zxiScXeby9k",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "uopdmmyYvfU",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "igOx6XrT9sc",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "رأى رجلا في قدمه لمعة قدر الدرهم",
+    "excerpt": "رأى رجلا في قدمه لمع قدر الدرهم",
+    "finding_id": 112
+   }
+  ],
+  "findings": [
+   {
+    "id": 112,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "-6Da5GglPkQ",
+  "asr_quality": "fair",
+  "asr_note": "hallucinated tail",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "ما أنزل الله داء إلا أنزل له دواء",
+    "excerpt": "ما أنزل الله داءً إلا أنزل له دواءً",
+    "finding_id": 113
+   },
+   {
+    "type": "HADITH",
+    "ref": "علمه من علمه وجهله من جهله",
+    "excerpt": "علمه من علمه وجهله من جهله",
+    "finding_id": 114
+   }
+  ],
+  "findings": [
+   {
+    "id": 113,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 114,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": "same hadith as previous finding, split by engine"
+   }
+  ]
+ },
+ {
+  "video_id": "2HX8_4e6bLg",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "6N6RZXVuejE",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "bpkrJT3-LGc",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الأعراف 44 / هود 18",
+    "excerpt": "لعنة الله على الظالمين",
+    "finding_id": 115
+   }
+  ],
+  "findings": [
+   {
+    "id": 115,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "VkcTbCHl0Jo",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "المائدة 44",
+    "excerpt": "ومن لم يحكم بما أنزل الله فأولئك هم الكافرون",
+    "finding_id": 116
+   }
+  ],
+  "findings": [
+   {
+    "id": 116,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "QhPQJsi1KIM",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "Mnn14kzBmP0",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "-istNAsOCJE",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "phDniRGZSIY",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "o4YLJaN16VQ",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "آل عمران 36",
+    "excerpt": "وليس الذكر كالأنثى",
+    "finding_id": 117
+   }
+  ],
+  "findings": [
+   {
+    "id": 117,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "NLzsqvdQ_0w",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ }
+]

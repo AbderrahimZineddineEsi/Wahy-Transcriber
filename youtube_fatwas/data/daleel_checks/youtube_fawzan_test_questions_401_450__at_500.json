@@ -1,0 +1,49 @@
+{
+ "questions": 5,
+ "corpus": 40146,
+ "device": "cuda",
+ "dtype": "fp32",
+ "within_source": {
+  "hit@1": 0.8,
+  "hit@3": 1.0,
+  "hit@5": 1.0
+ },
+ "overall": {
+  "hit@1": 0.6,
+  "hit@5": 0.8,
+  "hit@20": 0.8,
+  "median_rank": 1.0
+ },
+ "rows": [
+  {
+   "question": "عندي مرض ما ينقطع معه خروج البول أبدا فكيف أتطهر وأصلي؟",
+   "rank_overall": 22,
+   "rank_in_source": 3,
+   "top1_overall": "Ibn Uthaymeen: تنزل منه قطرات من البول بعد الوضوء بربع ساعة فماذا يفعل؟"
+  },
+  {
+   "question": "لبست سماعة بلوتوث داخل أذني وأنا أتوضأ فهل أنزعها أم أمسح فوقها؟",
+   "rank_overall": 1,
+   "rank_in_source": 1,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): من يضع سماعات في أذنيه، كيف يتوضأ؟"
+  },
+  {
+   "question": "ذبحت بقرة للمولود الجديد فهل يجوز أن أطعم منها المدعوين في عرس أخي؟",
+   "rank_overall": 3,
+   "rank_in_source": 1,
+   "top1_overall": "Al-Lajnah Ad-Daimah: تسمية المولود وحلق رأسه"
+  },
+  {
+   "question": "صليت بالتراب لعدم وجود ماء ثم لقيت ماء والوقت باقٍ فهل أعيد صلاتي؟",
+   "rank_overall": 1,
+   "rank_in_source": 1,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): تيممت وصليت الفريضة، ثم وجدت الماء قبل خروج وقت الصلاة، فما "
+  },
+  {
+   "question": "هل يصح أن أغترف ماء الوضوء من كأس مصنوع من الذهب؟",
+   "rank_overall": 1,
+   "rank_in_source": 1,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): هل يصح الوضوء من آنية الذهب والفضة؟"
+  }
+ ]
+}

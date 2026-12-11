@@ -1,0 +1,49 @@
+{
+ "questions": 5,
+ "corpus": 40146,
+ "device": "cuda",
+ "dtype": "fp32",
+ "within_source": {
+  "hit@1": 0.8,
+  "hit@3": 1.0,
+  "hit@5": 1.0
+ },
+ "overall": {
+  "hit@1": 0.8,
+  "hit@5": 0.8,
+  "hit@20": 0.8,
+  "median_rank": 1.0
+ },
+ "rows": [
+  {
+   "question": "عندي نزلة برد وما أقدر أسحب الماء بأنفي وقت الوضوء، يكفي أنظف داخل أنفي بإصبعي؟",
+   "rank_overall": 52,
+   "rank_in_source": 3,
+   "top1_overall": "Ibn Baz: كيف يتطهر ويصلي من أصيب بالشلل وعجز عن الحركة؟"
+  },
+  {
+   "question": "أشتغل في شركة عندها تأمين صحي مع شركة ثانية، هل يجوز أتعالج على حساب التأمين؟",
+   "rank_overall": 1,
+   "rank_in_source": 1,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): أعمل في شركة متعاقدة مع شركة تأمين، فهل لي أن أعالج نفسي عن "
+  },
+  {
+   "question": "أخذت حذاء غير حذائي من الحرم لأن حذائي اختفى، هل علي إثم؟",
+   "rank_overall": 1,
+   "rank_in_source": 1,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): رجل اعتمر ووضع حذاءه في إحدى الأدراج، ثم لما انتهى لم يجد حذ"
+  },
+  {
+   "question": "بعض الناس يتضايق من تغير الطقس ويقول هذا الجو متعب، هل هذا الكلام مباح؟",
+   "rank_overall": 1,
+   "rank_in_source": 1,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): ما حكم قول بعض الناس عند تقلب الجو: إن هذا الجو أتعبنا؟"
+  },
+  {
+   "question": "واحد قال عن الكعبة إنها محبوبته الأولى وسماها معشوقة، هل هذا مقبول شرعا؟",
+   "rank_overall": 1,
+   "rank_in_source": 1,
+   "top1_overall": "Saleh Al-Fawzan (YouTube): سئل أحد الأشخاص ما هي معشوقتك، فقال: إنها الكعبة، فهل هذا ال"
+  }
+ ]
+}

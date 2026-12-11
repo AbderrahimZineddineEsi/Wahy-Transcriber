@@ -1,0 +1,445 @@
+[
+ {
+  "video_id": "RT0NJV1_hH0",
+  "asr_quality": "fair",
+  "gt_quotes": [],
+  "findings": [],
+  "asr_note": "foreign-script words inserted mid-text"
+ },
+ {
+  "video_id": "AvEsU44EK-4",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "5IyqJzoLH-Q",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "DCELe-Na_xc",
+  "asr_quality": "good",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "لا اعتكاف إلا في المساجد الثلاثة",
+    "excerpt": "لا اعتكاف إلا في المساجد الثلاثة",
+    "finding_id": null
+   },
+   {
+    "type": "QURAN",
+    "ref": "البقرة 187",
+    "excerpt": "وأنتم عاكفون في المساجد",
+    "finding_id": 84
+   }
+  ],
+  "findings": [
+   {
+    "id": 84,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "RvDgmezPs0M",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "jHij8dbRGTI",
+  "asr_quality": "fair",
+  "gt_quotes": [],
+  "findings": [
+   {
+    "id": 85,
+    "real_quote": false,
+    "ref_ok": null,
+    "laya_ok": null,
+    "boundary_ok": null,
+    "note": "topic words, not the verse"
+   }
+  ],
+  "asr_note": "trailing watermark text; question text mismatches answer"
+ },
+ {
+  "video_id": "0hMXhA5FSC0",
+  "asr_quality": "good",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "التوبة 79",
+    "excerpt": "يسخرون منهم سخر الله منهم",
+    "finding_id": null
+   },
+   {
+    "type": "QURAN",
+    "ref": "الأنفال 30",
+    "excerpt": "ويمكرون ويمكر الله",
+    "finding_id": 86
+   }
+  ],
+  "findings": [
+   {
+    "id": 86,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "0cRpEnFKd-8",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "5uRtripqFyc",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "b9jMeKSrAnQ",
+  "asr_quality": "good",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "والجهاد ماض منذ بعثني الله",
+    "excerpt": "والجهاد ماضٍ منذ بعث الله محمدًا صلى الله عليه وسلم إلى أن يقاتل آخر هذه الأمة الدجال",
+    "finding_id": 87
+   }
+  ],
+  "findings": [
+   {
+    "id": 87,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": "quoted via scholar's text; wording close to the hadith"
+   }
+  ]
+ },
+ {
+  "video_id": "PCju1lwC4RI",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "zH4TKDFkVBQ",
+  "asr_quality": "good",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "البقرة 249",
+    "excerpt": "وكم من فئة قليلة غلبت فئة كثيرة",
+    "finding_id": 88
+   },
+   {
+    "type": "QURAN",
+    "ref": "الأنفال 15",
+    "excerpt": "يا أيها الذين آمنوا إذا لقيتم الذين كفروا زحفا فلا تولوهم الأدبار",
+    "finding_id": 89
+   }
+  ],
+  "findings": [
+   {
+    "id": 88,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 89,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "mCmDoXzc1G4",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "0ExrIafCzz0",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "hANAMuqlFjc",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "-qY6GPt-gCA",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "kDtaDLetk_k",
+  "asr_quality": "good",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "إن الله جميل يحب الجمال",
+    "excerpt": "إن الله جميل يحب الجمال",
+    "finding_id": 90
+   }
+  ],
+  "findings": [
+   {
+    "id": 90,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": false,
+    "note": "span overruns into the sheikh's commentary"
+   }
+  ]
+ },
+ {
+  "video_id": "szkE97UxO00",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "KlqQE7PL7t0",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "5GhoUbQ6C8Y",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "-1SUK5jIwh4",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "lTbkmIbxWxI",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "O_8vtkJSn24",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "AHW6R5zOl50",
+  "asr_quality": "fair",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "آل عمران 5",
+    "excerpt": "لا يخطى عليه شيء في الأرض ولا في السماء",
+    "finding_id": 91
+   }
+  ],
+  "findings": [
+   {
+    "id": 91,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": "ASR slip يخطى for يخفى"
+   }
+  ]
+ },
+ {
+  "video_id": "ZTsS0v8upmU",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "5Yx-pK366T4",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "tEArSE7e3gI",
+  "asr_quality": "good",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "وما ترددت عن شيء أنا فاعله",
+    "excerpt": "ما ترددت في شيء أنا فاعله ترددي عن قبض نفس عبدي",
+    "finding_id": 92
+   },
+   {
+    "type": "HADITH",
+    "ref": "وما ترددت عن شيء أنا فاعله",
+    "excerpt": "ما ترددت في شيء ترددي في قضي روح عبد المؤمن يكره الموت",
+    "finding_id": 93
+   }
+  ],
+  "findings": [
+   {
+    "id": 92,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": false,
+    "note": "span includes question and commentary"
+   },
+   {
+    "id": 93,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": false,
+    "note": "span includes commentary mid-quote"
+   }
+  ]
+ },
+ {
+  "video_id": "YPmPJfsQr48",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "d3uFzS2PD2M",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "YYWoXqK3_6s",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "270V0rDHDok",
+  "asr_quality": "good",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الأنعام 121",
+    "excerpt": "لا تأكلوا مما لم يقصد، يذكر اسم الله عليها",
+    "finding_id": 95
+   }
+  ],
+  "findings": [
+   {
+    "id": 94,
+    "real_quote": false,
+    "ref_ok": null,
+    "laya_ok": null,
+    "boundary_ok": null,
+    "note": "sheikh's own words"
+   },
+   {
+    "id": 95,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": "loose recitation, ASR slip"
+   }
+  ]
+ },
+ {
+  "video_id": "GsNaWn7egV8",
+  "asr_quality": "fair",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "وما ترددت عن شيء أنا فاعله",
+    "excerpt": "وَمَا تَرَدَّتُهِ شَيْنَا نَفَاعِلُهُ تَرَدُّدِي فِي خَبْرُهُ عَبْدِي الْمُؤْمِنِ يَكْرَهُ الْمَوْتِ وَأَكْرَهُ مَسَاءَتَهُ",
+    "finding_id": 96
+   }
+  ],
+  "findings": [
+   {
+    "id": 96,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": false,
+    "note": "misses the start (ما ترددت عن شيء أنا فاعله)"
+   }
+  ],
+  "asr_note": "diacritized garbled ASR of the hadith"
+ },
+ {
+  "video_id": "rGvPiv7N7AI",
+  "asr_quality": "poor",
+  "gt_quotes": [],
+  "findings": [],
+  "asr_note": "hallucinated tail of repeated نعم"
+ },
+ {
+  "video_id": "wou0pHBH0fI",
+  "asr_quality": "good",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "ومن أتاني يمشي أتيته هرولة",
+    "excerpt": "ومن أتاني يمشي أتيته هرولة",
+    "finding_id": 97
+   }
+  ],
+  "findings": [
+   {
+    "id": 97,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": null,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "JUeNMoLR4qA",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "ea_cr7S-8Y4",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "J62BeD7ncbg",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ }
+]

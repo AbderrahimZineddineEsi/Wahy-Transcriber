@@ -1,0 +1,492 @@
+[
+ {
+  "video_id": "wkKlGIlorXo",
+  "asr_quality": "good",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الفرقان 59",
+    "excerpt": "الرحمن فاسأل به خبيرا",
+    "finding_id": 13
+   },
+   {
+    "type": "QURAN",
+    "ref": "طه 110",
+    "excerpt": "ولا يحيطون به علما",
+    "finding_id": 14
+   },
+   {
+    "type": "HADITH",
+    "ref": "لا تقوم الساعة حتى لا يكون في الأرض من يقول الله الله",
+    "excerpt": "لا تقوم الساعة حتى لا يكون في الأرض من يقول الله الله",
+    "finding_id": null
+   }
+  ],
+  "findings": [
+   {
+    "id": 13,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 14,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "gomGbGld2KY",
+  "asr_quality": "fair",
+  "asr_note": "ASR garbled in the hadith qudsi",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "ولئن سألني لأعطينه ولئن استعاذني لأعيذنه",
+    "excerpt": "لأن سألني لا أعطي أنه ولأن استعاذني لا أعيد أنه",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "IEFD0omI6QU",
+  "asr_quality": "good",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الأعراف 180",
+    "excerpt": "وَذَرُوا الَّذِينَ يُلْحِدُونَ فِي أَسْمَائِهِ",
+    "finding_id": 15
+   }
+  ],
+  "findings": [
+   {
+    "id": 15,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": false,
+    "note": "span overruns at the start: begins at \"الأسماء والصفات، الله جل وعلا قال\"; Laya said COMPLETE"
+   }
+  ]
+ },
+ {
+  "video_id": "sBSp79WyjPI",
+  "asr_quality": "good",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "دعاء: أسألك بكل اسم هو لك سميت به نفسك",
+    "excerpt": "وأسألك بكل اسم هو لك أنزلته في كتابك",
+    "finding_id": 16
+   }
+  ],
+  "findings": [
+   {
+    "id": 16,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "5N95l7uZGkA",
+  "asr_quality": "fair",
+  "asr_note": "\"السلحة\" for السنة, minor",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الحشر 10",
+    "excerpt": "ربنا اغفر لنا وليخواننا الذين سبقونا بالإيمان",
+    "finding_id": 17
+   },
+   {
+    "type": "QURAN",
+    "ref": "البقرة 201",
+    "excerpt": "ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة",
+    "finding_id": 18
+   }
+  ],
+  "findings": [
+   {
+    "id": 17,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": true,
+    "note": "span begins with \"يقولون ربنا ربنا، هكذا\", sheikh's aside; acceptable"
+   },
+   {
+    "id": 18,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "7wwNliobV8o",
+  "asr_quality": "good",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "أسألك بأنك أنت الله المنان",
+    "excerpt": "أسألك بأنك أنت الله المنان",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "2CbbetDJmm8",
+  "asr_quality": "good",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "أنا سيد ولد آدم",
+    "excerpt": "أنا سيد ولد آدم",
+    "finding_id": 19
+   }
+  ],
+  "findings": [
+   {
+    "id": 19,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": true,
+    "note": "\"السيد الله\" is only 2 words, not counted"
+   }
+  ]
+ },
+ {
+  "video_id": "wptFyIzAF4U",
+  "asr_quality": "good",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "البقرة 187",
+    "excerpt": "وَلَا تُبَاشِرُهُنَّ وَأَنتُمْ عَاكِفُونَ في المساجد",
+    "finding_id": 20
+   }
+  ],
+  "findings": [
+   {
+    "id": 20,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "ghDebTgvvDA",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "00kRkyU0fD0",
+  "asr_quality": "fair",
+  "asr_note": "punctuation oddities",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "البقرة 117",
+    "excerpt": "بديع السماوات، والأرض",
+    "finding_id": 21
+   },
+   {
+    "type": "QURAN",
+    "ref": "البقرة 117",
+    "excerpt": "بديع السماوات، والأرض",
+    "finding_id": 22
+   },
+   {
+    "type": "QURAN",
+    "ref": "الأنعام 14 / فاطر 1",
+    "excerpt": "فاطر السماوات والأرض",
+    "finding_id": 23
+   }
+  ],
+  "findings": [
+   {
+    "id": 21,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": false,
+    "boundary_ok": true,
+    "note": "verse words are said; Laya FALSE is wrong"
+   },
+   {
+    "id": 22,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": false,
+    "boundary_ok": true,
+    "note": "duplicate of the other mention of the same phrase; Laya FALSE wrong"
+   },
+   {
+    "id": 23,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": false,
+    "boundary_ok": true,
+    "note": "verse words are said; Laya FALSE is wrong"
+   }
+  ]
+ },
+ {
+  "video_id": "vsLgXq8cwA0",
+  "asr_quality": "fair",
+  "asr_note": "\"الأسمع الحسن\" for الأسماء الحسنى",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الأعراف 180",
+    "excerpt": "وَلِلَّهِ الْأَسْمَعُ الْحُسْنَ فَادْعُوهُ بِهَا",
+    "finding_id": 24
+   }
+  ],
+  "findings": [
+   {
+    "id": 24,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "sML3UcqvSwE",
+  "asr_quality": "good",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "إن لله تسعة وتسعين اسما",
+    "excerpt": "إن لله تسعة وتسعين اسماً مئة إلا واحدة من أحصاها دخل الجنة",
+    "finding_id": 25
+   }
+  ],
+  "findings": [
+   {
+    "id": 25,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "Wlj1qGF7J64",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": [
+   {
+    "id": 26,
+    "real_quote": false,
+    "ref_ok": null,
+    "laya_ok": false,
+    "boundary_ok": null,
+    "note": "questioner describes Ibn Umar's act; the hadith words are not said"
+   }
+  ]
+ },
+ {
+  "video_id": "mW-TOYpuAF4",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "z31dKqcC_YQ",
+  "asr_quality": "fair",
+  "asr_note": "hallucinated tail \"ترجمة نانسي قنقر\"",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الأنبياء 90",
+    "excerpt": "ويدعوننا رغباً ورهباً",
+    "finding_id": 27
+   }
+  ],
+  "findings": [
+   {
+    "id": 27,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "adxYrp3GGK8",
+  "asr_quality": "good",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "البقرة 106",
+    "excerpt": "ما ننسخ من آية",
+    "finding_id": 28
+   }
+  ],
+  "findings": [
+   {
+    "id": 28,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": false,
+    "boundary_ok": true,
+    "note": "verse words are said; Laya FALSE is wrong"
+   }
+  ]
+ },
+ {
+  "video_id": "LwZkzW7dpgs",
+  "asr_quality": "good",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "البقرة 187",
+    "excerpt": "ولا تقربوهن وأنتم عاكفون في المساجد",
+    "finding_id": 29
+   }
+  ],
+  "findings": [
+   {
+    "id": 29,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": false,
+    "note": "span lacks \"ولا تقربوهن\" (sheikh misquotes تباشروهن); MISSING_START is right"
+   }
+  ]
+ },
+ {
+  "video_id": "x8SS6rVolH4",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "1gn182ztGj4",
+  "asr_quality": "fair",
+  "asr_note": "some garbled words at the end",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "FZSktJhR0VI",
+  "asr_quality": "good",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "ص 82",
+    "excerpt": "فبعزتك لأغوينهم أجمعين",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "YLTVPm8sJdA",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "mjdKvpBtnnA",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "9QlFE5dXRS4",
+  "asr_quality": "fair",
+  "asr_note": "hallucinated tail \"ترجمة نانسي قنقر\"",
+  "gt_quotes": [
+   {
+    "type": "DHIKR",
+    "ref": "أعوذ بكلمات الله التامات",
+    "excerpt": "أعوذ بكلمات الله",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ },
+ {
+  "video_id": "wpf8uFZStHI",
+  "asr_quality": "good",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "OSFnY2TtNfQ",
+  "asr_quality": "good",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "الحجرات 1",
+    "excerpt": "يا أيها الذين آمنوا لا تقدموا بين يدي الله ورسوله",
+    "finding_id": 30
+   },
+   {
+    "type": "QURAN",
+    "ref": "ص 75",
+    "excerpt": "لما خلقت بيدي",
+    "finding_id": 31
+   },
+   {
+    "type": "QURAN",
+    "ref": "الزمر 67",
+    "excerpt": "السماوات مطويات بيمين",
+    "finding_id": null
+   },
+   {
+    "type": "HADITH",
+    "ref": "كتب التوراة بيده",
+    "excerpt": "وكتب التوراة بيده",
+    "finding_id": null
+   }
+  ],
+  "findings": [
+   {
+    "id": 30,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": true,
+    "note": ""
+   },
+   {
+    "id": 31,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ }
+]

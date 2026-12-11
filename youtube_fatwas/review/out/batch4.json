@@ -1,0 +1,271 @@
+[
+ {
+  "video_id": "Ry8HU797q3k",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "PNwhPIEt-As",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "9wuSIobVf8U",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "xZWeKOdT8WM",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "hZ7UGxVnMY0",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": [
+   {
+    "id": 36,
+    "real_quote": false,
+    "ref_ok": null,
+    "laya_ok": true,
+    "boundary_ok": null,
+    "note": "question wording, not Quran"
+   }
+  ]
+ },
+ {
+  "video_id": "lVpA-7dAwl8",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "v2REoVfVDWk",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "8ewmVVMTjpU",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "oZnzGnr0bI8",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "QR0Acsq-1Lg",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "يا أبا ذر إني أراك ضعيفا فلا تتأمرن على اثنين (مسلم 1826)",
+    "excerpt": "يا أبا ذر إني أراك ضعيفاً فلا تتأمرن على اثنين",
+    "finding_id": 37
+   }
+  ],
+  "findings": [
+   {
+    "id": 37,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": false,
+    "note": "span stops before 'فلا تتأمرن على اثنين'; Laya said COMPLETE"
+   }
+  ]
+ },
+ {
+  "video_id": "v01v3AHUejs",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "BqNDDHHWDU0",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "elSrmHg0eS0",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "صنفان من أهل النار... كاسيات عاريات مائلات مميلات رؤوسهن كأسنمة البخت (مسلم 2128)",
+    "excerpt": "العاريات المائلات المميلات قال رؤوسهن كأسنمة البخت المائلة",
+    "finding_id": 38
+   }
+  ],
+  "findings": [
+   {
+    "id": 38,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "TP8FsqlWOUQ",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "vRsiHKyafcU",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "IUmYOCwpO2g",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "p0cz5hbL3xg",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "sJs292oLjSE",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "89KiKBc1FJU",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "التوبة 28",
+    "excerpt": "إنما المشركون نجس",
+    "finding_id": 39
+   }
+  ],
+  "findings": [
+   {
+    "id": 39,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": true,
+    "note": ""
+   }
+  ]
+ },
+ {
+  "video_id": "XHDctOW9ibc",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "OUv-oZHfjsk",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "GfG9KP19G4Q",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "zQfusCyHuaY",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [],
+  "findings": []
+ },
+ {
+  "video_id": "D2hSuEZXetI",
+  "asr_quality": "fair",
+  "asr_note": "'عاكفون' fine; minor slips only",
+  "gt_quotes": [
+   {
+    "type": "QURAN",
+    "ref": "البقرة 187",
+    "excerpt": "وأنتم عاكفون في المساجد",
+    "finding_id": 40
+   },
+   {
+    "type": "HADITH",
+    "ref": "لا اعتكاف إلا في المساجد الثلاثة (أثر حذيفة)",
+    "excerpt": "لا اعتكاف إلا في المساجد الثلاثة",
+    "finding_id": null
+   }
+  ],
+  "findings": [
+   {
+    "id": 40,
+    "real_quote": true,
+    "ref_ok": true,
+    "laya_ok": true,
+    "boundary_ok": true,
+    "note": "sheikh quotes only this part; MISSING_START is over-strict"
+   },
+   {
+    "id": 41,
+    "real_quote": false,
+    "ref_ok": null,
+    "laya_ok": false,
+    "boundary_ok": null,
+    "note": "span is Quran plus sheikh's comment, matched to a Muwatta commentary text; the real hadith 'لا اعتكاف إلا في المساجد الثلاثة' is only partly inside it"
+   }
+  ]
+ },
+ {
+  "video_id": "9-7dM-PXVQA",
+  "asr_quality": "good",
+  "asr_note": "",
+  "gt_quotes": [
+   {
+    "type": "HADITH",
+    "ref": "يد الله مع الجماعة",
+    "excerpt": "يد الله مع الجماعة",
+    "finding_id": null
+   }
+  ],
+  "findings": []
+ }
+]

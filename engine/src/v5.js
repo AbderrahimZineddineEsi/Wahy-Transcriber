@@ -83,7 +83,8 @@ const WV5_DEFAULTS = {
   nearMiss: 0.6,             // a rejected verse scoring >= nearMiss x its threshold can still be rescued by an adjacent ayah
   multiHomeBonus: 3.0,       // the same exact run of >= 4 words in several ayat is a Quranic phrase: quote it, reference ambiguous
   guard: { quranMatched: 3, quranContent: 2, shortContent: 2, hadithMatched: 4, hadithContent: 3, hadithRun: 3 },
-  fix: { variants: true, qul: true, free: true, muq: true, fused: true, cues: true, short: true, seed2: true, ref: true, chain: true, merge: true, multi: true }
+  fix: { variants: true, qul: true, free: true, muq: true, fused: true, cues: true, short: true, seed2: true, ref: true, chain: true, merge: true, multi: true,
+         cueAfterFree: true }   // hadith / dhikr cue looked for before the span's first non-free word (docs/ENGINE_REVIEW.md bug 1)
 };
 
 /* Profiles (deliverable 2 of docs/plans/engine-v5-handoff.md).  "normal" = the defaults above (the app's default).
@@ -906,17 +907,29 @@ class WahyEngineV5 {
       if (!placed) groups.push({ top: r, members: [r], losers: [], mask: r.tokenSet });
     }
 
+    // v5 (YouTube fatwas review, youtube_fatwas/docs/ENGINE_REVIEW.md bug 1): where a hadith / dhikr cue is looked for.
+    // A hadith candidate's span can start inside the honorific that ends its cue («بقول النبي صلى | الله عليه وسلم
+    // لا يحافظ…», 37klxebd1qI): the 8-word window before tStart then never holds the whole cue.
+    // _trimParenthetical drops those words from the finding, but only at output, after the cue decided acceptance;
+    // so the cue is looked for before the first word that is not free (an honorific or aside), as the trimmed span
+    // will start. Quran cues are unchanged.
+    const cueStart = (t) => {
+      let s = t.tStart;
+      if (P.fix.cueAfterFree && t.type !== "QURAN" && this._free) while (s < t.tEnd - 1 && this._free[s]) s++;
+      return s;
+    };
     const cueFor = (g) => {
       const t = g.top;
       const cueType = t.type === "QURAN" ? "QURAN" : "HADITH";
+      const s = cueStart(t);
       if (t.type === "ADHKAR") {
-        for (let k = Math.max(0, t.tStart - 5); k < t.tStart; k++) if (WV5_ADHKAR_CUES.has(tN[k])) return true;
+        for (let k = Math.max(0, s - 5); k < s; k++) if (WV5_ADHKAR_CUES.has(tN[k])) return true;
         return false;
       }
-      const v3cue = QuotationMatcherJS.prototype._hasCitationCue(tN, t.tStart, cueType, t.tEnd);
+      const v3cue = QuotationMatcherJS.prototype._hasCitationCue(tN, s, cueType, t.tEnd);
       if (!P.fix.cues) return v3cue;
       if (cueType === "QURAN") return v3cue || this._qawlCue(tN, t.tStart);
-      return this._hadithCueStrength(tN, t.tStart, t.tEnd) || v3cue;
+      return this._hadithCueStrength(tN, s, t.tEnd) || v3cue;
     };
     // g.cue: 0 / false = none, true / 1 = cue, 2 = near-certain hadith cue (bigger bonus)
     for (const g of groups) { g.cue = cueFor(g); g.bonus = 0; g.members = g.members.filter((m, k, arr) => arr.findIndex(x => x.unit === m.unit) === k); }
