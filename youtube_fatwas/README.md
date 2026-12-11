@@ -68,6 +68,17 @@ Whisper misheard `يُؤَاخِذُكُمُ` (`يؤخذكم`), `كِسْوَت�
 - **Raw Whisper transcript:** `…والذين جاهدوا فينا لنهدينهم سبولنا، وإن الله لماع المحسنين، وجاهدوا في الله حق جهاده…`
 - **Tadqeeq + Laya output:** `…﴿وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا وَإِنَّ اللَّهَ لَمَعَ الْمُحْسِنِينَ﴾ [العنكبوت: 69] ﴿وَجَاهِدُوا فِي اللَّهِ حَقَّ جِهَادِهِ﴾ [الحج: 78]…`
 
+### 4. Grave meaning-inverting ASR mistakes rescued verbatim
+
+| Recording | Raw Whisper ASR output | Restored by Tadqeeq + Laya | What Whisper broke |
+|---|---|---|---|
+| **Al-Fawzan** · [`4OeO5QlGgAo`](https://www.youtube.com/watch?v=4OeO5QlGgAo) | وهو الذي في السماء **إلى أم** وفي الأرض | ﴿وَهُوَ الَّذِي فِي السَّمَاءِ **إِلَٰهٌ** وَفِي الْأَرْضِ﴾ [الزخرف: 84] | Turned *"Deity / God"* (`إِلَٰهٌ`) into ***"to a mother"*** (`إلى أم`) |
+| **Al-Fawzan** · [`KPNh39sDEKk`](https://www.youtube.com/watch?v=KPNh39sDEKk) | ويبقى وجه ربك **بالجلال والإكره** | ﴿وَيَبْقَىٰ وَجْهُ رَبِّكَ **ذُو الْجَلَالِ وَالْإِكْرَامِ**﴾ [الرحمن: 27] | Turned Allah's Name *"Majesty & Honor"* into ***"hatred / coercion"*** (`الإكره`) |
+| **Al-Fawzan** · [`7AuOOjzHSS4`](https://www.youtube.com/watch?v=7AuOOjzHSS4) | آمنتم من في السماء أن **يخصف** بكم الأرض **فإذا تموت** | ﴿أَأَمِنتُم مَّن فِي السَّمَاءِ أَن **يَخْسِفَ** بِكُمُ الْأَرْضَ **فَإِذَا هِيَ تَمُورُ**﴾ [الملك: 16] | Turned *"and suddenly it sways"* (`تَمُورُ`) into ***"then she dies"*** (`تموت`) |
+| **Al-Fawzan** · [`65y7A_Y1D1k`](https://www.youtube.com/watch?v=65y7A_Y1D1k) | **لا تشجد الرحام** إلا إلى ثلاثة المسجد الحرام **ومسجد الزيانة** والمسجد الأقصى | «**لاَ تُشَدُّ الرِّحَالُ** إِلاَّ إِلَى ثَلاَثَةِ مَسَاجِدَ الْمَسْجِدِ الْحَرَامِ **وَمَسْجِدِ الرَّسُولِ صلى الله عليه وسلم** وَمَسْجِدِ الأَقْصَى» [صحيح البخاري (1189)] | Mangled `تُشَدُّ الرِّحَالُ` and corrupted *"Mosque of the Messenger"* into `مسجد الزيانة` |
+| **Al-Anazi** · [`_rKE_E-TA1I`](https://www.youtube.com/watch?v=_rKE_E-TA1I) | صلاة الليل مثنى مثنى فإذا خشي أحدكم **مصطفى فلوتر** بركعة | «صَلاَةُ اللَّيْلِ مَثْنَى مَثْنَى فَإِذَا خَشِيَ أَحَدُكُمُ **الصُّبْحَ صَلَّى** رَكْعَةً» [صحيح البخاري (990)] | Hallucinated the proper name ***"Mustafa"*** instead of *"dawn \[approaching\], he prays"* |
+| **Al-Fawzan** · [`00J-eQl5VdI`](https://www.youtube.com/watch?v=00J-eQl5VdI) | وأعدوا لهم **مستقاكم** من قوة ومن رباط **الخير** | ﴿وَأَعِدُّوا لَهُم **مَّا اسْتَطَعْتُم** مِّن قُوَّةٍ وَمِن رِّبَاطِ **الْخَيْلِ**﴾ [الأنفال: 60] | Corrupted `مَّا اسْتَطَعْتُم` into `مستقاكم` and *"steeds"* (`الْخَيْلِ`) into *"good"* (`الخير`) |
+
 ---
 
 ## Measured results across runs
